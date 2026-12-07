@@ -1299,6 +1299,20 @@ html body #exploded-architecture .exploded-title{text-shadow:0 2px 4px rgba(0,0,
    cannot cover the panel's send button; it returns when the chat closes. */
 .mobile-contact-bar{transition:opacity .25s ease,transform .3s ease,visibility .3s}
 body.whatsapp-chat-open .mobile-contact-bar{opacity:0!important;visibility:hidden!important;transform:translateY(calc(100% + 24px))!important;pointer-events:none!important}
+/* Back-to-top, mirrored from 3d.bgstudio.com.tr: the outer ring fills with the
+   page progress (--page-progress, set by the scroll-progress script), inner
+   disc, arrow icon. Stacked above the WhatsApp button on desktop and above the
+   contact bar on phones. !important beats the site-wide button{} rules. */
+.back-to-top{position:fixed;right:50px;bottom:100px;z-index:10001;width:48px;height:48px;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;color:#d8bc94!important;font-size:0!important;letter-spacing:0!important;cursor:pointer;overflow:visible!important;background:conic-gradient(#c6a87c calc(var(--page-progress,0) * 1turn),rgba(255,255,255,.14) 0)!important;box-shadow:0 12px 30px rgba(0,0,0,.45)!important;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease,visibility .3s!important}
+.back-to-top::before{content:"";position:absolute;inset:2.5px;border-radius:50%;background:#0b0b0b;transition:background-color .25s ease}
+.back-to-top::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M6 11l6-6 6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M6 11l6-6 6 6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .3s cubic-bezier(.23,1,.32,1)}
+.back-to-top.is-visible{opacity:1;visibility:visible;transform:none}
+.back-to-top:hover{color:#050505!important;letter-spacing:0!important}
+.back-to-top:hover::before{background:#c6a87c}
+.back-to-top:hover::after{transform:translateY(-2px)}
+.back-to-top:active{transform:scale(.95)}
+.back-to-top:focus-visible{outline:2px solid #c6a87c;outline-offset:3px}
+@media (max-width:768px){.back-to-top{right:16px;bottom:calc(98px + env(safe-area-inset-bottom))}body.whatsapp-chat-open .back-to-top{opacity:0;visibility:hidden}}
 /* ...and the chat grows into the space the bar leaves, down to the screen edge. */
 @media (max-width:768px){body.whatsapp-chat-open .whatsapp-widget.whatsapp-architecture .whatsapp-chat-box{bottom:calc(12px + env(safe-area-inset-bottom))!important}}
 </style>
@@ -9287,6 +9301,97 @@ applyLanguage(initial,false);
         });
     }
     applyStaticLanguage();
+})();
+</script>
+
+<button type="button" class="back-to-top" aria-label="Sayfanın başına dön"></button>
+
+<script>
+// In-page section links land the section's first line ("01 / SELECTED WORKS")
+// the same fixed distance under the header on every screen size. Section
+// paddings differ, and the pinned services/process stages move their content,
+// so the target is measured at click time rather than set in CSS.
+(function(){
+    const GAP = 24;
+    const META = '.projects-editorial-meta, .services-editorial-meta, .process-editorial-meta, .studio-editorial-meta, .contact-editorial-meta';
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function targetTop(section){
+        const meta = section.querySelector(META);
+        if (!meta) return null;
+
+        // A pinned stage (absolute/fixed) starts at the section top when the
+        // pin begins; measure from it so a stuck or finished pin reads the same.
+        const stage = section.querySelector('.services-scroll-stage, .process-scroll-stage');
+        const stagePos = stage ? getComputedStyle(stage).position : '';
+        const frame = (stagePos === 'absolute' || stagePos === 'fixed') ? stage : section;
+        let offset = meta.getBoundingClientRect().top - frame.getBoundingClientRect().top;
+
+        // Ignore the reveal animation's temporary translateY on not-yet-shown heads.
+        for (let el = meta; el && el !== section; el = el.parentElement) {
+            const transform = getComputedStyle(el).transform;
+            if (transform && transform !== 'none') offset -= new DOMMatrixReadOnly(transform).m42;
+        }
+
+        const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+        const nav = document.querySelector('.site-nav');
+        const navHeight = nav ? nav.getBoundingClientRect().height : 0;
+        return Math.max(0, sectionTop + offset - navHeight - GAP);
+    }
+
+    // Lazy images above can shift the page during the glide, so the landing is
+    // corrected once. A newer jump or the visitor's own scrolling cancels it.
+    let correction = 0;
+    const cancelCorrection = () => { clearTimeout(correction); correction = 0; };
+    ['wheel', 'touchstart', 'keydown'].forEach(type => {
+        window.addEventListener(type, cancelCorrection, {passive:true});
+    });
+
+    document.addEventListener('click', event => {
+        const link = event.target.closest && event.target.closest('a[href^="#"]');
+        if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey) return;
+
+        const id = link.getAttribute('href').slice(1);
+        const section = id && document.getElementById(id);
+        if (!section) return;
+
+        const top = targetTop(section);
+        if (top === null) return;
+
+        event.preventDefault();
+        cancelCorrection();
+        const behavior = reduceMotion.matches ? 'auto' : 'smooth';
+        window.scrollTo({top, behavior});
+        if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+
+        correction = window.setTimeout(() => {
+            correction = 0;
+            const corrected = targetTop(section);
+            if (corrected !== null && Math.abs(corrected - window.scrollY) > 4) {
+                window.scrollTo({top: corrected, behavior});
+            }
+        }, 1100);
+    });
+
+    // Back-to-top button: shows once the hero is behind you.
+    const toTop = document.querySelector('.back-to-top');
+    if (toTop) {
+        let ticking = false;
+        const sync = () => {
+            ticking = false;
+            toTop.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.9);
+        };
+        window.addEventListener('scroll', () => {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(sync);
+        }, {passive:true});
+        toTop.addEventListener('click', () => {
+            cancelCorrection();
+            window.scrollTo({top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth'});
+        });
+        sync();
+    }
 })();
 </script>
 
