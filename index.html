@@ -1303,16 +1303,16 @@ body.whatsapp-chat-open .mobile-contact-bar{opacity:0!important;visibility:hidde
    page progress (--page-progress, set by the scroll-progress script), inner
    disc, arrow icon. Stacked above the WhatsApp button on desktop and above the
    contact bar on phones. !important beats the site-wide button{} rules. */
-.back-to-top{position:fixed;right:50px;bottom:100px;z-index:10001;width:48px;height:48px;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;color:#d8bc94!important;font-size:0!important;letter-spacing:0!important;cursor:pointer;overflow:visible!important;background:conic-gradient(#c6a87c calc(var(--page-progress,0) * 1turn),rgba(255,255,255,.14) 0)!important;box-shadow:0 12px 30px rgba(0,0,0,.45)!important;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease,visibility .3s!important}
-.back-to-top::before{content:"";position:absolute;inset:2.5px;border-radius:50%;background:#0b0b0b;transition:background-color .25s ease}
-.back-to-top::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M6 11l6-6 6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M6 11l6-6 6 6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .3s cubic-bezier(.23,1,.32,1)}
+.back-to-top{position:fixed;right:30px;bottom:110px;z-index:10001;width:58px;height:58px;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;color:#c6a87c!important;font-size:0!important;letter-spacing:0!important;cursor:pointer;overflow:visible!important;background:conic-gradient(#e2c597 calc(var(--page-progress,0) * 1turn),rgba(198,168,124,.32) 0)!important;box-shadow:0 12px 38px rgba(0,0,0,.34)!important;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease,visibility .3s!important}
+.back-to-top::before{content:"";position:absolute;inset:2px;border-radius:50%;background:rgba(6,6,6,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background-color .3s ease}
+.back-to-top::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M6 11l6-6 6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M6 11l6-6 6 6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .3s cubic-bezier(.23,1,.32,1)}
 .back-to-top.is-visible{opacity:1;visibility:visible;transform:none}
-.back-to-top:hover{color:#050505!important;letter-spacing:0!important}
+.back-to-top:hover{color:#080808!important;letter-spacing:0!important;transform:translateY(-2px)}
 .back-to-top:hover::before{background:#c6a87c}
 .back-to-top:hover::after{transform:translateY(-2px)}
 .back-to-top:active{transform:scale(.95)}
 .back-to-top:focus-visible{outline:2px solid #c6a87c;outline-offset:3px}
-@media (max-width:768px){.back-to-top{right:16px;bottom:calc(98px + env(safe-area-inset-bottom))}body.whatsapp-chat-open .back-to-top{opacity:0;visibility:hidden}}
+@media (max-width:768px){.back-to-top{right:16px;bottom:calc(98px + env(safe-area-inset-bottom));width:52px;height:52px}body.whatsapp-chat-open .back-to-top{opacity:0;visibility:hidden}}
 /* ...and the chat grows into the space the bar leaves, down to the screen edge. */
 @media (max-width:768px){body.whatsapp-chat-open .whatsapp-widget.whatsapp-architecture .whatsapp-chat-box{bottom:calc(12px + env(safe-area-inset-bottom))!important}}
 </style>
