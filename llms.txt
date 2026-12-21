@@ -49,9 +49,12 @@ Son güncelleme: 2026-12-22
 - [Kuşadası iç mimarlık](https://bgstudio.com.tr/hizmetler/kusadasi-ic-mimarlik/): konut ve ticari mekânlarda iç mekân tasarımı
 - [Uygulama projesi ve ruhsat](https://bgstudio.com.tr/hizmetler/uygulama-projesi-ve-ruhsat/): uygulama projesindeki çizimler ve ruhsat sürecinde mimari projenin yeri
 - [3D mimari görselleştirme](https://bgstudio.com.tr/hizmetler/3d-mimari-gorsellestirme/): iç ve dış mekân görselleri, satış ve sunum görselleri
-- [Rehber](https://bgstudio.com.tr/rehber/): arsa, imar ve mimari proje hakkında rehber yazılar
+- [Rehber](https://bgstudio.com.tr/rehber/): arsa, imar, villa yapım süreci, iskân, deprem ve mimari proje hakkında rehber yazılar
 - [Arsa almadan önce imar kontrolü](https://bgstudio.com.tr/rehber/arsa-almadan-once-imar-kontrolu/): tapu, imar durum belgesi, TAKS, emsal, çekme mesafeleri, kıyı ve sit alanları
 - [Mimari proje ücreti nasıl belirlenir?](https://bgstudio.com.tr/rehber/mimari-proje-ucreti-nasil-belirlenir/): ücreti belirleyen etkenler, Mimarlar Odası en az ücret hesabı ve teklif karşılaştırma
+- [Kuşadası'nda villa yapım süreci](https://bgstudio.com.tr/rehber/kusadasi-villa-yapim-sureci/): imar durumu, zemin etüdü, projeler, yapı ruhsatı, yapı denetimi, şantiye kontrolleri ve iskân
+- [İskân ve yapı denetimi](https://bgstudio.com.tr/rehber/iskan-ve-yapi-denetimi/): yapı denetiminin kapsamı, firma seçimi, denetim ücreti, iskân belgeleri ve süresi
+- [Deprem yönetmeliği ve zemin etüdü](https://bgstudio.com.tr/rehber/deprem-yonetmeligi-ve-zemin-etudu/): Kuşadası'nın deprem tehlike değerleri, zemin sınıfları, zemin etüdü ve sıvılaşma
 - [Google Haritalar'da BG Studio Architecture](https://maps.google.com/?cid=10141995129482116089)
 - [Instagram: @bgstudio.arch](https://www.instagram.com/bgstudio.arch/)
 - [Facebook](https://www.facebook.com/bgstudio.archtr)

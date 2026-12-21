@@ -10,6 +10,9 @@ UYG = "/hizmetler/uygulama-projesi-ve-ruhsat/"
 GORSEL = "/hizmetler/3d-mimari-gorsellestirme/"
 IMAR = "/rehber/arsa-almadan-once-imar-kontrolu/"
 UCRET = "/rehber/mimari-proje-ucreti-nasil-belirlenir/"
+SUREC = "/rehber/kusadasi-villa-yapim-sureci/"
+ISKAN = "/rehber/iskan-ve-yapi-denetimi/"
+DEPREM = "/rehber/deprem-yonetmeligi-ve-zemin-etudu/"
 
 SERVICES = [
     {
@@ -333,6 +336,156 @@ UCRET_BODY = """                <p>"Mimari proje ne kadar?" sorusunun tek bir ce
                 </div>
                 <p style="margin-top:28px;font-size:.9rem;color:var(--muted)">Bu yazı genel bilgi amaçlıdır; ücret hesaplama esasları yıllara göre güncellenir.</p>"""
 
+SUREC_BODY = """                <p>Kuşadası'nda villa yaptırmak, arsadan anahtara kadar birbirine bağlı birkaç resmî adımdan geçer. Adımların sırasını bilmek, hem zaman kaybını hem de sonradan düzeltilmesi pahalı hataları önler. Bu yazıda süreci imar durumundan iskâna kadar sırasıyla anlatıyoruz.</p>
+
+                <h2 id="imar">1. İmar durumu ve kotlar</h2>
+                <p>Her şey arsanın üzerine ne yapılabileceğini gösteren imar durum belgesiyle başlar. Planlı Alanlar İmar Yönetmeliği'ne göre belediye, tapu kaydı ve aplikasyon krokisiyle yapılan başvuruda imar durumunu, onaylı jeolojik-jeoteknik etüt bilgisini ve yol kotunu 2 iş günü içinde, kanal kotunu ise 5 iş günü içinde vermek zorundadır.</p>
+                <p>İmar durumundaki TAKS, emsal, kat adedi ve çekme mesafeleri, villanın büyüklüğünü ve biçimini doğrudan belirler. Bu terimleri <a href="""" + IMAR + """">arsa almadan önce imar kontrolü</a> yazımızda ayrıntılı anlattık.</p>
+
+                <h2 id="zemin">2. Zemin ve temel etüdü</h2>
+                <p>Statik proje, parselde yapılan zemin ve temel etüdüne dayanmak zorundadır. Etüt; sondajlarla zeminin katmanlarını, taşıma gücünü, yeraltı suyunu ve deprem sırasındaki davranışını ortaya koyar. Kuşadası gibi deprem tehlikesi yüksek bir bölgede bu rapor, temel tipinden bodrum kararına kadar birçok tasarım kararını etkiler. Ayrıntılar için <a href="""" + DEPREM + """">deprem yönetmeliği ve zemin etüdü</a> yazımıza bakabilirsiniz.</p>
+
+                <h2 id="projeler">3. Mimari ve mühendislik projeleri</h2>
+                <p>Ruhsat dosyası birkaç projeden oluşur ve her birini ilgili meslek insanı hazırlar:</p>
+                <ul>
+                    <li><strong>Mimari proje:</strong> Mimar hazırlar. Vaziyet planı, kat planları, çatı planı, kesitler, görünüşler, alan hesapları, otopark ve ağaç hesapları ile ısı yalıtım raporu bu projenin parçasıdır.</li>
+                    <li><strong>Statik proje:</strong> İnşaat mühendisi hazırlar; zemin etüdüne ve deprem yönetmeliğine dayanır.</li>
+                    <li><strong>Mekanik ve elektrik projeleri:</strong> Makine ve elektrik mühendisleri hazırlar.</li>
+                    <li><strong>Aplikasyon projesi:</strong> Harita mühendisi hazırlar; binanın parsele yerleşimini gösterir.</li>
+                </ul>
+                <p>Projelerin birbiriyle uyumlu olması önemlidir. Mimari projede yapılan bir değişiklik statik ve tesisat projelerini de etkiler; bu yüzden projeleri birlikte ilerletmek süreci kısaltır.</p>
+
+                <h2 id="ruhsat">4. Yapı ruhsatı</h2>
+                <p>İmar Kanunu'nun 22. maddesine göre yapı ruhsatı başvurusu tapu, mimari, statik, elektrik ve tesisat projeleri ile röperli krokiyle yapılır. Belediye, eksiksiz bir başvuruyu 30 gün içinde sonuçlandırmak zorundadır. Dosyada eksik varsa bu eksikler bir kerede bildirilir ve düzeltilmiş başvuru 15 gün içinde sonuçlanır.</p>
+                <p>Ruhsat alınırken belediyeye bina inşaat harcı ve imar harçları ödenir. Tutarlar belediyenin yıllık tarifesine göre değiştiği için güncel rakamı Kuşadası Belediyesi'nden öğrenmek gerekir.</p>
+                <div class="lp-note-box">
+                    <p><strong>Süreler:</strong> Ruhsat tarihinden itibaren 2 yıl içinde inşaata başlanmalı ve 5 yıl içinde bitirilmelidir. Aksi halde ruhsat geçersiz olur.</p>
+                </div>
+
+                <h2 id="denetim">5. Yapı denetimi ve müteahhit</h2>
+                <p>Yapı, Yapı Denetimi Hakkında Kanun kapsamındaysa ruhsattan önce bir yapı denetim firmasıyla sözleşme yapılır. Kapsamı, firma seçimini ve ücreti <a href="""" + ISKAN + """">iskân ve yapı denetimi</a> yazımızda anlattık.</p>
+                <p>İmar Kanunu'na göre ruhsat gerektiren her yapının yetki belgesi numarası olan bir müteahhit tarafından yapılması gerekir. Yönetmelik, tek parselde en fazla iki kat ve bir bodrumdan oluşan, 500 m²'yi aşmayan kendi evini yapan mal sahibine, müteahhidin bütün sorumluluklarını üstlenmesi şartıyla geçici yetki belgesi numarası alma imkânı tanır. Bu düzenlemenin güncel ayrıntılarını başvurudan önce teyit etmenizi öneririz.</p>
+
+                <h2 id="santiye">6. İnşaat ve şantiye kontrolleri</h2>
+                <p>İnşaat süresince fenni mesuller şantiyede belirli aşamaları kontrol edip yapı denetim defterine işler. Bunlar arasında aplikasyon, kazı ve zemin testleri, temel vizesi, her katın kalıp, donatı ve beton kontrolleri, su ve ısı yalıtımı ile tesisat kontrolleri vardır. Kanal kotu ruhsat aşamasında henüz alınmadıysa en geç temel üstü vizesine kadar belediyeye verilmelidir.</p>
+                <p>Mal sahibi kendi yapısının fenni mesulü olamaz. Proje müellifleri kendi projelerinden, fenni mesuller denetimden, müteahhit ve şantiye şefi de yapının projelere uygun yapılmasından sorumludur.</p>
+
+                <h2 id="iskan">7. İskân ve abonelikler</h2>
+                <p>İnşaat bitince yapı kullanma izin belgesi, yani iskân alınır. İskân olmadan yapıya elektrik, su ve kanalizasyon bağlantısı yapılamaz. İskân başvurusunda neler istendiğini ve sürenin nasıl işlediğini <a href="""" + ISKAN + """">iskân ve yapı denetimi</a> yazımızda anlattık.</p>
+
+                <h2 id="mimar">Süreci bir mimarla planlayın</h2>
+                <p>Villa sürecinin toplam süresi arsaya, projenin büyüklüğüne ve kurumların iş yüküne göre değişir; tek bir rakam vermek doğru olmaz. Süreyi kısaltan şey, adımları baştan doğru sıraya koymak ve projeleri eksiksiz hazırlamaktır. Kuşadası, Davutlar ve Güzelçamlı'da villa projelerini arsa değerlendirmesinden uygulama çizimlerine kadar yürütüyoruz.</p>
+                <div class="lp-actions">
+                    <a class="lp-btn lp-btn-primary" href="https://wa.me/905302466903?text=Merhaba%2C%20Ku%C5%9Fadas%C4%B1%27nda%20villa%20yapt%C4%B1rmak%20istiyorum%2C%20s%C3%BCre%C3%A7%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." target="_blank" rel="noopener noreferrer">Projemi konuşalım</a>
+                </div>
+                <p style="margin-top:28px;font-size:.9rem;color:var(--muted)">Bu yazı genel bilgi amaçlıdır ve 22.12.2026 tarihindeki mevzuata göre hazırlanmıştır. Mevzuat ve belediye uygulamaları değişebilir; işlem yapmadan önce güncel bilgiyi ilgili kurumlardan teyit edin.</p>"""
+
+ISKAN_BODY = """                <p>Yapı denetimi ve iskân, ev yaptıranların en çok soru sorduğu iki konudur: Denetim firmasını kim seçer, ücretini kim öder, iskân ne zaman ve nasıl alınır? Bu yazıda güncel mevzuata göre bu soruların cevaplarını topladık.</p>
+
+                <h2 id="kapsam">Yapı denetimi hangi yapılar için zorunlu?</h2>
+                <p>4708 sayılı Yapı Denetimi Hakkında Kanun, belediye sınırları içinde ve dışında yapılan yapıları kapsar. Kanunun saydığı istisnalar şunlardır:</p>
+                <ul>
+                    <li>kamu yapıları,</li>
+                    <li>bodrum hariç en fazla iki katlı ve toplam inşaat alanı 200 m²'yi geçmeyen müstakil yapılar,</li>
+                    <li>tarımsal amaçlı yapılar,</li>
+                    <li>köy yerleşik alanlarında ve nüfusu 5.000'in altındaki belediyelerde en fazla iki katlı ve 500 m²'yi geçmeyen konutlar.</li>
+                </ul>
+                <p>Kuşadası'nın nüfusu 5.000'in çok üzerinde olduğu için burada 200 m² sınırı geçerlidir. Bir parselde birden fazla yapı varsa ve toplam alan 200 m²'yi aşıyorsa kanun uygulanır. Yani Kuşadası'ndaki villaların büyük çoğunluğu yapı denetimi kapsamındadır. Kapsam dışındaki yapılar da ruhsata tabidir ve fenni mesul mimar ve mühendislerin denetiminde yapılır.</p>
+
+                <h2 id="firma">Denetim firması nasıl belirlenir?</h2>
+                <p>Haziran 2025'te yürürlüğe giren değişiklikle firma seçimi yapının büyüklüğüne bağlandı:</p>
+                <ul>
+                    <li><strong>500 m²'ye kadar:</strong> Yapı sahibi denetim firmasını kendisi seçer.</li>
+                    <li><strong>500 m²'nin üzerinde:</strong> Bakanlığın elektronik sistemi iki firmayı sıralı olarak belirler ve yapı sahibi bunlardan biriyle sözleşme yapar.</li>
+                </ul>
+                <p>Denetim sözleşmesi, Bakanlığın belirlediği durumlar dışında feshedilemez.</p>
+
+                <h2 id="ucret">Denetim ücreti nasıl hesaplanır?</h2>
+                <p>Ücreti yapı sahibi öder; ödeme doğrudan firmaya değil, il muhasebe birimindeki bir hesaba yapılır. Ücret, yapının inşaat alanı ile Bakanlığın her yıl yayımladığı birim maliyetin çarpımından bulunan yaklaşık maliyete göre hesaplanır. Kanundaki oranlar şunlardır:</p>
+                <dl>
+                    <dt>1.000 m²'ye kadar</dt>
+                    <dd>Yaklaşık maliyetin %1,75'i.</dd>
+                    <dt>1.001–50.000 m² arası</dt>
+                    <dd>Yaklaşık maliyetin %1,5'i.</dd>
+                    <dt>50.000 m²'nin üzeri</dt>
+                    <dd>Yaklaşık maliyetin %1,25'i.</dd>
+                </dl>
+                <p>Elektronik sistemle atanmayan işlerde bu oran %3,5'e kadar artırılabilir. İnşaat bir yıldan uzun sürerse oran her yıl için %5 artar. Ücrete KDV dahil değildir ve firma bunun dışında ödeme isteyemez.</p>
+                <div class="lp-note-box">
+                    <p><strong>Sorumluluk süresi:</strong> Denetim firması, iskân tarihinden itibaren taşıyıcı sistemden 15 yıl, diğer kısımlardan 2 yıl sorumludur.</p>
+                </div>
+
+                <h2 id="iskan-nedir">İskân nedir, nereden alınır?</h2>
+                <p>İskân, resmî adıyla yapı kullanma izin belgesi, yapının ruhsata ve projelere uygun tamamlandığını gösterir. Ruhsatı veren kurumdan, Kuşadası'nda Kuşadası Belediyesi'nden alınır ve 5 yıllık ruhsat süresi içinde alınması gerekir.</p>
+
+                <h2 id="belgeler">İskân başvurusunda neler istenir?</h2>
+                <p>Planlı Alanlar İmar Yönetmeliği, istenebilecek belgeleri sınırlar: başvuru dilekçesi veya formu, fenni mesullerin ya da yapı denetim firmasının raporları, enerji kimlik belgesi ve yapının fotoğrafları. Yönetmelik, bunların dışında fatura, itfaiye veya sığınak raporu ve vergi makbuzu gibi belgelerin istenemeyeceğini açıkça yazar.</p>
+                <p>Ortak alanları tamamlanmış yapılarda bağımsız bölümler için kısmi iskân da alınabilir.</p>
+
+                <h2 id="sure">İskân ne kadar sürer?</h2>
+                <p>Belediye, iskân başvurusunu 30 gün içinde sonuçlandırmak zorundadır. İmar Kanunu'nun 30. maddesine göre bu süre içinde karar verilmezse izin verilmiş sayılır.</p>
+
+                <h2 id="iskansiz">İskânsız yapının sonuçları</h2>
+                <ul>
+                    <li><strong>Abonelik:</strong> İskân alınmamış yapıya elektrik, su, kanalizasyon ve iletişim bağlantısı yapılamaz.</li>
+                    <li><strong>Tapu:</strong> Kat irtifakı, ancak yapının tamamı için iskân alındıktan sonra kat mülkiyetine geçer.</li>
+                    <li><strong>İmar aykırılığı:</strong> Ruhsata aykırı yapılarda tapuya beyan düşülür.</li>
+                </ul>
+
+                <h2 id="mimar">Projeyi baştan iskâna göre hazırlayın</h2>
+                <p>İskân aşamasındaki sorunların çoğu, uygulamanın onaylı projeden sapmasından çıkar. Projeyi baştan uygulanabilir hazırlamak ve şantiyede değişiklik gerekirse bunu tadilat projesiyle kayda geçirmek, iskânı sorunsuz hale getirir.</p>
+                <div class="lp-actions">
+                    <a class="lp-btn lp-btn-primary" href="https://wa.me/905302466903?text=Merhaba%2C%20yap%C4%B1%20ruhsat%C4%B1%20ve%20isk%C3%A2n%20s%C3%BCreci%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">Süreci konuşalım</a>
+                </div>
+                <p style="margin-top:28px;font-size:.9rem;color:var(--muted)">Bu yazı genel bilgi amaçlıdır ve 22.12.2026 tarihindeki mevzuata göre hazırlanmıştır. Mevzuat ve belediye uygulamaları değişebilir; işlem yapmadan önce güncel bilgiyi ilgili kurumlardan teyit edin.</p>"""
+
+DEPREM_BODY = """                <p>Kuşadası, Türkiye'nin deprem tehlikesi yüksek bölgelerinden birindedir. Bu yüzden bir evin güvenliği, mimari tasarım kadar zeminin doğru tanınmasına ve deprem yönetmeliğinin doğru uygulanmasına bağlıdır. Bu yazıda Türkiye Bina Deprem Yönetmeliği'nin ev sahibini ilgilendiren kavramlarını ve zemin etüdünün ne içerdiğini anlatıyoruz.</p>
+
+                <h2 id="yonetmelik">Türkiye Bina Deprem Yönetmeliği</h2>
+                <p>Bugün geçerli olan Türkiye Bina Deprem Yönetmeliği, 18 Mart 2018'de Resmî Gazete'de yayımlandı ve 1 Ocak 2019'da yürürlüğe girdi. Yönetmelik, deprem hesabını il veya bölge yerine parselin koordinatına göre belirlenen tehlike değerlerine dayandırır. Bu yazının hazırlandığı tarihte, 6 Şubat 2023 depremlerinden sonra yönetmelikte Resmî Gazete'de yayımlanmış bir değişiklik bulunmuyor.</p>
+
+                <h2 id="tehlike">Kuşadası'nın deprem tehlikesi</h2>
+                <p>AFAD'ın <a href="https://tdth.afad.gov.tr/" target="_blank" rel="noopener">Türkiye Deprem Tehlike Haritaları</a> uygulamasında herhangi bir parselin koordinatını girerek tehlike değerlerini görebilirsiniz. Kuşadası merkezde (Camikebir) 475 yılda bir aşılma olasılığı olan depremin en büyük yer ivmesi (PGA) yaklaşık 0,44 g, Davutlar'da yaklaşık 0,49 g çıkıyor.</p>
+                <p>Yönetmeliğe göre konutlarda kısa periyot tasarım spektral ivme katsayısı (S<sub>DS</sub>) 0,75 ve üzerindeyse yapı en sıkı deprem tasarım sınıfına (DTS 1) girer. Kuşadası merkezde bu katsayı zemin sınıfına göre yaklaşık 1,1 ile 1,3 arasında çıkıyor; yani Kuşadası'ndaki bir villa en sıkı kurallarla tasarlanır.</p>
+
+                <h2 id="zemin-sinifi">Zemin sınıfı neden önemli?</h2>
+                <p>Aynı deprem, sert kaya üzerindeki bir binayı ve gevşek alüvyon üzerindeki bir binayı çok farklı sarsar. Yönetmelik zemini, üst 30 metredeki ortalama kayma dalgası hızına göre sınıflandırır:</p>
+                <dl>
+                    <dt>ZA ve ZB</dt>
+                    <dd>Sağlam ve az ayrışmış kaya zeminler.</dd>
+                    <dt>ZC</dt>
+                    <dd>Çok sıkı kum ve çakıl, sert kil ya da ayrışmış kaya.</dd>
+                    <dt>ZD</dt>
+                    <dd>Orta sıkı kum ve çakıl, katı kil.</dd>
+                    <dt>ZE</dt>
+                    <dd>Gevşek kum ve yumuşak kil.</dd>
+                    <dt>ZF</dt>
+                    <dd>Sıvılaşma riski taşıyan zeminler, turba ve çok yumuşak killer gibi sahaya özel inceleme gerektiren zeminler.</dd>
+                </dl>
+                <p>Zemin zayıfladıkça tasarımda kullanılan deprem kuvvetleri büyür; ZF sınıfında ise ayrıca sahaya özel analiz gerekir.</p>
+
+                <h2 id="etut">Zemin etüdü neleri içerir?</h2>
+                <p>Statik proje, zemin ve temel etüdüne dayanmak zorundadır. Etüdü jeoloji, jeofizik ve inşaat mühendisleri hazırlar; yapı denetim firması da ruhsattan önce raporu kontrol eder. Yönetmeliğe göre etüt kabaca şunları içerir:</p>
+                <ul>
+                    <li><strong>Sondaj:</strong> Bina oturum alanının her 300 m²'si için en az bir sondaj; derinlik en az bina genişliğinin 1,5 katı ya da yapının zemine etkisinin ihmal edilebilir düzeye indiği seviye.</li>
+                    <li><strong>Arazi deneyleri:</strong> Yaklaşık her 1,5 metrede bir standart penetrasyon deneyi (SPT); mümkünse koni penetrasyon deneyi (CPT).</li>
+                    <li><strong>Numune ve laboratuvar:</strong> Örselenmiş ve örselenmemiş numuneler, yeraltı suyu ölçümü ve laboratuvar deneyleri.</li>
+                    <li><strong>Raporlar:</strong> Arazi ve laboratuvar verilerini içeren veri raporu ile tasarım önerilerini içeren geoteknik rapor.</li>
+                </ul>
+
+                <h2 id="sivilasma">Kıyıda sıvılaşma riski</h2>
+                <p>Yeraltı su seviyesinin altında kalan gevşek kumlar ve plastik olmayan siltler, güçlü bir depremde taşıma gücünü kaybedebilir; buna sıvılaşma denir. Kuşadası'nın kıyı şeridi ve dere yataklarındaki alüvyon zeminler bu açıdan dikkat ister. Yönetmelik, bu tür zeminlerde sıvılaşma değerlendirmesini zorunlu tutar. Risk çıkarsa zemin iyileştirmesi veya kazıklı temel gibi çözümler gerekebilir; bu da maliyeti ve tasarımı baştan etkiler.</p>
+                <div class="lp-note-box">
+                    <p><strong>Yeni düzenleme:</strong> 2026'da 4708 sayılı Kanun'a eklenen hükümle zemin ve temel etütlerinin Bakanlıktan izin almış etüt kuruluşlarınca yapılması öngörüldü. Uygulama 31 Aralık 2026'dan itibaren önce pilot illerde başlıyor. Arsanızın bulunduğu ilin kapsamda olup olmadığını başvuru sırasında teyit edin.</p>
+                </div>
+
+                <h2 id="mimar">Mimar için ne anlama geliyor?</h2>
+                <p>Zemin etüdü yalnızca statik projenin konusu değildir. Bodrum yapıp yapmamak, binanın arazideki yeri, kütlenin sadeliği ve taşıyıcı sistemin düzeni gibi kararlar mimari tasarımın başında verilir ve depremdeki davranışı doğrudan etkiler. Bu yüzden zemin etüdünün tasarımın başında yapılmasını ve mimari kararların statik projeyle birlikte alınmasını öneriyoruz.</p>
+                <div class="lp-actions">
+                    <a class="lp-btn lp-btn-primary" href="https://wa.me/905302466903?text=Merhaba%2C%20arsam%20i%C3%A7in%20zemin%20ve%20deprem%20durumu%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9F%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">Arsamı değerlendirin</a>
+                </div>
+                <p style="margin-top:28px;font-size:.9rem;color:var(--muted)">Bu yazı genel bilgi amaçlıdır ve 22.12.2026 tarihindeki mevzuata göre hazırlanmıştır. Mevzuat ve belediye uygulamaları değişebilir; işlem yapmadan önce güncel bilgiyi ilgili kurumlardan teyit edin.</p>"""
+
 GUIDES = [
     {
         "path": IMAR,
@@ -380,6 +533,78 @@ GUIDES = [
             ("Uygulama projesi ve ruhsat", UYG, "Uygulama projesinde hangi çizimler var?"),
             ("Kuşadası villa projesi", VILLA, "Villa projesinin aşamaları."),
             ("Arsa almadan önce imar kontrolü", IMAR, "Rehber: imar durumu nasıl okunur?"),
+        ],
+    },
+    {
+        "path": SUREC,
+        "crumb": 'Villa Yapım Süreci',
+        "article": True,
+        "published": "2026-12-22",
+        "headline": "Kuşadası'nda villa yapım süreci: arsadan iskâna adım adım",
+        "title": "Kuşadası'nda Villa Yapım Süreci: Adım Adım | BG Studio",
+        "description": "Kuşadası'nda villa yaptırırken imar durumu, zemin etüdü, projeler, yapı ruhsatı, yapı denetimi, şantiye kontrolleri ve iskân adımları ile yasal süreler.",
+        "wa": "Merhaba, Kuşadası'nda villa yaptırmak istiyorum, süreç hakkında görüşmek istiyorum.",
+        "h1": 'Villa yapım süreci',
+        "h1_em": 'arsadan iskâna',
+        "lead": "Kuşadası'nda villa yaptırırken izlenen resmî adımlar: imar durumu, zemin etüdü, projeler, ruhsat, yapı denetimi, şantiye kontrolleri ve iskân.",
+        "second_href": '#imar',
+        "second_label": "Yazıyı okuyun",
+        "image": 'coastal-residence-01',
+        "image_alt": 'Kıyıda modern villa, mimari dış mekân görseli',
+        "image_caption": 'Kıyı Konutu · mimari tasarım',
+        "body": SUREC_BODY,
+        "related": [
+            ('Kuşadası villa projesi', VILLA, 'Arsadan uygulama çizimine villa tasarımı.'),
+            ('İskân ve yapı denetimi', ISKAN, 'Rehber: denetim firması, ücret ve iskân.'),
+            ('Deprem yönetmeliği ve zemin etüdü', DEPREM, "Rehber: Kuşadası'nda zemin ve deprem."),
+        ],
+    },
+    {
+        "path": ISKAN,
+        "crumb": 'İskân ve Yapı Denetimi',
+        "article": True,
+        "published": "2026-12-22",
+        "headline": 'İskân ve yapı denetimi: kim seçer, kim öder, nasıl alınır?',
+        "title": 'İskân ve Yapı Denetimi Rehberi | Kuşadası | BG Studio',
+        "description": 'Yapı denetimi hangi yapılar için zorunlu, firma nasıl seçilir, ücret nasıl hesaplanır? İskân için istenen belgeler, süre ve iskânsız yapının sonuçları.',
+        "wa": 'Merhaba, yapı ruhsatı ve iskân süreci hakkında bilgi almak istiyorum.',
+        "h1": 'İskân ve',
+        "h1_em": 'yapı denetimi',
+        "lead": 'Yapı denetim firmasını kim seçer, ücretini kim öder, iskân nasıl ve ne kadar sürede alınır? Güncel mevzuata göre cevaplar.',
+        "second_href": '#kapsam',
+        "second_label": "Yazıyı okuyun",
+        "image": 'stone-courtyard-house-02',
+        "image_alt": 'Avlulu taş villa, mimari dış mekân görseli',
+        "image_caption": 'Avlulu Taş Villa · mimari tasarım',
+        "body": ISKAN_BODY,
+        "related": [
+            ('Uygulama projesi ve ruhsat', UYG, 'Ruhsat sürecinde mimari projenin yeri.'),
+            ("Kuşadası'nda villa yapım süreci", SUREC, 'Rehber: arsadan iskâna adımlar.'),
+            ('Mimari proje ücreti nasıl belirlenir?', UCRET, 'Rehber: ücreti belirleyen etkenler.'),
+        ],
+    },
+    {
+        "path": DEPREM,
+        "crumb": 'Deprem Yönetmeliği ve Zemin Etüdü',
+        "article": True,
+        "published": "2026-12-22",
+        "headline": "Deprem yönetmeliği ve zemin etüdü: Kuşadası'nda ev yaptıranlar için",
+        "title": 'Deprem Yönetmeliği ve Zemin Etüdü | Kuşadası | BG Studio',
+        "description": "Kuşadası'nın deprem tehlike değerleri, Türkiye Bina Deprem Yönetmeliği'nde zemin sınıfları, zemin etüdünün içeriği ve kıyıda sıvılaşma riski.",
+        "wa": 'Merhaba, arsam için zemin ve deprem durumu hakkında görüş almak istiyorum.',
+        "h1": 'Deprem yönetmeliği',
+        "h1_em": 've zemin etüdü',
+        "lead": "Kuşadası'nın deprem tehlikesi, zemin sınıfları, zemin etüdünde neler yapılır ve kıyıdaki sıvılaşma riski neden önemlidir?",
+        "second_href": '#yonetmelik',
+        "second_label": "Yazıyı okuyun",
+        "image": 'alpine-stone-house-02',
+        "image_alt": 'Taş ev, araziye oturan mimari kütle görseli',
+        "image_caption": 'Taş Dağ Evi · mimari tasarım',
+        "body": DEPREM_BODY,
+        "related": [
+            ('Arsa almadan önce imar kontrolü', IMAR, 'Rehber: imar durumu nasıl okunur?'),
+            ("Kuşadası'nda villa yapım süreci", SUREC, 'Rehber: arsadan iskâna adımlar.'),
+            ('Kuşadası villa projesi', VILLA, 'Arsadan uygulama çizimine villa tasarımı.'),
         ],
     },
 ]

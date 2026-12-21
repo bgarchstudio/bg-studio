@@ -55,6 +55,9 @@ GENERATED = [
     "rehber/index.html",
     "rehber/arsa-almadan-once-imar-kontrolu/index.html",
     "rehber/mimari-proje-ucreti-nasil-belirlenir/index.html",
+    "rehber/kusadasi-villa-yapim-sureci/index.html",
+    "rehber/iskan-ve-yapi-denetimi/index.html",
+    "rehber/deprem-yonetmeligi-ve-zemin-etudu/index.html",
 ]
 LD_RE = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 TIME_RE = re.compile(r'(<span class="site-updated">.*?<time datetime=")[^"]*(">)[^<]*(</time>)', re.S)

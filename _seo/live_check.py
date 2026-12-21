@@ -14,7 +14,8 @@ from pathlib import Path
 BASE = "https://bgstudio.com.tr"
 ROOT = Path(__file__).resolve().parent.parent
 SERVICES = ["kusadasi-villa-projesi", "kusadasi-ic-mimarlik", "uygulama-projesi-ve-ruhsat", "3d-mimari-gorsellestirme"]
-GUIDES = ["arsa-almadan-once-imar-kontrolu", "mimari-proje-ucreti-nasil-belirlenir"]
+GUIDES = ["arsa-almadan-once-imar-kontrolu", "mimari-proje-ucreti-nasil-belirlenir",
+          "kusadasi-villa-yapim-sureci", "iskan-ve-yapi-denetimi", "deprem-yonetmeligi-ve-zemin-etudu"]
 PAGES = ([BASE + "/", BASE + "/kusadasi-mimar/", BASE + "/rehber/"]
          + [f"{BASE}/hizmetler/{s}/" for s in SERVICES] + [f"{BASE}/rehber/{g}/" for g in GUIDES])
 UA = {"User-Agent": "bgstudio-seo-check/1.0"}

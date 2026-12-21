@@ -136,6 +136,15 @@
     <image:image>
       <image:loc>https://bgstudio.com.tr/modern-clinic-03-900.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://bgstudio.com.tr/coastal-residence-01-900.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bgstudio.com.tr/stone-courtyard-house-02-900.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bgstudio.com.tr/alpine-stone-house-02-900.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://bgstudio.com.tr/rehber/arsa-almadan-once-imar-kontrolu/</loc>
@@ -143,6 +152,18 @@
   </url>
   <url>
     <loc>https://bgstudio.com.tr/rehber/mimari-proje-ucreti-nasil-belirlenir/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://bgstudio.com.tr/rehber/kusadasi-villa-yapim-sureci/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://bgstudio.com.tr/rehber/iskan-ve-yapi-denetimi/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://bgstudio.com.tr/rehber/deprem-yonetmeligi-ve-zemin-etudu/</loc>
     <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>
