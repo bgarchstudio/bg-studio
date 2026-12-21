@@ -14,6 +14,7 @@ UCRET = "/rehber/mimari-proje-ucreti-nasil-belirlenir/"
 SERVICES = [
     {
         "path": VILLA,
+        "film_image": "stone-courtyard-house-03",
         "crumb": "Villa Projesi",
         "card": "Manzara, güneş ve rüzgârla birlikte kurgulanan villa ve yazlık tasarımı.",
         "title": "Kuşadası Villa Projesi | Mimari Tasarım | BG Studio",
@@ -67,6 +68,7 @@ SERVICES = [
     },
     {
         "path": IC,
+        "film_image": "marina-bistro-03",
         "crumb": "İç Mimarlık",
         "card": "Daire, villa, yazlık ve ticari mekânlarda iç mekân tasarımı.",
         "title": "Kuşadası İç Mimar | İç Mekân Tasarımı | BG Studio",
@@ -119,6 +121,7 @@ SERVICES = [
     },
     {
         "path": UYG,
+        "film_image": "alpine-stone-house-03",
         "crumb": "Uygulama Projesi ve Ruhsat",
         "card": "Tasarımı sahada uygulanacak ve ruhsata sunulacak çizimlere dönüştürmek.",
         "title": "Uygulama Projesi ve Ruhsat Süreci | Kuşadası | BG Studio",
@@ -171,6 +174,7 @@ SERVICES = [
     },
     {
         "path": GORSEL,
+        "film_image": "marina-interior-02",
         "crumb": "3D Görselleştirme",
         "card": "Satış, sunum ve onay için fotogerçekçi iç ve dış mekân görselleri.",
         "title": "Kuşadası 3D Mimari Görselleştirme ve Render | BG Studio",
