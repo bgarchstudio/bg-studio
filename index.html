@@ -1325,6 +1325,10 @@ body.whatsapp-chat-open .mobile-contact-bar{opacity:0!important;visibility:hidde
     <!-- Copy guard: same as the NFC menu pages. Text fields stay editable. -->
     <style id="copy-guard">html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img,svg,video,canvas{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}</style>
     <script>(function(){var d=document;function ed(t){return !!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))}d.addEventListener('contextmenu',function(e){if(!ed(e.target))e.preventDefault()},true);['copy','cut','selectstart'].forEach(function(n){d.addEventListener(n,function(e){if(!ed(e.target))e.preventDefault()},true)});d.addEventListener('dragstart',function(e){if(!ed(e.target))e.preventDefault()},true);d.addEventListener('keydown',function(e){var k=String(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;if(k==='f12'||(c&&(k==='u'||k==='s'))||(c&&(e.shiftKey||e.altKey)&&(k==='i'||k==='j'||k==='c'||k==='u'))){e.preventDefault();e.stopPropagation()}},true)})();</script>
+<script>
+/* Step copy fades in when a pinned step changes; skipped for reduced motion. */
+window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;els.forEach(function(el,i){if(!el||!el.animate)return;el.getAnimations&&el.getAnimations().forEach(function(a){a.cancel()});el.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:420,delay:i*40,easing:"cubic-bezier(.22,1,.36,1)",fill:"backwards"})})};
+</script>
 </head>
 <body>
     <div id="bgScrollProgressTrack" aria-hidden="true">
@@ -1358,7 +1362,7 @@ body.whatsapp-chat-open .mobile-contact-bar{opacity:0!important;visibility:hidde
             <source media="(max-width: 768px)" type="image/webp" srcset="hero-poster-mobile.webp">
             <img src="hero-poster-desktop.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
         </picture>
-        <video class="video-bg" loop muted playsinline webkit-playsinline preload="none" data-mobile-src="head-city-mobile.mp4" data-desktop-src="head-city-desktop.mp4" aria-hidden="true"></video>
+        <video class="video-bg" loop muted playsinline webkit-playsinline preload="none" poster="hero-poster-desktop.webp" data-mobile-src="head-city-mobile.mp4" data-desktop-src="head-city-desktop.mp4" aria-hidden="true"></video>
 
         <div class="hero-ambient" aria-hidden="true"></div>
         <div class="hero-architecture-lines" aria-hidden="true">
@@ -3455,7 +3459,8 @@ body.whatsapp-chat-open .mobile-contact-bar{opacity:0!important;visibility:hidde
         };
 
         if (siteNav && heroCinematic) {
-            syncHeroNav();
+            // First sync after the first frame: reading scrollY here would force layout mid-parse.
+            window.requestAnimationFrame(syncHeroNav);
             window.addEventListener('scroll', syncHeroNav, { passive: true });
         }
 
@@ -3583,6 +3588,7 @@ body.whatsapp-chat-open .mobile-contact-bar{opacity:0!important;visibility:hidde
         if (kickerEl) kickerEl.textContent = window.bgTranslateString ? window.bgTranslateString(data.kicker) : data.kicker;
         if (titleEl) titleEl.textContent = window.bgTranslateString ? window.bgTranslateString(data.title) : data.title;
         if (textEl) textEl.textContent = window.bgTranslateString ? window.bgTranslateString(data.text) : data.text;
+        if (window.bgSwapText) window.bgSwapText([indexEl, kickerEl, titleEl, textEl]);
     }
 
     function measure(){
@@ -3618,7 +3624,7 @@ body.whatsapp-chat-open .mobile-contact-bar{opacity:0!important;visibility:hidde
             measure();
             updateFromScroll();
             // Keep the strip on the active step after rotation or resize.
-            scrollTrackTo(Math.max(0, activeIndex), false);
+            if (activeIndex > 0) scrollTrackTo(activeIndex, false);
         });
     }
 
@@ -3658,63 +3664,8 @@ body.whatsapp-chat-open .mobile-contact-bar{opacity:0!important;visibility:hidde
         item.addEventListener('click', () => scrollToIndex(index));
     });
 
-    // Desktop: one wheel gesture moves exactly one step, the same for every
-    // step. Inertia and fast flicks are swallowed until the wheel goes quiet;
-    // past the first or last step the page scrolls normally so the section
-    // never traps anyone.
-    let wheelLockedAt = 0;
-    let lastWheelAt = 0;
-    let lastWheelOutside = true;
-
-    window.addEventListener('wheel', event => {
-        if (!isPinned() || event.ctrlKey) return;
-        const dir = Math.sign(event.deltaY);
-        if (!dir) return;
-
-        const now = performance.now();
-        const sinceLast = now - lastWheelAt;
-        lastWheelAt = now;
-
-        const p = currentProgress();
-        if (p < 0 || p > 1) {
-            lastWheelOutside = true;
-            return;
-        }
-        // A gesture that began outside the section and is still running only
-        // lands on the edge step; it must not carry on into the next one.
-        const entering = lastWheelOutside && sinceLast < 220;
-        lastWheelOutside = false;
-
-        if (wheelLockedAt && (now - wheelLockedAt < 650 || sinceLast < 220)) {
-            event.preventDefault();
-            return;
-        }
-
-        let next = activeIndex + dir;
-        if (entering) next = dir > 0 ? 0 : items.length - 1;
-        if (next < 0 || next >= items.length) {
-            wheelLockedAt = 0;
-            return;
-        }
-
-        event.preventDefault();
-        wheelLockedAt = now;
-        scrollToProgress(stepCentre(next));
-    }, {passive:false});
-
-    // Scrollbar and keys: once scrolling stops between the first and last step,
-    // settle on the nearest step instead of resting half way.
-    let settleTimer = 0;
-    window.addEventListener('scroll', () => {
-        if (!isPinned()) return;
-        clearTimeout(settleTimer);
-        settleTimer = setTimeout(() => {
-            const p = currentProgress();
-            if (p <= stepCentre(0) || p >= stepCentre(items.length - 1)) return;
-            const target = stepCentre(Math.round(p * items.length - 0.5));
-            if (Math.abs(target - p) > 0.01) scrollToProgress(target);
-        }, 160);
-    }, {passive:true});
+    // Scrolling stays native: the wheel, trackpad and keys move the page freely and
+    // the active step simply follows the scroll position (no locking, no snapping).
 
     if (track) {
         // The strip's snap position is the active step; the hint fades after the first swipe.
@@ -3856,6 +3807,7 @@ body.whatsapp-chat-open .mobile-contact-bar{opacity:0!important;visibility:hidde
         if (kickerEl) kickerEl.textContent = window.bgTranslateString ? window.bgTranslateString(data.kicker) : data.kicker;
         if (titleEl) titleEl.textContent = window.bgTranslateString ? window.bgTranslateString(data.title) : data.title;
         if (textEl) textEl.textContent = window.bgTranslateString ? window.bgTranslateString(data.text) : data.text;
+        if (window.bgSwapText) window.bgSwapText([indexEl, kickerEl, titleEl, textEl]);
 
         const discreteProgress = steps.length > 1 ? index / (steps.length - 1) : 1;
         section.style.setProperty('--process-progress', discreteProgress.toFixed(4));
@@ -3925,58 +3877,8 @@ body.whatsapp-chat-open .mobile-contact-bar{opacity:0!important;visibility:hidde
         step.addEventListener('click', () => scrollToIndex(index));
     });
 
-    // One wheel gesture = one step; a gesture that crosses into the section only
-    // lands on the edge step; past the first or last step the page scrolls on.
-    let wheelLockedAt = 0;
-    let lastWheelAt = 0;
-    let lastWheelOutside = true;
-
-    window.addEventListener('wheel', event => {
-        if (!isPinned() || event.ctrlKey) return;
-        const dir = Math.sign(event.deltaY);
-        if (!dir) return;
-
-        const now = performance.now();
-        const sinceLast = now - lastWheelAt;
-        lastWheelAt = now;
-
-        const p = currentProgress();
-        if (p < 0 || p > 1) {
-            lastWheelOutside = true;
-            return;
-        }
-        const entering = lastWheelOutside && sinceLast < 220;
-        lastWheelOutside = false;
-
-        if (wheelLockedAt && (now - wheelLockedAt < 650 || sinceLast < 220)) {
-            event.preventDefault();
-            return;
-        }
-
-        let next = activeIndex + dir;
-        if (entering) next = dir > 0 ? 0 : steps.length - 1;
-        if (next < 0 || next >= steps.length) {
-            wheelLockedAt = 0;
-            return;
-        }
-
-        event.preventDefault();
-        wheelLockedAt = now;
-        scrollToProgress(stepCentre(next));
-    }, {passive:false});
-
-    // Scrollbar and keys: settle on the nearest step when scrolling stops.
-    let settleTimer = 0;
-    window.addEventListener('scroll', () => {
-        if (!isPinned()) return;
-        clearTimeout(settleTimer);
-        settleTimer = setTimeout(() => {
-            const p = currentProgress();
-            if (p <= stepCentre(0) || p >= stepCentre(steps.length - 1)) return;
-            const target = stepCentre(Math.round(p * steps.length - 0.5));
-            if (Math.abs(target - p) > 0.01) scrollToProgress(target);
-        }, 160);
-    }, {passive:true});
+    // Scrolling stays native: the wheel, trackpad and keys move the page freely and
+    // the active step simply follows the scroll position (no locking, no snapping).
 
     // Phones and tablets (not pinned): the step crossing the middle of the
     // screen lights up, so the list reads 01-04 as you scroll down. Only the
@@ -6459,7 +6361,7 @@ body.whatsapp-chat-open .mobile-contact-bar{opacity:0!important;visibility:hidde
 @media (min-width: 1100px) and (min-height: 760px) {
     #services.services-editorial,
     #process.process-editorial{
-        --pin-scroll-distance: 180vh;
+        --pin-scroll-distance: 120vh;
         height: calc(100vh + var(--pin-scroll-distance));
         min-height: 0!important;
         padding: 0!important;
@@ -6841,11 +6743,11 @@ body.whatsapp-chat-open .mobile-contact-bar{opacity:0!important;visibility:hidde
     animation: bgstudioLightBeam 1.7s cubic-bezier(.33,.1,.25,1) both;
 }
 
-/* Services pin: a longer scroll per step so the four steps read one by one. */
+/* Pinned steps: about three wheel notches per step; scrolling is never locked. */
 @media (min-width: 1100px) and (min-height: 760px) {
     #services.services-editorial,
     #process.process-editorial{
-        --pin-scroll-distance: 260vh;
+        --pin-scroll-distance: 140vh;
     }
 }
 
@@ -8025,7 +7927,7 @@ body.whatsapp-chat-open .mobile-contact-bar{opacity:0!important;visibility:hidde
 /* ===== EXPLODED ARCHITECTURE 1.9.5.1 / DESKTOP ONLY ===== */
 #exploded-architecture{
     --exploded-stage-height:100vh;
-    --exploded-scrub-distance:280vh;
+    --exploded-scrub-distance:220vh;
     position:relative;
     width:100%;
     background:#030303;
