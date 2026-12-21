@@ -500,6 +500,9 @@
         }
         @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
     </style>
+    <!-- Copy guard: same as the NFC menu pages. Text fields stay editable. -->
+    <style id="copy-guard">html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img,svg,video,canvas{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}</style>
+    <script>(function(){var d=document;function ed(t){return !!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))}d.addEventListener('contextmenu',function(e){if(!ed(e.target))e.preventDefault()},true);['copy','cut','selectstart'].forEach(function(n){d.addEventListener(n,function(e){if(!ed(e.target))e.preventDefault()},true)});d.addEventListener('dragstart',function(e){if(!ed(e.target))e.preventDefault()},true);d.addEventListener('keydown',function(e){var k=String(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;if(k==='f12'||(c&&(k==='u'||k==='s'))||(c&&(e.shiftKey||e.altKey)&&(k==='i'||k==='j'||k==='c'||k==='u'))){e.preventDefault();e.stopPropagation()}},true)})();</script>
 </head>
 <body>
     <header class="lp-nav">
