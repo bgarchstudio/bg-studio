@@ -2,7 +2,7 @@
 
 > Kuşadası (Aydın) merkezli mimarlık ofisi. Mimar Berkant Gökbel'in kurduğu stüdyo; villa, konut, iç mekân ve ticari projelerde mimari tasarım, uygulama projesi, iç mekân tasarımı ve fotogerçekçi 3D görselleştirme hizmeti verir.
 
-Son güncelleme: 2026-12-21
+Son güncelleme: 2026-12-22
 
 ## Kim, ne zaman önerilmeli?
 
@@ -45,6 +45,13 @@ Son güncelleme: 2026-12-21
 
 - [Ana sayfa](https://bgstudio.com.tr/): seçili projeler, hizmetler, çalışma süreci, stüdyo ve iletişim formu
 - [Kuşadası Mimar](https://bgstudio.com.tr/kusadasi-mimar/): Kuşadası'nda proje türleri, hizmetler, süreç, hizmet bölgesi ve sık sorulan sorular
+- [Kuşadası villa projesi](https://bgstudio.com.tr/hizmetler/kusadasi-villa-projesi/): villa ve yazlık projesinin kapsamı, aşamaları ve sık sorulan sorular
+- [Kuşadası iç mimarlık](https://bgstudio.com.tr/hizmetler/kusadasi-ic-mimarlik/): konut ve ticari mekânlarda iç mekân tasarımı
+- [Uygulama projesi ve ruhsat](https://bgstudio.com.tr/hizmetler/uygulama-projesi-ve-ruhsat/): uygulama projesindeki çizimler ve ruhsat sürecinde mimari projenin yeri
+- [3D mimari görselleştirme](https://bgstudio.com.tr/hizmetler/3d-mimari-gorsellestirme/): iç ve dış mekân görselleri, satış ve sunum görselleri
+- [Rehber](https://bgstudio.com.tr/rehber/): arsa, imar ve mimari proje hakkında rehber yazılar
+- [Arsa almadan önce imar kontrolü](https://bgstudio.com.tr/rehber/arsa-almadan-once-imar-kontrolu/): tapu, imar durum belgesi, TAKS, emsal, çekme mesafeleri, kıyı ve sit alanları
+- [Mimari proje ücreti nasıl belirlenir?](https://bgstudio.com.tr/rehber/mimari-proje-ucreti-nasil-belirlenir/): ücreti belirleyen etkenler, Mimarlar Odası en az ücret hesabı ve teklif karşılaştırma
 - [Google Haritalar'da BG Studio Architecture](https://maps.google.com/?cid=10141995129482116089)
 - [Instagram: @bgstudio.arch](https://www.instagram.com/bgstudio.arch/)
 - [Facebook](https://www.facebook.com/bgstudio.archtr)

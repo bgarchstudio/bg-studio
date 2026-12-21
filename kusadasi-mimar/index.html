@@ -62,7 +62,7 @@
       "breadcrumb": {
         "@id": "https://bgstudio.com.tr/kusadasi-mimar/#breadcrumb"
       },
-      "dateModified": "2026-12-21",
+      "dateModified": "2026-12-22",
       "author": {
         "@id": "https://bgstudio.com.tr/#berkant-gokbel"
       },
@@ -499,6 +499,9 @@
             .lp-btn{flex:1 1 100%}
         }
         @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+        .lp-card h3 a{text-decoration:none;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat;transition:background-size .45s cubic-bezier(.22,1,.36,1),color .3s ease}
+        .lp-card h3 a::after{content:" \2197";color:var(--gold);font-size:.7em}
+        .lp-card h3 a:hover{color:var(--gold-soft);background-size:100% 1px}
     </style>
     <!-- Copy guard: same as the NFC menu pages. Text fields stay editable. -->
     <style id="copy-guard">html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img,svg,video,canvas{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}</style>
@@ -519,7 +522,7 @@
             </div>
             <div class="rail">
                 <nav class="lp-crumbs" aria-label="Sayfa konumu">
-                    <a href="/">BG Studio Architecture</a> / <span>Kuşadası Mimar</span>
+                    <a href="/" lang="en">BG Studio Architecture</a> / <span>Kuşadası Mimar</span>
                 </nav>
                 <span class="lp-kicker">Kuşadası Mimarlık Ofisi</span>
                 <h1>Kuşadası'nda mimar <em>tasarımdan uygulama projesine</em></h1>
@@ -579,19 +582,19 @@
                 <p>Hizmetleri ayrı ayrı veya fikirden teslime kadar tek bir kapsam olarak sunuyoruz.</p>
                 <div class="lp-grid">
                     <article class="lp-card">
-                        <h3>Mimari tasarım</h3>
+                        <h3><a href="/hizmetler/kusadasi-villa-projesi/">Mimari tasarım ve villa projesi</a></h3>
                         <p>İhtiyaç analizi, konsept ve avan proje. İşlev, oran, malzeme ve kullanıcı deneyimini birlikte ele alan tasarım kararları.</p>
                     </article>
                     <article class="lp-card">
-                        <h3>Uygulama projesi</h3>
+                        <h3><a href="/hizmetler/uygulama-projesi-ve-ruhsat/">Uygulama projesi</a></h3>
                         <p>Plan, kesit, görünüş ve detay çizimleriyle tasarımı sahada okunabilir ve uygulanabilir bir proje setine dönüştürüyoruz.</p>
                     </article>
                     <article class="lp-card">
-                        <h3>İç mekân tasarımı</h3>
+                        <h3><a href="/hizmetler/kusadasi-ic-mimarlik/">İç mekân tasarımı</a></h3>
                         <p>Mekân kurgusu, mobilya yerleşimi, malzeme ve aydınlatma kararları; uygulamaya esas iç mekân çizimleri.</p>
                     </article>
                     <article class="lp-card">
-                        <h3>3D görselleştirme</h3>
+                        <h3><a href="/hizmetler/3d-mimari-gorsellestirme/">3D görselleştirme</a></h3>
                         <p>Henüz inşa edilmemiş mekânı fotogerçekçi iç ve dış mekân görselleriyle görünür kılıyoruz; onay, satış ve sunum için.</p>
                     </article>
                 </div>
@@ -737,8 +740,8 @@
 
     <footer class="lp-footer">
         <div class="rail">
-            <span>© 2026 BG Studio Architecture · Mimar Berkant Gökbel · <span class="site-updated">Son güncelleme: <time datetime="2026-12-21">21.12.2026</time></span></span>
-            <span><a href="/">Ana sayfa</a> · <a href="https://www.instagram.com/bgstudio.arch/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.facebook.com/bgstudio.archtr" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://maps.google.com/?cid=10141995129482116089" target="_blank" rel="noopener noreferrer">Google Haritalar</a> · <a href="https://3d.bgstudio.com.tr" target="_blank" rel="noopener">BG Studio 3D</a></span>
+            <span>© 2026 BG Studio Architecture · Mimar Berkant Gökbel · <span class="site-updated">Son güncelleme: <time datetime="2026-12-22">22.12.2026</time></span></span>
+            <span><a href="/">Ana sayfa</a> · <a href="/rehber/">Rehber</a> · <a href="https://www.instagram.com/bgstudio.arch/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.facebook.com/bgstudio.archtr" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://maps.google.com/?cid=10141995129482116089" target="_blank" rel="noopener noreferrer">Google Haritalar</a> · <a href="https://3d.bgstudio.com.tr" target="_blank" rel="noopener">BG Studio 3D</a></span>
         </div>
     </footer>
 

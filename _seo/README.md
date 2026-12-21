@@ -33,6 +33,7 @@ Son çalışma: 21 Aralık 2026. Bu klasör (`_seo/`) GitHub Pages'te yayınlanm
 | Hizmetler veya deneyim sayıları | Ana sayfa metni ve sayaçlar, `/kusadasi-mimar/` SSS, `llms.txt`. |
 | Başlık veya açıklama (ana sayfa) | `<head>` içindeki değerleri değiştirin, `seo_sync.py` dil betiğini eşitler. İngilizce başlık `seo_sync.py` içindeki `EN_META`'da. |
 | Yeni sayfa | `seo_sync.py` içindeki `PAGES` listesine ekleyin, `llms.txt`'e bağlantısını yazın. |
+| Hizmet veya rehber sayfası | Metni `sayfa_icerik.py`'de düzenleyin ya da yeni sözlük ekleyin, `python -I _seo/sayfa_uret.py` çalıştırın. Yeni sayfayı `seo_sync.py` içindeki `GENERATED` listesine, `live_check.py`'deki `SERVICES`/`GUIDES` listesine ve `llms.txt`'e ekleyin. Üretilen HTML'i elle düzenlemeyin. |
 
 Fiyat listesi yok; ücret projeye göre teklifle belirleniyor. Sitede, şemada veya `llms.txt`'te fiyat yazmayın.
 

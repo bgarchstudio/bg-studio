@@ -13,7 +13,10 @@ from pathlib import Path
 
 BASE = "https://bgstudio.com.tr"
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = [BASE + "/", BASE + "/kusadasi-mimar/"]
+SERVICES = ["kusadasi-villa-projesi", "kusadasi-ic-mimarlik", "uygulama-projesi-ve-ruhsat", "3d-mimari-gorsellestirme"]
+GUIDES = ["arsa-almadan-once-imar-kontrolu", "mimari-proje-ucreti-nasil-belirlenir"]
+PAGES = ([BASE + "/", BASE + "/kusadasi-mimar/", BASE + "/rehber/"]
+         + [f"{BASE}/hizmetler/{s}/" for s in SERVICES] + [f"{BASE}/rehber/{g}/" for g in GUIDES])
 UA = {"User-Agent": "bgstudio-seo-check/1.0"}
 
 # (adres, beklenen durum, beklenen yönlendirme hedefi)
@@ -30,6 +33,9 @@ HIDDEN_404 = [BASE + "/_seo/seo_sync.py", BASE + "/_seo/live_check.py"]
 EXPECTED_TYPES = {
     BASE + "/": {"WebSite", "WebPage", "Organization", "LocalBusiness", "ProfessionalService", "Person"},
     BASE + "/kusadasi-mimar/": {"WebPage", "BreadcrumbList", "LocalBusiness", "FAQPage"},
+    BASE + "/rehber/": {"CollectionPage", "BreadcrumbList"},
+    **{f"{BASE}/hizmetler/{s}/": {"WebPage", "Service", "BreadcrumbList", "FAQPage"} for s in SERVICES},
+    **{f"{BASE}/rehber/{g}/": {"Article", "BreadcrumbList"} for g in GUIDES},
 }
 
 

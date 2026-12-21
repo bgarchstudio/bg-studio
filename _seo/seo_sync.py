@@ -20,7 +20,7 @@ import re
 import sys
 from pathlib import Path
 
-SITE_UPDATED = "2026-12-21"
+SITE_UPDATED = "2026-12-22"
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://bgstudio.com.tr"
@@ -45,6 +45,17 @@ PAGES = {
     "index.html": BASE + "/",
     "kusadasi-mimar/index.html": BASE + "/kusadasi-mimar/",
 }
+# Hizmet ve rehber sayfaları: sayfa_uret.py üretir (şema, tarih ve SSS orada).
+# Burada yalnızca site haritasına eklenirler.
+GENERATED = [
+    "hizmetler/kusadasi-villa-projesi/index.html",
+    "hizmetler/kusadasi-ic-mimarlik/index.html",
+    "hizmetler/uygulama-projesi-ve-ruhsat/index.html",
+    "hizmetler/3d-mimari-gorsellestirme/index.html",
+    "rehber/index.html",
+    "rehber/arsa-almadan-once-imar-kontrolu/index.html",
+    "rehber/mimari-proje-ucreti-nasil-belirlenir/index.html",
+]
 LD_RE = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 TIME_RE = re.compile(r'(<span class="site-updated">.*?<time datetime=")[^"]*(">)[^<]*(</time>)', re.S)
 
@@ -160,7 +171,8 @@ def build_sitemap():
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
              '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
-    for path, url in PAGES.items():
+    entries = list(PAGES.items()) + [(p, BASE + "/" + p[:-len("index.html")]) for p in GENERATED]
+    for path, url in entries:
         lines += ["  <url>", f"    <loc>{url}</loc>", f"    <lastmod>{SITE_UPDATED}</lastmod>"]
         for img, cap in page_images(path):
             lines += ["    <image:image>", f"      <image:loc>{html.escape(img)}</image:loc>", "    </image:image>"]
