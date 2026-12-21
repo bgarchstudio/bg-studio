@@ -196,7 +196,7 @@
           "name": "Kuşadası dışındaki projeleri de alıyor musunuz?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kuşadası ve Aydın çevresinde yüz yüze çalışıyoruz; Söke, Selçuk, Didim ve İzmir gibi çevre bölgelerde ve farklı şehirlerdeki projelerde süreci çevrim içi olarak yürütüyoruz."
+            "text": "Kuşadası ve Aydın çevresinde, Söke, Selçuk ve Didim'de de yüz yüze çalışıyoruz; farklı şehirlerdeki projelerde süreci çevrim içi olarak yürütüyoruz."
           }
         },
         {
@@ -411,6 +411,47 @@
         .js .rv{opacity:0}
         .js .rv.in{animation:lpRise .9s cubic-bezier(.22,1,.36,1) var(--rv-delay,0s) both}
 
+
+        /* ===== Video and entrance (matches the main site) ===== */
+        /* Hero: the main site's city film behind the title, full screen. */
+        .lp-hero{display:flex;align-items:flex-end;min-height:min(100svh,940px)}
+        .lp-hero::before{opacity:.42}
+        .lp-hero-media{position:absolute;inset:-6% 0;z-index:-2;overflow:hidden;pointer-events:none;will-change:transform}
+        .lp-hero-media video{width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.1) brightness(.7);opacity:0;transition:opacity 1.4s ease}
+        .lp-hero-media video.is-ready{opacity:.62}
+        .lp-hero-scroll{position:absolute;right:max(20px,calc((100% - var(--rail)) / 2));bottom:34px;display:flex;align-items:center;gap:12px;color:var(--muted);font-family:"Space Grotesk",sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+        .lp-hero-scroll i{position:relative;display:block;width:1px;height:46px;overflow:hidden;background:rgba(255,255,255,.14)}
+        .lp-hero-scroll i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--gold);animation:lpScroll 2.2s cubic-bezier(.65,0,.35,1) infinite}
+        @keyframes lpScroll{to{top:100%}}
+
+        /* Hero entrance: title leads, the rest follows as one wave. Plays once per visit. */
+        @keyframes lpIn{from{opacity:0;translate:0 var(--in-y,18px)}to{opacity:1;translate:0 0}}
+        .js .lp-hero .lp-crumbs,.js .lp-hero .lp-kicker{animation:lpIn .7s cubic-bezier(.22,1,.36,1) both;--in-y:0px}
+        .js .lp-hero h1{animation:lpIn 1s cubic-bezier(.22,1,.36,1) .05s both;--in-y:34px}
+        .js .lp-hero h1 em{animation:lpIn 1s cubic-bezier(.22,1,.36,1) .17s both;--in-y:22px}
+        .js .lp-hero .lp-lead{animation:lpIn .85s cubic-bezier(.22,1,.36,1) .27s both;--in-y:14px}
+        .js .lp-hero .lp-actions{animation:lpIn .8s cubic-bezier(.22,1,.36,1) .35s both;--in-y:10px}
+        .js .lp-hero .lp-facts,.js .lp-hero-scroll{animation:lpIn .8s ease .5s both;--in-y:0px}
+
+        /* Film band: the studio film between the work and the process. */
+        .lp-film{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:clamp(400px,74vh,680px);border-bottom:1px solid var(--line)}
+        .lp-film-media{position:absolute;inset:-12% 0;z-index:-2;will-change:transform}
+        .lp-film-media video{width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.05) brightness(.62)}
+        .lp-film::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#050505 0%,rgba(5,5,5,.5) 24%,rgba(5,5,5,.5) 72%,#050505 100%),linear-gradient(90deg,rgba(5,5,5,.62) 0%,rgba(5,5,5,.2) 70%)}
+        .lp-film-quote{max-width:920px;text-shadow:0 2px 24px rgba(0,0,0,.6);font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(2rem,5vw,3.9rem);line-height:1.08;letter-spacing:-.015em}
+        .lp-film-quote em{color:var(--gold-soft)}
+        .lp-film-cite{display:block;margin-top:22px;color:var(--muted);font-family:"Space Grotesk",sans-serif;font-size:12px;font-style:normal;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+
+        @media (max-width:768px){
+            .lp-hero{min-height:calc(100svh - 96px - env(safe-area-inset-bottom));padding-bottom:48px}
+            .lp-hero-scroll{display:none}
+            .lp-film{min-height:clamp(360px,62vh,520px)}
+        }
+        @media (prefers-reduced-motion:reduce){
+            .js .lp-hero *,.js .lp-hero-scroll{animation:none!important}
+            .lp-hero-scroll i::after{display:none}
+        }
+
         /* Phones: fixed quick-contact bar (same idea as the main site). */
         .lp-mbar{display:none}
         @media (max-width:768px){
@@ -448,6 +489,9 @@
 
     <main>
         <section class="lp-hero">
+            <div class="lp-hero-media" aria-hidden="true">
+                <video muted loop playsinline webkit-playsinline preload="none" data-mobile-src="/head-city-mobile.mp4" data-desktop-src="/head-city-desktop.mp4"></video>
+            </div>
             <div class="rail">
                 <nav class="lp-crumbs" aria-label="Sayfa konumu">
                     <a href="/">BG Studio Architecture</a> / <span>Kuşadası Mimar</span>
@@ -465,6 +509,7 @@
                     <span><strong>Kuşadası · Aydın</strong> yüz yüze, diğer şehirlerde çevrim içi</span>
                 </p>
             </div>
+            <span class="lp-hero-scroll" aria-hidden="true">Kaydır <i></i></span>
         </section>
 
         <section class="lp-section" aria-labelledby="projeler-baslik">
@@ -563,6 +608,15 @@
             </div>
         </section>
 
+        <section class="lp-film" aria-label="Stüdyo yaklaşımı">
+            <div class="lp-film-media" aria-hidden="true">
+                <video muted loop playsinline webkit-playsinline preload="none" poster="/vizyon-poster.webp" data-src="/vizyon.mp4"></video>
+            </div>
+            <div class="rail">
+                <blockquote class="lp-film-quote">Her proje, yerin <em>ışığını, rüzgârını ve manzarasını</em> okuyarak başlar.<cite class="lp-film-cite">Mimar Berkant Gökbel · BG Studio Architecture</cite></blockquote>
+            </div>
+        </section>
+
         <section class="lp-section" aria-labelledby="surec-baslik">
             <div class="rail">
                 <span class="lp-label" aria-hidden="true">05 / Süreç</span>
@@ -612,7 +666,7 @@
                     </details>
                     <details>
                         <summary>Kuşadası dışındaki projeleri de alıyor musunuz?</summary>
-                        <p>Kuşadası ve Aydın çevresinde yüz yüze çalışıyoruz; Söke, Selçuk, Didim ve İzmir gibi çevre bölgelerde ve farklı şehirlerdeki projelerde süreci çevrim içi olarak yürütüyoruz.</p>
+                        <p>Kuşadası ve Aydın çevresinde, Söke, Selçuk ve Didim'de de yüz yüze çalışıyoruz; farklı şehirlerdeki projelerde süreci çevrim içi olarak yürütüyoruz.</p>
                     </details>
                     <details>
                         <summary>Davutlar ve Güzelçamlı'da da hizmet veriyor musunuz?</summary>
@@ -676,7 +730,7 @@
             try {
                 if (!('IntersectionObserver' in window)) { root.classList.remove('js'); return; }
 
-                var targets = document.querySelectorAll('.lp-label, .lp-section h2, .lp-section .rail > p, .lp-contact h2, .lp-card, .lp-work a, .lp-steps li, .lp-area li, .lp-faq details, .lp-nap > div');
+                var targets = document.querySelectorAll('.lp-label, .lp-section h2, .lp-section .rail > p, .lp-contact h2, .lp-card, .lp-work a, .lp-steps li, .lp-area li, .lp-faq details, .lp-nap > div, .lp-film-quote');
                 targets.forEach(function (el) {
                     el.classList.add('rv');
                     // Stagger siblings that enter together (cards in one grid, steps in one list).
@@ -705,6 +759,82 @@
                 }
             } catch (error) {
                 root.classList.remove('js');
+            }
+        })();
+    </script>
+
+    <script>
+        // Background films (same files as the main site), hero parallax and fact counters.
+        (function () {
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var conn = navigator.connection || {};
+            var lite = reduce || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+
+            function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+            function watch(v, box) {
+                if (!('IntersectionObserver' in window)) { play(v); return; }
+                new IntersectionObserver(function (es) {
+                    es.forEach(function (e) { if (e.isIntersecting) play(v); else v.pause(); });
+                }, { rootMargin: '120px 0px' }).observe(box);
+            }
+
+            var hero = document.querySelector('.lp-hero');
+            var heroVideo = document.querySelector('.lp-hero-media video');
+            if (heroVideo && !lite) {
+                window.addEventListener('load', function () {
+                    var mobile = window.matchMedia('(max-width: 768px)').matches;
+                    heroVideo.src = heroVideo.getAttribute(mobile ? 'data-mobile-src' : 'data-desktop-src');
+                    heroVideo.addEventListener('playing', function () { heroVideo.classList.add('is-ready'); }, { once: true });
+                    watch(heroVideo, hero);
+                });
+            }
+
+            var film = document.querySelector('.lp-film');
+            var filmVideo = document.querySelector('.lp-film-media video');
+            if (film && filmVideo && !lite && 'IntersectionObserver' in window) {
+                var loader = new IntersectionObserver(function (es) {
+                    if (!es[0].isIntersecting) return;
+                    loader.disconnect();
+                    filmVideo.src = filmVideo.getAttribute('data-src');
+                    watch(filmVideo, film);
+                }, { rootMargin: '400px 0px' });
+                loader.observe(film);
+            }
+
+            if (!reduce) {
+                // Slow parallax: each film drifts against the scroll while its section is on screen.
+                var layers = [[hero, document.querySelector('.lp-hero-media'), 0.22], [film, document.querySelector('.lp-film-media'), 0.14]];
+                var ticking = false;
+                function update() {
+                    ticking = false;
+                    var vh = window.innerHeight;
+                    layers.forEach(function (l) {
+                        if (!l[0] || !l[1]) return;
+                        var r = l[0].getBoundingClientRect();
+                        if (r.bottom < 0 || r.top > vh) return;
+                        var shift = (r.top + r.height / 2 - vh / 2) * -l[2];
+                        l[1].style.transform = 'translate3d(0,' + shift.toFixed(1) + 'px,0)';
+                    });
+                }
+                window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+                window.addEventListener('resize', update);
+                update();
+
+                // Count up the hero facts once (numbers stay in the HTML for crawlers).
+                document.querySelectorAll('.lp-facts strong').forEach(function (el) {
+                    var m = el.textContent.match(/^(\d+)(.*)$/);
+                    if (!m) return;
+                    var end = +m[1], rest = m[2], t0 = null;
+                    el.textContent = '0' + rest;
+                    setTimeout(function () {
+                        requestAnimationFrame(function step(t) {
+                            if (!t0) t0 = t;
+                            var k = Math.min((t - t0) / 1100, 1);
+                            el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + rest;
+                            if (k < 1) requestAnimationFrame(step);
+                        });
+                    }, 550);
+                });
             }
         })();
     </script>
