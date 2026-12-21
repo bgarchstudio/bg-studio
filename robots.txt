@@ -1,4 +1,52 @@
+# bgstudio.com.tr — Kuşadası mimarlık ofisi BG Studio Architecture
+# Sitenin tamamı herkese açık tanıtım sayfasıdır; arama ve yapay zekâ botlarına açıktır.
+# Yapay zekâ araçları için özet: https://bgstudio.com.tr/llms.txt
+
 User-agent: *
+Allow: /
+Disallow: /pages-redeploy.txt
+Disallow: /ESKİ%20PROJE%20VİTRİNİ/
+
+# Arama motorları
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+# Yapay zekâ arama ve cevap botları (asla engellenmemeli)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Yapay zekâ eğitim botları: yerel bir hizmet işletmesi için açık kalması önerilir
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://bgstudio.com.tr/sitemap.xml
