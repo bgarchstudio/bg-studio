@@ -452,6 +452,24 @@
             .lp-hero-scroll i::after{display:none}
         }
 
+
+        /* Floating WhatsApp and back-to-top, same look and place as the main site. */
+        .lp-wa{position:fixed;right:28px;bottom:28px;z-index:70;display:flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:50%;border:1px solid rgba(198,168,124,.55);background:linear-gradient(135deg,#111,#050505);color:#c6a87c;box-shadow:0 18px 45px rgba(0,0,0,.55),0 0 18px rgba(198,168,124,.18);transition:transform .35s ease,color .35s ease,border-color .35s ease}
+        .lp-wa:hover{transform:translateY(-4px) scale(1.04);color:#fff;border-color:#e6be8a}
+        .lp-top{position:fixed;right:30px;bottom:110px;z-index:70;width:58px;height:58px;padding:0;border:0;border-radius:50%;cursor:pointer;color:#c6a87c;background:conic-gradient(#e2c597 calc(var(--page-progress,0) * 1turn),rgba(198,168,124,.32) 0);box-shadow:0 12px 38px rgba(0,0,0,.34);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease,visibility .3s}
+        .lp-top::before{content:"";position:absolute;inset:2px;border-radius:50%;background:rgba(6,6,6,.94);transition:background-color .3s ease}
+        .lp-top svg{position:relative;width:20px;height:20px;transition:transform .3s ease}
+        .lp-top.is-visible{opacity:1;visibility:visible;transform:none}
+        .lp-top:hover{color:#080808}
+        .lp-top:hover::before{background:#c6a87c}
+        .lp-top:hover svg{transform:translateY(-2px)}
+        .lp-top:active{transform:scale(.95)}
+        .lp-wa:focus-visible,.lp-top:focus-visible{outline:2px solid #c6a87c;outline-offset:3px}
+        @media (max-width:768px){
+            .lp-wa{display:none}
+            .lp-top{right:16px;bottom:calc(98px + env(safe-area-inset-bottom));width:52px;height:52px}
+        }
+
         /* Phones: fixed quick-contact bar (same idea as the main site). */
         .lp-mbar{display:none}
         @media (max-width:768px){
@@ -717,6 +735,9 @@
         </div>
     </footer>
 
+    <a class="lp-wa" href="https://wa.me/905302466903?text=Merhaba%2C%20Ku%C5%9Fadas%C4%B1%27ndaki%20projem%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp üzerinden yazın"><svg viewBox="0 0 32 32" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M16.04 3C9.39 3 4 8.39 4 15.04c0 2.12.56 4.19 1.62 6.01L4 29l8.16-1.55c1.75.95 3.72 1.45 5.88 1.45C24.69 28.9 30 23.59 30 16.94 30 10.29 22.69 3 16.04 3zm.01 23.75c-1.86 0-3.58-.5-5.1-1.38l-.36-.21-4.84.92.94-4.71-.24-.38c-1-1.58-1.53-3.4-1.53-5.28 0-5.48 4.46-9.94 9.94-9.94 2.65 0 5.14 1.03 7.02 2.91 1.87 1.88 2.9 4.37 2.9 7.02 0 5.48-4.46 10.05-9.93 10.05zm5.45-7.44c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg></a>
+    <button type="button" class="lp-top" aria-label="Sayfanın başına dön"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
     <nav class="lp-mbar" aria-label="Hızlı iletişim">
         <a href="https://wa.me/905302466903?text=Merhaba%2C%20Ku%C5%9Fadas%C4%B1%27ndaki%20projem%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a href="tel:+905302466903">Ara</a>
@@ -836,6 +857,28 @@
                     }, 550);
                 });
             }
+        })();
+    </script>
+
+    <script>
+        // Back-to-top: appears once the hero is behind you; its ring shows how far down the page you are.
+        (function () {
+            var top = document.querySelector('.lp-top');
+            if (!top) return;
+            var root = document.documentElement, ticking = false;
+            function sync() {
+                ticking = false;
+                var max = root.scrollHeight - window.innerHeight;
+                root.style.setProperty('--page-progress', max > 0 ? Math.min(window.scrollY / max, 1).toFixed(4) : 0);
+                top.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.9);
+            }
+            window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
+            window.addEventListener('resize', sync);
+            top.addEventListener('click', function () {
+                var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+            });
+            sync();
         })();
     </script>
 
