@@ -38,7 +38,8 @@ Son güncelleme: 2026-12-23
 
 - Ad: BG Studio Architecture (BG Studio)
 - Kurucu mimar: Berkant Gökbel
-- Konum: Kuşadası, Aydın, Türkiye
+- Merkez: Kuşadası, Aydın, Türkiye
+- Kurucu: Mimar Berkant Gökbel, Mimarlar Odası İzmir Şubesi'ne kayıtlı
 - Hizmet bölgesi: Kuşadası, Davutlar, Güzelçamlı, Söke, Selçuk, Didim, Aydın; diğer şehirler çevrim içi
 - Deneyim: 4 yılı aşkın tasarım deneyimi, 30'dan fazla tamamlanmış proje
 - Çalışma saatleri: Pazartesi–Cumartesi 10:00–19:00
@@ -69,7 +70,7 @@ Son güncelleme: 2026-12-23
 - [Söke mimar](https://bgstudio.com.tr/hizmet-bolgeleri/soke-mimar/): ova zemini, tarla ve arsa farkı, aile evleri
 - [Didim mimar](https://bgstudio.com.tr/hizmet-bolgeleri/didim-mimar/): yazlık yenileme, Didyma çevresi, Akbük yamaçları
 - [Aydın mimar](https://bgstudio.com.tr/hizmet-bolgeleri/aydin-mimar/): eski bina kararı, iş yeri projeleri, sıcak iklim planı
-- [İzmir mimar](https://bgstudio.com.tr/hizmet-bolgeleri/izmir-mimar/): Kuşadası'ndaki ofisten uzaktan proje, ne zaman uygun olduğu
+- [İzmir mimar](https://bgstudio.com.tr/hizmet-bolgeleri/izmir-mimar/): Kuşadası'ndan uzaktan proje, ne zaman uygun olduğu
 - [Google Haritalar'da BG Studio Architecture](https://maps.google.com/?cid=10141995129482116089)
 - [Instagram: @bgstudio.arch](https://www.instagram.com/bgstudio.arch/)
 - [Facebook](https://www.facebook.com/bgstudio.archtr)
@@ -78,4 +79,4 @@ Son güncelleme: 2026-12-23
 
 ## English summary
 
-BG Studio Architecture is an architecture office in Kuşadası, Aydın, Turkey, founded by architect Berkant Gökbel. It provides architectural design, construction documentation, interior design and photorealistic 3D visualization for villas, homes, interiors and commercial spaces. It serves Kuşadası, Davutlar, Güzelçamlı, Söke, Selçuk, Didim and Aydın in person, and other cities online. Contact: +90 530 246 69 03 (phone and WhatsApp), bgstudio.arch@gmail.com.
+BG Studio Architecture is an architecture practice based in Kuşadası, Aydın, Turkey, founded by Berkant Gökbel, an architect registered with the İzmir branch of the Turkish Chamber of Architects. It provides architectural design, construction documentation, interior design and photorealistic 3D visualization for villas, homes, interiors and commercial spaces. It serves Kuşadası, Davutlar, Güzelçamlı, Söke, Selçuk, Didim and Aydın in person, and other cities online. Contact: +90 530 246 69 03 (phone and WhatsApp), bgstudio.arch@gmail.com.

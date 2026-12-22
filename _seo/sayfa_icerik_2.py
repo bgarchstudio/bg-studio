@@ -267,7 +267,7 @@ SECIM_BODY = f"""                <p><strong>Kısa cevap:</strong> Önce işinizi
                 <p>Kuşadası'nda batı güneşi, kuzey rüzgârı, tuzlu hava, eğimli arsalar ve sezonluk <a href="{YASAK}">inşaat yasağı</a> tasarımı ve takvimi doğrudan etkiler. Arsayı günün farklı saatlerinde görebilen, belediyeye kolay ulaşabilen bir mimar bu koşulları baştan hesaba katar.</p>
 
                 <h2 id="biz">BG Studio kimler için uygun?</h2>
-                <p>Bu yazıyı bir mimarlık ofisi olarak yazdık, bu yüzden kendimizi de açıkça anlatalım. BG Studio, Mimar Berkant Gökbel'in Kuşadası'ndaki ofisidir. Villa, konut, iç mekân ve ticari mekân projelerinde tasarım, ruhsat ve uygulama projesi ile 3D görselleştirme yapar. Projeyi doğrudan mimarla konuşmak isteyenler için uygundur. Mühendislik projeleri ilgili mühendisler tarafından hazırlanır. Diğer bilgiler: <a href="/kusadasi-mimar/">Kuşadası mimar</a>.</p>
+                <p>Bu yazıyı seçeneklerden biri olarak yazdık, bu yüzden kendimizi de açıkça anlatalım. BG Studio'yu, Mimarlar Odası İzmir Şubesi'ne kayıtlı Mimar Berkant Gökbel kurdu; stüdyo Kuşadası merkezli çalışır. Villa, konut, iç mekân ve ticari mekân projelerinde tasarım, ruhsat ve uygulama projesi ile 3D görselleştirme yapar. Projeyi doğrudan mimarla konuşmak isteyenler için uygundur. Mühendislik projeleri ilgili mühendisler tarafından hazırlanır. Diğer bilgiler: <a href="/kusadasi-mimar/">Kuşadası mimar</a>.</p>
 """
 
 def rehber(path, crumb, headline, title, desc, wa, h1, em, lead, href, image, alt, cap, body, rel, faq):
@@ -335,7 +335,7 @@ def bolge(path, ad, title, desc, h1, em, lead, image, alt, cap, body, rel, faq, 
 REGIONS = [
     bolge(SELCUK, "Selçuk", "Selçuk Mimar | Şirince ve Sit Alanı Projeleri | BG Studio",
         "Selçuk'ta mimar arayanlar için: sit alanı ve Şirince'de koruma kurulu izni, taş ev onarımı, İzmir imar yönetmeliği ve yüz yüze proje süreci.",
-        "Selçuk'ta mimar", "sit alanı, taş ev ve yeni yapı", "Efes'in ilçesinde bir yapıya dokunmadan önce ilk soru imar değil, koruma durumudur. Selçuk'taki projelere Kuşadası'ndaki ofisimizden, yerinde keşifle başlıyoruz.",
+        "Selçuk'ta mimar", "sit alanı, taş ev ve yeni yapı", "Efes'in ilçesinde bir yapıya dokunmadan önce ilk soru imar değil, koruma durumudur. Selçuk'taki projelere yerinde keşifle başlıyoruz.",
         "stone-courtyard-house-02", "Avlulu taş evin cephe tasarımı", "Avlulu Taş Villa · mimari tasarım",
         f"""                <h2 id="ilk">Önce koruma durumu</h2>
                 <p>Efes 2015'ten beri UNESCO Dünya Mirası Listesi'nde ve ilçede geniş koruma alanları var. Parseliniz arkeolojik, doğal veya kentsel sit içindeyse ya da bina tescilliyse, belediyeden önce koruma mevzuatı devreye girer. 2863 sayılı Kanun'a göre bu alanlarda koruma bölge kurulunun kararına aykırı inşai müdahale yapılamaz. Basit bir çatı onarımı bile izinsiz yapıldığında soruşturma konusu olabilir.</p>
@@ -356,11 +356,11 @@ REGIONS = [
                 </ul>
 
                 <h2 id="calisma">Nasıl çalışıyoruz?</h2>
-                <p>Ofisimiz Selçuk'ta değil, komşu ilçe Kuşadası'nda. Keşif ve ölçü için Selçuk'a geliyoruz, sunumları isterseniz ofiste isterseniz görüntülü yapıyoruz.</p>
+                <p>Komşu ilçe Kuşadası merkezli çalışıyoruz. Keşif ve ölçü için Selçuk'a geliyoruz, sunumları isterseniz yüz yüze isterseniz görüntülü yapıyoruz.</p>
 """,
-        [("Ruhsat projesi nedir?", RPROJE, "Rehber: belediyeye sunulan proje seti."), ("Kuşadası mimar", "/kusadasi-mimar/", "Ofisimiz ve hizmetlerimiz."), ("Arsa almadan önce imar kontrolü", IMAR, "Rehber: sit, imar ve tapu kontrolü.")],
+        [("Ruhsat projesi nedir?", RPROJE, "Rehber: belediyeye sunulan proje seti."), ("Kuşadası mimar", "/kusadasi-mimar/", "Hizmetlerimiz ve çalışma şeklimiz."), ("Arsa almadan önce imar kontrolü", IMAR, "Rehber: sit, imar ve tapu kontrolü.")],
         [("Şirince'de tadilat için izin gerekir mi?", "Evet, sit statüsü nedeniyle dış görünüşe ve yapıya dokunan işlerde önce koruma kurulu müdürlüğüne ve belediyeye sorulmalıdır. Tescilli yapılarda basit onarım da izne bağlıdır."),
-         ("Selçuk'ta ofisiniz var mı?", "Hayır, ofisimiz Kuşadası'nda. Selçuk'taki işlerde keşif ve ölçü için yerine geliyoruz."),
+         ("Keşif için Selçuk'a geliyor musunuz?", "Evet. Kuşadası merkezli çalışıyoruz; Selçuk'taki işlerde keşif ve ölçü için yerine geliyoruz."),
          ("Selçuk'taki evi pansiyona çevirebilir miyim?", "Kullanım amacı değiştiği için tadilat ruhsatı gerekir; plan kararı ve sit durumu buna izin vermelidir. Önce imar durumu ve koruma kaydı kontrol edilir.")],
         [("City", "Selçuk")]),
 
@@ -389,9 +389,9 @@ REGIONS = [
                 <p>Merkezdeki eski binalarda iki yol konuşulur: daireyi yenilemek ya da binayı kentsel dönüşümle yeniden yapmak. Binanın durumu belirsizse güzel bir mutfak yapmadan önce taşıyıcı sistemin değerlendirilmesini öneriyoruz. Zemin kattaki dükkânın kafe veya klinik olması gibi değişiklikler de <a href="{TRUHSAT}">tadilat ruhsatı</a> gerektirebilir.</p>
 
                 <h2 id="calisma">Söke'de çalışma düzenimiz</h2>
-                <p>Kuşadası'ndaki ofisimizden Söke'ye arsa veya ev görmek için geliyoruz. İlk görüşmeye tapu bilgisiyle gelirseniz imar durumunu önceden inceleyip konuşmaya somut bir yerden başlıyoruz.</p>
+                <p>Söke'ye arsa veya ev görmek için geliyoruz. İlk görüşmeye tapu bilgisiyle gelirseniz imar durumunu önceden inceleyip konuşmaya somut bir yerden başlıyoruz.</p>
 """,
-        [("Deprem yönetmeliği ve zemin etüdü", DEPREM, "Rehber: zemin sınıfları ve sıvılaşma."), ("Arsa almadan önce imar kontrolü", IMAR, "Rehber: tarla ve arsa farkı."), ("Kuşadası mimar", "/kusadasi-mimar/", "Ofisimiz ve hizmetlerimiz.")],
+        [("Deprem yönetmeliği ve zemin etüdü", DEPREM, "Rehber: zemin sınıfları ve sıvılaşma."), ("Arsa almadan önce imar kontrolü", IMAR, "Rehber: tarla ve arsa farkı."), ("Kuşadası mimar", "/kusadasi-mimar/", "Hizmetlerimiz ve çalışma şeklimiz.")],
         [("Söke Ovası'nda bodrumlu ev yapılır mı?", "Zemin etüdüne ve yeraltı suyu seviyesine bağlıdır. Su yüzeye yakınsa bodrum hem yalıtım hem maliyet açısından ağırlaşır; çoğu zaman depo ihtiyacını zeminde çözmek daha doğrudur."),
          ("Söke'deki tarlama prefabrik ev koyabilir miyim?", "Prefabrik olması ruhsat ihtiyacını kaldırmaz. Tarım arazisinde konut amaçlı kullanım izne bağlıdır; önce belediyeye ve İl Tarım Müdürlüğü'ne sorulmalıdır."),
          ("Söke'ye keşif için geliyor musunuz?", "Evet. Söke'deki arsa ve ev ziyaretlerini ön görüşmede planlıyoruz.")],
@@ -447,17 +447,17 @@ REGIONS = [
                 <p>Kentin kuzeyindeki Tralleis antik kenti ve çevresinde arkeolojik koruma kuralları geçerlidir. Yamaçtan arsa bakıyorsanız sit sınırını, eğimi ve zemin etüdünü birlikte değerlendirin.</p>
 
                 <h2 id="calisma">Aydın ile çalışma şeklimiz</h2>
-                <p>BG Studio'nun ofisi Kuşadası'nda. Aydın merkezdeki işler için keşfe geliyor, belediyeye sunulacak mimari projeyi hazırlıyor ve ara sunumları çevrim içi yapıyoruz.</p>
+                <p>BG Studio Kuşadası merkezli çalışır. Aydın merkezdeki işler için keşfe geliyor, belediyeye sunulacak mimari projeyi hazırlıyor ve ara sunumları çevrim içi yapıyoruz.</p>
 """,
-        [("Deprem yönetmeliği ve zemin etüdü", DEPREM, "Rehber: zemin sınıfları ve riskler."), ("Tadilat ruhsatı gerekir mi?", TRUHSAT, "Rehber: iş yerine dönüşüm dahil."), ("Kuşadası mimar", "/kusadasi-mimar/", "Ofisimiz ve hizmetlerimiz.")],
+        [("Deprem yönetmeliği ve zemin etüdü", DEPREM, "Rehber: zemin sınıfları ve riskler."), ("Tadilat ruhsatı gerekir mi?", TRUHSAT, "Rehber: iş yerine dönüşüm dahil."), ("Kuşadası mimar", "/kusadasi-mimar/", "Hizmetlerimiz ve çalışma şeklimiz.")],
         [("Daireyi muayenehaneye çevirmek için ne gerekir?", "Tapudaki nitelik, yönetim planı ve kat maliklerinin durumu kontrol edilir; kullanım amacı değişiyorsa tadilat ruhsatı gerekir. Sağlık mevzuatının mekân koşulları da projeye baştan işlenir."),
          ("Eski binamız riskli mi, siz söyleyebilir misiniz?", "Riskli yapı tespitini Bakanlıkça lisanslı kuruluşlar yapar. Biz sonuca göre yenileme veya yeniden yapım için mimari seçenekleri hazırlıyoruz."),
          ("Nazilli, İncirliova ve Germencik'te de çalışıyor musunuz?", "Aydın'ın diğer ilçelerindeki işleri ön görüşmede değerlendiriyoruz; keşif gereken projelerde ziyareti birlikte planlıyoruz.")],
         [("City", "Aydın"), ("AdministrativeArea", "Efeler")]),
 
     bolge(IZMIR, "İzmir", "İzmir Mimar | Villa ve İç Mekân, Uzaktan Proje | BG Studio",
-        "İzmir'de villa, daire yenileme ve iç mekân için mimar arayanlara: Kuşadası'ndaki ofisten İzmir projeleri nasıl yürür, ne zaman yerel ofis gerekir?",
-        "İzmir'de mimar", "ofis Kuşadası'nda, proje İzmir'de", "İzmir'de yüzlerce mimarlık ofisi var. Bu sayfa, Kuşadası'ndaki bir stüdyoyla çalışmanın ne zaman mantıklı olduğunu, ne zaman olmadığını açıkça anlatır.",
+        "İzmir'de villa, daire yenileme ve iç mekân için mimar arayanlara: Kuşadası'ndan İzmir projeleri nasıl yürür, ne zaman yerel ofis gerekir?",
+        "İzmir'de mimar", "stüdyo Kuşadası'nda, proje İzmir'de", "İzmir'de yüzlerce mimarlık ofisi var. Bu sayfa, Kuşadası'ndaki bir stüdyoyla çalışmanın ne zaman mantıklı olduğunu, ne zaman olmadığını açıkça anlatır.",
         "marina-bistro-02", "Bistro ticari mekân tasarımı", "Marina Bistro · ticari mekân",
         f"""                <h2 id="ilk">Bizimle çalışmak ne zaman mantıklı?</h2>
                 <ul>
@@ -484,7 +484,7 @@ REGIONS = [
                 <p>Karar ve revizyonları yazılı tutuyoruz; böylece uzaklık, unutulan bir ayrıntıya dönüşmüyor.</p>
 """,
         [("Kuşadası iç mimarlık", IC, "İç mekân tasarımının kapsamı."), ("3D mimari görselleştirme", GORSEL, "Uzaktan verilen görselleştirme hizmeti."), ("Selçuk mimar", SELCUK, "İzmir'in Kuşadası'na komşu ilçesi.")],
-        [("İzmir'de ofisiniz var mı?", "Hayır. Ofisimiz Kuşadası'nda. İzmir'deki projeleri çevrim içi yürütüyor, keşif gerekiyorsa ön görüşmede planlıyoruz."),
+        [("İzmir'de ofisiniz var mı?", "Hayır, Kuşadası merkezli çalışıyoruz. İzmir'deki projeleri çevrim içi yürütüyor, keşif gerekiyorsa ön görüşmede planlıyoruz."),
          ("İzmir'de yaşıyorum, Kuşadası'nda yazlığım var. Nasıl ilerleriz?", "Yazlığı biz yerinde ölçeriz. Plan, görsel ve malzeme kararlarını görüntülü görüşmelerde verirsiniz; Kuşadası'na her aşamada gelmeniz gerekmez."),
          ("İzmir'deki dairem için yalnız iç mekân projesi alabilir miyim?", "Evet. Plan, malzeme, aydınlatma, 3D görsel ve uygulama çizimleriyle teslim ediyoruz; uygulamayı kendi seçtiğiniz ekip yapabilir.")],
         [("City", "İzmir")]),
