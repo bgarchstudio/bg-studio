@@ -87,8 +87,10 @@
 
   /* Durunca net kare: videoda kamera hareket ederken çizilen kareler kayıttan bulanık. Kaydırma durunca
      sayfa, kameranın durduğu en yakın keskin kareye yumuşakça oturur; dış cephe kareleri zaten net. */
-  const NET = [32, 66, 113, 125, 152, 181, 195, 206];
-  const serbest = k => k <= 30 || k >= 220;
+  // Optik akışla ölçüldü (hareket ≤ 1,6 px/kare = net): kamera içeride yalnızca salonda (126) ve mutfakta (181) durur;
+  // 0–21, 27–66 ve 245–287 dış cephe kareleri zaten sakin. Arada (yemek dahil) kamera hep hareketli, net kare yok.
+  const NET = [21, 27, 66, 126, 181, 245];
+  const serbest = k => k <= 21 || (k >= 27 && k <= 66) || k >= 245;
   let durT = 0, oturuyor = 0, sonY = -1;
   const yakinNet = k => NET.reduce((a, b) => Math.abs(b - k) < Math.abs(a - k) ? b : a);
   function otur() {
