@@ -394,7 +394,7 @@ def crumbs_html(items):
     return '                <nav class="lp-crumbs" aria-label="Sayfa konumu">\n                    ' + " / ".join(parts) + "\n                </nav>\n"
 
 def nav(msg, current=""):
-    links = [("Projeler", "/#projects"), ("Hizmetler", "/kusadasi-mimar/#hizmetler-baslik"), ("Kuşadası Mimar", "/kusadasi-mimar/"), ("Rehber", "/rehber/")]
+    links = [("Ana Sayfa", "/"), ("Projeler", "/#projects"), ("Hizmetler", "/kusadasi-mimar/#hizmetler-baslik"), ("Kuşadası Mimar", "/kusadasi-mimar/"), ("Rehber", "/rehber/")]
     menu = "".join(f'<a href="{u}"{" aria-current=\"page\"" if n == current else ""}>{n}</a>' for n, u in links)
     return f"""<body>
     <div class="lp-progress" aria-hidden="true"></div>
