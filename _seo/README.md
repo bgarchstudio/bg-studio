@@ -1,6 +1,6 @@
 # SEO devir notu: bgstudio.com.tr
 
-Son çalışma: 21 Aralık 2026. Bu klasör (`_seo/`) GitHub Pages'te yayınlanmaz; alt çizgiyle başlayan klasörleri Jekyll atlar.
+Son çalışma: 23 Aralık 2026. Bu klasör (`_seo/`) GitHub Pages'te yayınlanmaz; alt çizgiyle başlayan klasörleri Jekyll atlar.
 
 ## Barındırma
 
@@ -48,6 +48,15 @@ python _seo/live_check.py --indexnow
 `live_check.py`: yönlendirmeleri, durum kodlarını, `X-Robots-Tag`'i, başlık ve açıklama uzunluğunu, JSON-LD türlerini ve `_seo/` klasörünün yayında olmadığını test eder; `--indexnow` ile Bing ve Yandex'e bildirim gönderir (202 beklenir).
 
 Ardından Google Search Console'da (`https://bgstudio.com.tr/`) site haritasını yeniden gönderin ve değişen sayfalar için "Dizine eklenmesini iste"ye basın.
+
+## 23.12.2026: arama, hız ve güvenlik turu
+
+- Yeni içerik `sayfa_icerik_2.py` dosyasında: ev tadilatı hizmeti, dört rehber (tadilat ruhsatı, inşaat yasağı, ruhsat projesi, mimar seçimi) ve `/hizmet-bolgeleri/` altında beş bölge sayfası (Selçuk, Söke, Didim, Aydın, İzmir).
+- Bölge sayfası kuralı: ilçe adını değiştirince anlamını koruyan metin yazılmaz. Yalnız ad değiştirerek yeni ilçe sayfası eklemeyin; Google bunu kapı sayfası sayar.
+- `rehber/kusadasi-insaat-tadilat-yasagi` her nisanda o yılın duyurusuyla güncellenmeli.
+- `Content-Security-Policy` meta etiketi `kusadasi-mimar/index.html` ve `index.html` içinde; diğer sayfalar ilkinden alır. Siteye yeni bir dış hizmet (harita gömme, video, sohbet) eklenirse adresi bu etikete de yazılmalı, yoksa tarayıcı engeller.
+- Analytics alt sayfalarda ilk etkileşimde ya da yüklemeden 4 sn sonra başlar.
+- `_config.yml`: `tools/` ve `pages-redeploy.txt` yayınlanmaz. `.gitignore`: `STOK MEDYA/` ve geçici dosyalar depoya giremez.
 
 ## WEB-ORTAK-REHBER'den alınanlar (22.12.2026)
 

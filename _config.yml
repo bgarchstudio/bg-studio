@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll): üretim araçları depoda durur ama sitede yayınlanmaz.
+exclude:
+  - tools
+  - pages-redeploy.txt

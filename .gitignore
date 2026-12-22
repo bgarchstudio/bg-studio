@@ -1,0 +1,6 @@
+__pycache__/
+.playwright-mcp/
+.claude/
+.agents/
+STOK MEDYA/
+*.env

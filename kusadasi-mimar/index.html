@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self' blob:; connect-src 'self' blob: https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self' https://api.web3forms.com; frame-src 'none'; object-src 'none'; base-uri 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
 
     <title>Kuşadası Mimar: Villa, Konut ve İç Mekân | BG Studio</title>
     <meta name="description" content="Kuşadası'nda mimar mı arıyorsunuz? Villa, konut, iç mekân ve ticari projelerde mimari tasarım, uygulama projesi ve 3D görselleştirme.">
@@ -72,7 +74,7 @@
       "breadcrumb": {
         "@id": "https://bgstudio.com.tr/kusadasi-mimar/#breadcrumb"
       },
-      "dateModified": "2026-12-22",
+      "dateModified": "2026-12-23",
       "author": {
         "@id": "https://bgstudio.com.tr/#berkant-gokbel"
       },
@@ -235,6 +237,22 @@
         },
         {
           "@type": "Question",
+          "name": "Ruhsat projesi hazırlıyor musunuz?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet, belediyeye sunulan mimari projeyi hazırlıyoruz. Statik, mekanik ve elektrik projelerini ilgili mühendisler hazırlıyor; mimari projeyle uyumunu biz kontrol ediyoruz. Ayrıntılar: ruhsat projesi nedir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ev tadilatı için de mimarlık hizmeti veriyor musunuz?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. Daire, villa ve yazlıkta ölçü, yeni plan, 3D görsel, uygulama çizimi ve keşif listesi hazırlıyoruz. Ayrıntılar: Kuşadası ev tadilatı."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Mimari proje ücreti nasıl belirleniyor?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -354,6 +372,7 @@
         .lp-steps p{margin-top:6px;color:var(--muted)}
 
         /* Area */
+        .lp-grid-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
         .lp-area{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
         .lp-area li{list-style:none;padding:9px 16px;border:1px solid rgba(198,168,124,.32);font-family:"Space Grotesk",sans-serif;font-size:13px;font-weight:700;letter-spacing:.6px}
 
@@ -417,6 +436,10 @@
         /* Steps, area chips, FAQ. */
         .lp-steps li{transition:background .45s ease}
         .lp-steps li::before{transition:color .35s ease,letter-spacing .45s ease}
+        .lp-area li:has(a){padding:0}
+        .lp-area li a{display:block;padding:13px 16px;margin:-4px 0;color:inherit;text-decoration:none}
+        .lp-area li a::after{content:"↗";margin-left:7px;color:var(--gold);font-size:.85em}
+        .lp-area li a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
         .lp-area li{transition:border-color .35s ease,background .35s ease,color .35s ease}
         .lp-faq summary{min-height:60px;transition:color .3s ease}
         .lp-faq details[open] p{animation:lpFade .45s ease both}
@@ -616,13 +639,13 @@
                 <span class="lp-label" aria-hidden="true">02 / Hizmetler</span>
                 <h2 id="hizmetler-baslik">Mimarlık hizmetlerimiz</h2>
                 <p>Hizmetleri ayrı ayrı veya fikirden teslime kadar tek bir kapsam olarak sunuyoruz.</p>
-                <div class="lp-grid">
+                <div class="lp-grid lp-grid-3">
                     <article class="lp-card">
                         <h3><a href="/hizmetler/kusadasi-villa-projesi/">Mimari tasarım ve villa projesi</a></h3>
                         <p>İhtiyaç analizi, konsept ve avan proje. İşlev, oran, malzeme ve kullanıcı deneyimini birlikte ele alan tasarım kararları.</p>
                     </article>
                     <article class="lp-card">
-                        <h3><a href="/hizmetler/uygulama-projesi-ve-ruhsat/">Uygulama projesi</a></h3>
+                        <h3><a href="/hizmetler/uygulama-projesi-ve-ruhsat/">Ruhsat ve uygulama projesi</a></h3>
                         <p>Plan, kesit, görünüş ve detay çizimleriyle tasarımı sahada okunabilir ve uygulanabilir bir proje setine dönüştürüyoruz.</p>
                     </article>
                     <article class="lp-card">
@@ -632,6 +655,14 @@
                     <article class="lp-card">
                         <h3><a href="/hizmetler/3d-mimari-gorsellestirme/">3D görselleştirme</a></h3>
                         <p>Henüz inşa edilmemiş mekânı fotogerçekçi iç ve dış mekân görselleriyle görünür kılıyoruz; onay, satış ve sunum için.</p>
+                    </article>
+                    <article class="lp-card">
+                        <h3><a href="/hizmetler/kusadasi-ev-tadilati/">Ev tadilatı ve yenileme</a></h3>
+                        <p>Daire, villa ve yazlıkta ölçü, yeni plan, 3D görsel ve keşif listesi; anahtar teslim teklifleri aynı kapsamla karşılaştırmanız için.</p>
+                    </article>
+                    <article class="lp-card">
+                        <h3><a href="/rehber/">Rehber yazılar</a></h3>
+                        <p>Ruhsat, imar, iskân, tadilat izni, inşaat yasağı ve proje ücreti hakkında sade cevaplar.</p>
                     </article>
                 </div>
             </div>
@@ -703,10 +734,11 @@
                     <li>Kuşadası</li>
                     <li>Davutlar</li>
                     <li>Güzelçamlı</li>
-                    <li>Söke</li>
-                    <li>Selçuk</li>
-                    <li>Didim</li>
-                    <li>Aydın</li>
+                    <li><a href="/hizmet-bolgeleri/soke-mimar/">Söke</a></li>
+                    <li><a href="/hizmet-bolgeleri/selcuk-mimar/">Selçuk</a></li>
+                    <li><a href="/hizmet-bolgeleri/didim-mimar/">Didim</a></li>
+                    <li><a href="/hizmet-bolgeleri/aydin-mimar/">Aydın</a></li>
+                    <li><a href="/hizmet-bolgeleri/izmir-mimar/">İzmir</a></li>
                 </ul>
             </div>
         </section>
@@ -745,6 +777,14 @@
                         <p>Stüdyoyu Kuşadası merkezli Mimar Berkant Gökbel kurdu ve projeleri kendisi yürütüyor. 4 yılı aşkın tasarım deneyimiyle 30'dan fazla projeyi tamamladık.</p>
                     </details>
                     <details>
+                        <summary>Ruhsat projesi hazırlıyor musunuz?</summary>
+                        <p>Evet, belediyeye sunulan mimari projeyi hazırlıyoruz. Statik, mekanik ve elektrik projelerini ilgili mühendisler hazırlıyor; mimari projeyle uyumunu biz kontrol ediyoruz. Ayrıntılar: <a href="/rehber/ruhsat-projesi-nedir/">ruhsat projesi nedir</a>.</p>
+                    </details>
+                    <details>
+                        <summary>Ev tadilatı için de mimarlık hizmeti veriyor musunuz?</summary>
+                        <p>Evet. Daire, villa ve yazlıkta ölçü, yeni plan, 3D görsel, uygulama çizimi ve keşif listesi hazırlıyoruz. Ayrıntılar: <a href="/hizmetler/kusadasi-ev-tadilati/">Kuşadası ev tadilatı</a>.</p>
+                    </details>
+                    <details>
                         <summary>Mimari proje ücreti nasıl belirleniyor?</summary>
                         <p>Ücret; projenin türüne, yaklaşık metrekaresine ve istenen hizmet kapsamına göre belirlenir. Ön görüşmede kapsamı netleştirdikten sonra size yazılı bir teklif iletiyoruz.</p>
                     </details>
@@ -776,7 +816,7 @@
 
     <footer class="lp-footer">
         <div class="rail">
-            <span>© 2026 BG Studio Architecture · Mimar Berkant Gökbel · <span class="site-updated">Son güncelleme: <time datetime="2026-12-22">22.12.2026</time></span></span>
+            <span>© 2026 BG Studio Architecture · Mimar Berkant Gökbel · <span class="site-updated">Son güncelleme: <time datetime="2026-12-23">23.12.2026</time></span></span>
             <span><a href="/">Ana sayfa</a> · <a href="/rehber/">Rehber</a> · <a href="https://www.instagram.com/bgstudio.arch/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.facebook.com/bgstudio.archtr" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://maps.google.com/?cid=10141995129482116089" target="_blank" rel="noopener noreferrer">Google Haritalar</a> · <a href="https://3d.bgstudio.com.tr" target="_blank" rel="noopener">BG Studio 3D</a></span>
         </div>
     </footer>
@@ -894,7 +934,7 @@
             function sync() {
                 ticking = false;
                 var max = Math.max(1, root.scrollHeight - window.innerHeight);
-                root.style.setProperty('--page-progress', Math.max(0, Math.min(1, window.scrollY / max)).toFixed(4));
+                top.style.setProperty('--page-progress', Math.max(0, Math.min(1, window.scrollY / max)).toFixed(4));
                 top.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.9);
             }
             window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
@@ -909,7 +949,7 @@
                 var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
             });
-            sync();
+            requestAnimationFrame(sync);
         })();
     </script>
 
@@ -917,14 +957,24 @@
         // Google Analytics after load, same property as the main page.
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
-        window.addEventListener('load', function () {
-            var s = document.createElement('script');
-            s.async = true;
-            s.src = 'https://www.googletagmanager.com/gtag/js?id=G-QMPP71M8CN';
-            document.head.appendChild(s);
-            gtag('js', new Date());
-            gtag('config', 'G-QMPP71M8CN');
-        });
+        (function () {
+            // Loads on the first interaction or 4 s after load, so it never competes with the first paint.
+            var done = false;
+            function start() {
+                if (done) return;
+                done = true;
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=G-QMPP71M8CN';
+                document.head.appendChild(s);
+                gtag('js', new Date());
+                gtag('config', 'G-QMPP71M8CN');
+            }
+            ['pointerdown', 'touchstart', 'keydown'].forEach(function (e) {
+                window.addEventListener(e, start, { once: true, passive: true });
+            });
+            window.addEventListener('load', function () { setTimeout(start, 4000); });
+        })();
     </script>
 </body>
 </html>

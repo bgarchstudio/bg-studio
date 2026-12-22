@@ -20,7 +20,7 @@ import re
 import sys
 from pathlib import Path
 
-SITE_UPDATED = "2026-12-22"
+SITE_UPDATED = "2026-12-23"
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://bgstudio.com.tr"
@@ -58,6 +58,16 @@ GENERATED = [
     "rehber/kusadasi-villa-yapim-sureci/index.html",
     "rehber/iskan-ve-yapi-denetimi/index.html",
     "rehber/deprem-yonetmeligi-ve-zemin-etudu/index.html",
+    "hizmetler/kusadasi-ev-tadilati/index.html",
+    "rehber/tadilat-ruhsati-gerekir-mi/index.html",
+    "rehber/kusadasi-insaat-tadilat-yasagi/index.html",
+    "rehber/ruhsat-projesi-nedir/index.html",
+    "rehber/kusadasinda-mimar-nasil-secilir/index.html",
+    "hizmet-bolgeleri/selcuk-mimar/index.html",
+    "hizmet-bolgeleri/soke-mimar/index.html",
+    "hizmet-bolgeleri/didim-mimar/index.html",
+    "hizmet-bolgeleri/aydin-mimar/index.html",
+    "hizmet-bolgeleri/izmir-mimar/index.html",
 ]
 LD_RE = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 TIME_RE = re.compile(r'(<span class="site-updated">.*?<time datetime=")[^"]*(">)[^<]*(</time>)', re.S)

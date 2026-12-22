@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self' blob:; connect-src 'self' blob: https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self' https://api.web3forms.com; frame-src 'none'; object-src 'none'; base-uri 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
 
     <title>Mimarlık Rehberi | Kuşadası&#x27;nda Ev ve Arsa | BG Studio</title>
     <meta name="description" content="Kuşadası&#x27;nda arsa, imar, villa projesi ve mimari proje ücretleri hakkında Mimar Berkant Gökbel&#x27;in hazırladığı rehber yazılar.">
@@ -88,6 +90,26 @@
           "@type": "Article",
           "headline": "Deprem yönetmeliği ve zemin etüdü: Kuşadası'nda ev yaptıranlar için",
           "url": "https://bgstudio.com.tr/rehber/deprem-yonetmeligi-ve-zemin-etudu/"
+        },
+        {
+          "@type": "Article",
+          "headline": "Tadilat ruhsatı gerekir mi? Hangi iş izinsiz yapılır?",
+          "url": "https://bgstudio.com.tr/rehber/tadilat-ruhsati-gerekir-mi/"
+        },
+        {
+          "@type": "Article",
+          "headline": "Kuşadası inşaat ve tadilat yasağı: tarihler, izin ve cezalar",
+          "url": "https://bgstudio.com.tr/rehber/kusadasi-insaat-tadilat-yasagi/"
+        },
+        {
+          "@type": "Article",
+          "headline": "Ruhsat projesi nedir, içinde neler olur?",
+          "url": "https://bgstudio.com.tr/rehber/ruhsat-projesi-nedir/"
+        },
+        {
+          "@type": "Article",
+          "headline": "Kuşadası'nda mimar nasıl seçilir? Nereden bulunur, ne sorulur?",
+          "url": "https://bgstudio.com.tr/rehber/kusadasinda-mimar-nasil-secilir/"
         }
       ]
     },
@@ -208,6 +230,7 @@
         .lp-steps p{margin-top:6px;color:var(--muted)}
 
         /* Area */
+        .lp-grid-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
         .lp-area{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
         .lp-area li{list-style:none;padding:9px 16px;border:1px solid rgba(198,168,124,.32);font-family:"Space Grotesk",sans-serif;font-size:13px;font-weight:700;letter-spacing:.6px}
 
@@ -271,6 +294,10 @@
         /* Steps, area chips, FAQ. */
         .lp-steps li{transition:background .45s ease}
         .lp-steps li::before{transition:color .35s ease,letter-spacing .45s ease}
+        .lp-area li:has(a){padding:0}
+        .lp-area li a{display:block;padding:13px 16px;margin:-4px 0;color:inherit;text-decoration:none}
+        .lp-area li a::after{content:"↗";margin-left:7px;color:var(--gold);font-size:.85em}
+        .lp-area li a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
         .lp-area li{transition:border-color .35s ease,background .35s ease,color .35s ease}
         .lp-faq summary{min-height:60px;transition:color .3s ease}
         .lp-faq details[open] p{animation:lpFade .45s ease both}
@@ -490,6 +517,7 @@
         /* Two-up cards (guide index). */
         .lp-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:64px}
         .lp-cards .lp-tile{grid-column:auto;margin:0;aspect-ratio:5/6}
+        @media (min-width:1100px){.lp-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.lp-cards .lp-tile{aspect-ratio:3/4}}
         .lp-tile-cap p{margin-top:12px;max-width:46ch;color:rgba(255,255,255,.72);font-family:"Inter",sans-serif;font-size:.95rem;font-weight:400;line-height:1.55}
 
         /* FAQ and related pages, in the same ruled-row language. */
@@ -692,7 +720,7 @@ html body .site-footer.footer-editorial .footer-editorial-top{margin-bottom:44px
                         <a class="lp-btn" href="#yazilar-baslik">Yazılara gidin</a>
                     </div>
                 </div>
-                <p class="lp-hero-meta"><b>Rehber</b><span>Kuşadası · Aydın</span><span>5 yazı</span></p>
+                <p class="lp-hero-meta"><b>Rehber</b><span>Kuşadası · Aydın</span><span>9 yazı</span></p>
             </div>
         </section>
 
@@ -706,28 +734,48 @@ html body .site-footer.footer-editorial .footer-editorial-top{margin-bottom:44px
                 <div class="lp-cards">
                     <a class="lp-tile" href="/rehber/arsa-almadan-once-imar-kontrolu/">
                         <img src="/stone-courtyard-house-01-900.webp" srcset="/stone-courtyard-house-01-560.webp 560w, /stone-courtyard-house-01-736.webp 736w, /stone-courtyard-house-01-900.webp 900w, /stone-courtyard-house-01.webp 1122w" sizes="(max-width: 900px) 100vw, 50vw" width="900" height="1125" alt="Avlulu taş villa, arsasına yerleşimiyle mimari görsel" loading="lazy" decoding="async">
-                        <span class="lp-tile-n">01 / 05</span>
+                        <span class="lp-tile-n">01 / 09</span>
                         <span class="lp-tile-cap"><strong>Kuşadası&#x27;nda arsa almadan önce imar durumu nasıl kontrol edilir?</strong><small>Okuyun ↗</small><p>Kuşadası&#x27;nda arsa almadan önce tapu, imar durum belgesi, TAKS, emsal, çekme mesafeleri, kıyı ve sit alanı kontrolleri. Mimar gözüyle adım adım rehber.</p></span>
                     </a>
                     <a class="lp-tile" href="/rehber/mimari-proje-ucreti-nasil-belirlenir/">
                         <img src="/modern-clinic-03-900.webp" srcset="/modern-clinic-03-560.webp 560w, /modern-clinic-03-736.webp 736w, /modern-clinic-03-900.webp 900w, /modern-clinic-03.webp 1122w" sizes="(max-width: 900px) 100vw, 50vw" width="900" height="1125" alt="Modern klinik mimari ve iç mekân tasarımı" loading="lazy" decoding="async">
-                        <span class="lp-tile-n">02 / 05</span>
+                        <span class="lp-tile-n">02 / 09</span>
                         <span class="lp-tile-cap"><strong>Mimari proje ücreti nasıl belirlenir?</strong><small>Okuyun ↗</small><p>Mimari proje ücretini belirleyen etkenler, Mimarlar Odası en az ücret hesabı, hizmet kapsamı ve teklifleri karşılaştırırken sorulacak sorular.</p></span>
                     </a>
                     <a class="lp-tile" href="/rehber/kusadasi-villa-yapim-sureci/">
                         <img src="/coastal-residence-01-900.webp" srcset="/coastal-residence-01-560.webp 560w, /coastal-residence-01-736.webp 736w, /coastal-residence-01-900.webp 900w, /coastal-residence-01.webp 1122w" sizes="(max-width: 900px) 100vw, 50vw" width="900" height="1125" alt="Kıyıda modern villa, mimari dış mekân görseli" loading="lazy" decoding="async">
-                        <span class="lp-tile-n">03 / 05</span>
+                        <span class="lp-tile-n">03 / 09</span>
                         <span class="lp-tile-cap"><strong>Kuşadası&#x27;nda villa yapım süreci: arsadan iskâna adım adım</strong><small>Okuyun ↗</small><p>Kuşadası&#x27;nda villa yaptırırken imar durumu, zemin etüdü, projeler, yapı ruhsatı, yapı denetimi, şantiye kontrolleri, iskân ve yasal süreler.</p></span>
                     </a>
                     <a class="lp-tile" href="/rehber/iskan-ve-yapi-denetimi/">
                         <img src="/stone-courtyard-house-02-900.webp" srcset="/stone-courtyard-house-02-560.webp 560w, /stone-courtyard-house-02-736.webp 736w, /stone-courtyard-house-02-900.webp 900w, /stone-courtyard-house-02.webp 1122w" sizes="(max-width: 900px) 100vw, 50vw" width="900" height="1125" alt="Avlulu taş villa, mimari dış mekân görseli" loading="lazy" decoding="async">
-                        <span class="lp-tile-n">04 / 05</span>
+                        <span class="lp-tile-n">04 / 09</span>
                         <span class="lp-tile-cap"><strong>İskân ve yapı denetimi: kim seçer, kim öder, nasıl alınır?</strong><small>Okuyun ↗</small><p>Yapı denetimi hangi yapılar için zorunlu, firma nasıl seçilir, ücret nasıl hesaplanır? İskân için istenen belgeler, süre ve iskânsız yapının sonuçları.</p></span>
                     </a>
                     <a class="lp-tile" href="/rehber/deprem-yonetmeligi-ve-zemin-etudu/">
                         <img src="/alpine-stone-house-02-900.webp" srcset="/alpine-stone-house-02-560.webp 560w, /alpine-stone-house-02-736.webp 736w, /alpine-stone-house-02-900.webp 900w, /alpine-stone-house-02.webp 1122w" sizes="(max-width: 900px) 100vw, 50vw" width="900" height="1125" alt="Taş ev, araziye oturan mimari kütle görseli" loading="lazy" decoding="async">
-                        <span class="lp-tile-n">05 / 05</span>
+                        <span class="lp-tile-n">05 / 09</span>
                         <span class="lp-tile-cap"><strong>Deprem yönetmeliği ve zemin etüdü: Kuşadası&#x27;nda ev yaptıranlar için</strong><small>Okuyun ↗</small><p>Kuşadası&#x27;nın deprem tehlike değerleri, Türkiye Bina Deprem Yönetmeliği&#x27;nde zemin sınıfları, zemin etüdünün içeriği ve kıyıda sıvılaşma riski.</p></span>
+                    </a>
+                    <a class="lp-tile" href="/rehber/tadilat-ruhsati-gerekir-mi/">
+                        <img src="/modern-clinic-01-900.webp" srcset="/modern-clinic-01-560.webp 560w, /modern-clinic-01-736.webp 736w, /modern-clinic-01-900.webp 900w, /modern-clinic-01.webp 1122w" sizes="(max-width: 900px) 100vw, 50vw" width="900" height="1125" alt="Yenilenmiş aydınlık iç mekân" loading="lazy" decoding="async">
+                        <span class="lp-tile-n">06 / 09</span>
+                        <span class="lp-tile-cap"><strong>Tadilat ruhsatı gerekir mi? Hangi iş izinsiz yapılır?</strong><small>Okuyun ↗</small><p>Boya, mutfak, banyo, balkon, duvar yıkma: hangi ev tadilatı ruhsat ister, hangisi istemez? Yönetmeliğe göre örnekler, komşu izni ve başvuru adımları.</p></span>
+                    </a>
+                    <a class="lp-tile" href="/rehber/kusadasi-insaat-tadilat-yasagi/">
+                        <img src="/coastal-residence-02-900.webp" srcset="/coastal-residence-02-560.webp 560w, /coastal-residence-02-736.webp 736w, /coastal-residence-02-900.webp 900w, /coastal-residence-02.webp 1122w" sizes="(max-width: 900px) 100vw, 50vw" width="900" height="1125" alt="Deniz manzaralı villada teras ve havuz" loading="lazy" decoding="async">
+                        <span class="lp-tile-n">07 / 09</span>
+                        <span class="lp-tile-cap"><strong>Kuşadası inşaat ve tadilat yasağı: tarihler, izin ve cezalar</strong><small>Okuyun ↗</small><p>Kuşadası&#x27;nda inşaat ve tadilat yasağı ne zaman başlar, ne zaman biter? Yasaklı işler, izin başvurusu, 2026 cezaları ve tadilat takvimi önerisi.</p></span>
+                    </a>
+                    <a class="lp-tile" href="/rehber/ruhsat-projesi-nedir/">
+                        <img src="/stone-courtyard-house-01-900.webp" srcset="/stone-courtyard-house-01-560.webp 560w, /stone-courtyard-house-01-736.webp 736w, /stone-courtyard-house-01-900.webp 900w, /stone-courtyard-house-01.webp 1122w" sizes="(max-width: 900px) 100vw, 50vw" width="900" height="1125" alt="Avlulu taş villa mimari tasarımı" loading="lazy" decoding="async">
+                        <span class="lp-tile-n">08 / 09</span>
+                        <span class="lp-tile-cap"><strong>Ruhsat projesi nedir, içinde neler olur?</strong><small>Okuyun ↗</small><p>Ruhsat projesi nedir, hangi çizimlerden oluşur, kim hazırlar, belediyede ne kadar sürer? Yönetmeliğe göre içerik, aşamalar ve fiyatı belirleyenler.</p></span>
+                    </a>
+                    <a class="lp-tile" href="/rehber/kusadasinda-mimar-nasil-secilir/">
+                        <img src="/alpine-stone-house-01-900.webp" srcset="/alpine-stone-house-01-560.webp 560w, /alpine-stone-house-01-736.webp 736w, /alpine-stone-house-01-900.webp 900w, /alpine-stone-house-01.webp 1122w" sizes="(max-width: 900px) 100vw, 50vw" width="900" height="1125" alt="Taş ve ahşap ev mimari tasarımı" loading="lazy" decoding="async">
+                        <span class="lp-tile-n">09 / 09</span>
+                        <span class="lp-tile-cap"><strong>Kuşadası&#x27;nda mimar nasıl seçilir? Nereden bulunur, ne sorulur?</strong><small>Okuyun ↗</small><p>Kuşadası&#x27;nda mimar arayanlar için: nereden bulunur, mimar mı iç mimar mı gerekir, görüşmede ne sorulur, teklifler nasıl karşılaştırılır?</p></span>
                     </a>
                 </div>
             </div>
@@ -742,7 +790,8 @@ html body .site-footer.footer-editorial .footer-editorial-top{margin-bottom:44px
                 <div class="lp-related">
                     <a href="/hizmetler/kusadasi-villa-projesi/"><span>Villa Projesi<small>Manzara, güneş ve rüzgârla birlikte kurgulanan villa ve yazlık tasarımı.</small></span></a>
                     <a href="/hizmetler/kusadasi-ic-mimarlik/"><span>İç Mimarlık<small>Daire, villa, yazlık ve ticari mekânlarda iç mekân tasarımı.</small></span></a>
-                    <a href="/hizmetler/uygulama-projesi-ve-ruhsat/"><span>Uygulama Projesi ve Ruhsat<small>Tasarımı sahada uygulanacak ve ruhsata sunulacak çizimlere dönüştürmek.</small></span></a>
+                    <a href="/hizmetler/kusadasi-ev-tadilati/"><span>Ev Tadilatı<small>Daire, villa ve yazlık yenilemede tasarım, çizim ve keşif listesi.</small></span></a>
+                    <a href="/hizmetler/uygulama-projesi-ve-ruhsat/"><span>Ruhsat ve Uygulama Projesi<small>Tasarımı sahada uygulanacak ve ruhsata sunulacak çizimlere dönüştürmek.</small></span></a>
                     <a href="/hizmetler/3d-mimari-gorsellestirme/"><span>3D Görselleştirme<small>Satış, sunum ve onay için fotogerçekçi iç ve dış mekân görselleri.</small></span></a>
                 </div>
             </div>
@@ -784,6 +833,7 @@ html body .site-footer.footer-editorial .footer-editorial-top{margin-bottom:44px
                     <a href="/#contact">İletişim <i>05</i></a>
                     <a href="/kusadasi-mimar/">Kuşadası Mimar <i>06</i></a>
                     <a href="/rehber/">Rehber <i>07</i></a>
+                    <a href="/hizmetler/kusadasi-ev-tadilati/">Ev Tadilatı <i>08</i></a>
                 </div>
 
                 <div class="footer-editorial-social">
@@ -820,7 +870,7 @@ html body .site-footer.footer-editorial .footer-editorial-top{margin-bottom:44px
                 <div>
                     <span>© 2026 BG STUDIO</span>
                     <span>TÜM HAKLARI SAKLIDIR</span>
-                    <span class="site-updated"><span>SON GÜNCELLEME</span> <time datetime="2026-12-22">22.12.2026</time></span>
+                    <span class="site-updated"><span>SON GÜNCELLEME</span> <time datetime="2026-12-23">23.12.2026</time></span>
                 </div>
             </div>
 
@@ -946,7 +996,7 @@ html body .site-footer.footer-editorial .footer-editorial-top{margin-bottom:44px
                 }
                 window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
                 window.addEventListener('resize', frame);
-                frame();
+                requestAnimationFrame(frame);
             } catch (error) { root.classList.remove('js'); }
         })();
     </script>
@@ -960,7 +1010,7 @@ html body .site-footer.footer-editorial .footer-editorial-top{margin-bottom:44px
             function sync() {
                 ticking = false;
                 var max = Math.max(1, root.scrollHeight - window.innerHeight);
-                root.style.setProperty('--page-progress', Math.max(0, Math.min(1, window.scrollY / max)).toFixed(4));
+                top.style.setProperty('--page-progress', Math.max(0, Math.min(1, window.scrollY / max)).toFixed(4));
                 top.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.9);
             }
             window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
@@ -975,7 +1025,7 @@ html body .site-footer.footer-editorial .footer-editorial-top{margin-bottom:44px
                 var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
             });
-            sync();
+            requestAnimationFrame(sync);
         })();
     </script>
 
@@ -983,14 +1033,24 @@ html body .site-footer.footer-editorial .footer-editorial-top{margin-bottom:44px
         // Google Analytics after load, same property as the main page.
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
-        window.addEventListener('load', function () {
-            var s = document.createElement('script');
-            s.async = true;
-            s.src = 'https://www.googletagmanager.com/gtag/js?id=G-QMPP71M8CN';
-            document.head.appendChild(s);
-            gtag('js', new Date());
-            gtag('config', 'G-QMPP71M8CN');
-        });
+        (function () {
+            // Loads on the first interaction or 4 s after load, so it never competes with the first paint.
+            var done = false;
+            function start() {
+                if (done) return;
+                done = true;
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=G-QMPP71M8CN';
+                document.head.appendChild(s);
+                gtag('js', new Date());
+                gtag('config', 'G-QMPP71M8CN');
+            }
+            ['pointerdown', 'touchstart', 'keydown'].forEach(function (e) {
+                window.addEventListener(e, start, { once: true, passive: true });
+            });
+            window.addEventListener('load', function () { setTimeout(start, 4000); });
+        })();
     </script>
 </body>
 </html>

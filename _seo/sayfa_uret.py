@@ -10,7 +10,7 @@ from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sayfa_icerik import SERVICES, GUIDES, GUIDE_HUB, UPDATED, UPDATED_TR  # noqa: E402
+from sayfa_icerik_2 import SERVICES, GUIDES, GUIDE_HUB, REGIONS, UPDATED, UPDATED_TR  # noqa: E402
 
 SITE = "https://bgstudio.com.tr"
 ORG = SITE + "/#bg-studio-architecture"
@@ -25,6 +25,7 @@ BASE_CSS = between("    <style>\n", "    </style>\n") + "    </style>\n"
 COPY_GUARD = between('    <style id="copy-guard">', "</head>")
 WIDGETS = between('    <div class="whatsapp-widget', "    <script>\n        // Scroll reveal")
 BACK_TOP = between("    <script>\n        // Back-to-top", "    <script>\n        // Google Analytics")
+CSP = between('    <meta http-equiv="Content-Security-Policy"', "\n    <title>")
 ANALYTICS = between("    <script>\n        // Google Analytics", "</body>")
 
 # Footer: the home page's own markup, taken from index.html at build time, and
@@ -145,6 +146,7 @@ EXTRA_CSS = """    <style>
         /* Two-up cards (guide index). */
         .lp-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:64px}
         .lp-cards .lp-tile{grid-column:auto;margin:0;aspect-ratio:5/6}
+        @media (min-width:1100px){.lp-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.lp-cards .lp-tile{aspect-ratio:3/4}}
         .lp-tile-cap p{margin-top:12px;max-width:46ch;color:rgba(255,255,255,.72);font-family:"Inter",sans-serif;font-size:.95rem;font-weight:400;line-height:1.55}
 
         /* FAQ and related pages, in the same ruled-row language. */
@@ -324,7 +326,7 @@ SCRIPT = """    <script>
                 }
                 window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
                 window.addEventListener('resize', frame);
-                frame();
+                requestAnimationFrame(frame);
             } catch (error) { root.classList.remove('js'); }
         })();
     </script>
@@ -344,7 +346,7 @@ def head(p, ld):
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-
+{CSP}
     <title>{esc(p['title'])}</title>
     <meta name="description" content="{esc(p['description'])}">
     <meta name="author" content="Mimar Berkant Gökbel">
@@ -584,7 +586,7 @@ def build_guide(p):
          "datePublished": p["published"], "dateModified": UPDATED, "wordCount": words,
          "author": {"@type": "Person", "name": "Berkant Gökbel", "jobTitle": "Mimar", "url": SITE + "/"},
          "publisher": {"@id": ORG}},
-        crumbs_ld(items)]}
+        crumbs_ld(items)] + ([faq_ld(p["faq"])] if p.get("faq") else [])}
     mins = max(3, round(words / 200))
     byline = f'\n                    <p class="lp-byline"><strong>Mimar Berkant Gökbel</strong> · {mins} dakikalık okuma · Güncelleme: <time datetime="{UPDATED}">{UPDATED_TR}</time></p>'
     toc = "".join(f'                    <li><a href="#{i}">{esc(t)}</a></li>\n' for i, t in re.findall(r'<h2 id="([^"]+)">([^<]+)</h2>', p["body"]))
@@ -601,8 +603,44 @@ def build_guide(p):
         </div>
 
 """
-    body += section("ilgili-baslik", "01", p["crumb"], "Devamı", "ilgili sayfalar", related(p["related"]))
+    n = "01"
+    if p.get("faq"):
+        body += section("sss-baslik", "01", p["crumb"], "Sorular", "sık sorulanlar", faq(p["faq"]))
+        n = "02"
+    body += section("ilgili-baslik", n, p["crumb"], "Devamı", "ilgili sayfalar", related(p["related"]))
     write(p["path"], head(p, ld) + nav(p["wa"], "Rehber") + body + contact(p) + tail())
+
+def build_region(p):
+    """Bölge sayfası: rehber düzeni, hizmet ve bölge şeması."""
+    items = [("BG Studio Architecture", "/"), ("Kuşadası Mimar", "/kusadasi-mimar/"), (p["crumb"], p["path"])]
+    url = SITE + p["path"]
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": p["title"], "description": p["description"],
+         "inLanguage": "tr-TR", "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": url + "#service"},
+         "dateModified": UPDATED, "primaryImageOfPage": SITE + "/" + p["image"] + ".webp"},
+        {"@type": "Service", "@id": url + "#service", "name": p["ad"] + " mimarlık hizmeti", "serviceType": "Mimari tasarım",
+         "description": p["description"], "provider": {"@id": ORG},
+         "areaServed": [{"@type": t, "name": n} for t, n in p["area"]], "url": url},
+        crumbs_ld(items), faq_ld(p["faq"])]}
+    toc = "".join(f'                    <li><a href="#{i}">{esc(t)}</a></li>\n' for i, t in re.findall(r'<h2 id="([^"]+)">([^<]+)</h2>', p["body"].replace("&quot;", '"')))
+    body = hero(p, items, "Hizmet bölgesi", [p["ad"], p["image_caption"]], short=True)
+    body += f"""        <div class="rail lp-article">
+            <nav class="lp-toc" aria-label="İçindekiler">
+                <strong>Bu sayfada</strong>
+                <ol>
+{toc}                </ol>
+            </nav>
+            <article class="lp-prose">
+{p['body']}
+            </article>
+        </div>
+
+"""
+    body += section("sss-baslik", "01", p["crumb"], "Sorular", "sık sorulanlar", faq(p["faq"]))
+    others = [(r["crumb"], r["path"], r["h1_em"][:1].upper() + r["h1_em"][1:]) for r in REGIONS if r is not p]
+    body += section("ilgili-baslik", "02", p["crumb"], "Devamı", "ilgili sayfalar", related(p["related"]))
+    body += section("bolge-baslik", "03", p["crumb"], "Bölgeler", "çevredeki diğer yerler", related(others))
+    write(p["path"], head(p, ld) + nav(p["wa"], "") + body + contact(p) + tail())
 
 def build_hub(p):
     items = [("BG Studio Architecture", "/"), ("Rehber", "/rehber/")]
@@ -623,4 +661,5 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     for k, s in enumerate(SERVICES, 1): build_service(s, k)
     for g in GUIDES: build_guide(g)
+    for r in REGIONS: build_region(r)
     build_hub(GUIDE_HUB)

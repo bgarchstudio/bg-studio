@@ -13,11 +13,14 @@ from pathlib import Path
 
 BASE = "https://bgstudio.com.tr"
 ROOT = Path(__file__).resolve().parent.parent
-SERVICES = ["kusadasi-villa-projesi", "kusadasi-ic-mimarlik", "uygulama-projesi-ve-ruhsat", "3d-mimari-gorsellestirme"]
+SERVICES = ["kusadasi-villa-projesi", "kusadasi-ic-mimarlik", "kusadasi-ev-tadilati", "uygulama-projesi-ve-ruhsat", "3d-mimari-gorsellestirme"]
 GUIDES = ["arsa-almadan-once-imar-kontrolu", "mimari-proje-ucreti-nasil-belirlenir",
-          "kusadasi-villa-yapim-sureci", "iskan-ve-yapi-denetimi", "deprem-yonetmeligi-ve-zemin-etudu"]
+          "kusadasi-villa-yapim-sureci", "iskan-ve-yapi-denetimi", "deprem-yonetmeligi-ve-zemin-etudu",
+          "tadilat-ruhsati-gerekir-mi", "kusadasi-insaat-tadilat-yasagi", "ruhsat-projesi-nedir", "kusadasinda-mimar-nasil-secilir"]
+REGIONS = ["selcuk", "soke", "didim", "aydin", "izmir"]
 PAGES = ([BASE + "/", BASE + "/kusadasi-mimar/", BASE + "/rehber/"]
-         + [f"{BASE}/hizmetler/{s}/" for s in SERVICES] + [f"{BASE}/rehber/{g}/" for g in GUIDES])
+         + [f"{BASE}/hizmetler/{s}/" for s in SERVICES] + [f"{BASE}/rehber/{g}/" for g in GUIDES]
+         + [f"{BASE}/hizmet-bolgeleri/{r}-mimar/" for r in REGIONS])
 UA = {"User-Agent": "bgstudio-seo-check/1.0"}
 
 # (adres, beklenen durum, beklenen yönlendirme hedefi)
@@ -30,13 +33,14 @@ REDIRECTS = [
 ]
 OPEN = PAGES + [BASE + "/robots.txt", BASE + "/sitemap.xml", BASE + "/llms.txt",
                 BASE + "/favicon-48x48.png", BASE + "/site.webmanifest"]
-HIDDEN_404 = [BASE + "/_seo/seo_sync.py", BASE + "/_seo/live_check.py"]
+HIDDEN_404 = [BASE + "/_seo/seo_sync.py", BASE + "/_seo/live_check.py", BASE + "/tools/villa-tur/kontur.py", BASE + "/pages-redeploy.txt"]
 EXPECTED_TYPES = {
     BASE + "/": {"WebSite", "WebPage", "Organization", "LocalBusiness", "ProfessionalService", "Person"},
     BASE + "/kusadasi-mimar/": {"WebPage", "BreadcrumbList", "LocalBusiness", "FAQPage"},
     BASE + "/rehber/": {"CollectionPage", "BreadcrumbList"},
     **{f"{BASE}/hizmetler/{s}/": {"WebPage", "Service", "BreadcrumbList", "FAQPage"} for s in SERVICES},
     **{f"{BASE}/rehber/{g}/": {"Article", "BreadcrumbList"} for g in GUIDES},
+    **{f"{BASE}/hizmet-bolgeleri/{r}-mimar/": {"WebPage", "Service", "BreadcrumbList", "FAQPage"} for r in REGIONS},
 }
 
 
