@@ -65,7 +65,7 @@ const DW=192,DH=108,dcv=document.createElement('canvas');dcv.width=DW;dcv.height
 function derinlikOku(im){ const w=im.width*.3,h=im.height/2; dcx.drawImage(im,w,h,w,h,0,0,DW,DH); const q=dcx.getImageData(0,0,DW,DH).data,o=new Uint8Array(DW*DH); for(let i=0;i<o.length;i++)o[i]=q[i*4]; return o }
 const maskeli=i=>i<ANA&&pozOf(i)<=KP&&(i<60||i>140);
 const hazir=i=>havuz.k.has(i)&&(!maskeli(i)||!S||havuz.m.has(pozOf(i)));
-function pencere(c,yon,hizli,ileri){ const A=ileri||(kucuk.matches?6:10),B=kucuk.matches?3:5,a=yon>=0?A:B,b=yon>=0?B:A,lo=Math.max(0,Math.floor(c)-b),hi=Math.min(KARE-1,Math.ceil(c)+a),L=[]; for(let i=lo;i<=hi;i++)L.push(i); L.sort((x,y)=>Math.abs(x-c)-Math.abs(y-c)); [...new Set(L.map(es))].forEach(i=>{yukle('k',i);if(maskeli(i)&&S)yukle('m',pozOf(i)); if(i>=ANA&&S&&S.araOlur())yukle('z',pozOf(i))}); havuz.z.forEach((_,j)=>{if(j<pozOf(lo)-3||j>pozOf(hi)+3)at(havuz.z,j)});
+function pencere(c,yon,hizli){ const A=kucuk.matches?6:10,B=kucuk.matches?3:5,a=yon>=0?A:B,b=yon>=0?B:A,lo=Math.max(0,Math.floor(c)-b),hi=Math.min(KARE-1,Math.ceil(c)+a),L=[]; for(let i=lo;i<=hi;i++)L.push(i); L.sort((x,y)=>Math.abs(x-c)-Math.abs(y-c)); [...new Set(L.map(es))].forEach(i=>{yukle('k',i);if(maskeli(i)&&S)yukle('m',pozOf(i)); if(i>=ANA&&S&&S.araOlur())yukle('z',pozOf(i))}); havuz.z.forEach((_,j)=>{if(j<pozOf(lo)-3||j>pozOf(hi)+3)at(havuz.z,j)});
   havuz.k.forEach((_,i)=>{if((i<lo-3||i>hi+3)&&i!==S?.S.kare)at(havuz.k,i)}); const j=pozOf(Math.round(c)); havuz.m.forEach((_,i)=>{if(Math.abs(i-j)>14)at(havuz.m,i)});
   if(S&&!hizli) (j>75?[0,2,4,-2]:[0,2,-2]).forEach(q=>yukle('p',pj(pozOf(clamp(Math.round(c)+q*yon,0,KARE-1))))); havuz.p.forEach((_,i)=>{if(Math.abs(i-j)>5)at(havuz.p,i)}); }
 function onden(){ if(navigator.connection&&navigator.connection.saveData) return; const s=[]; for(const k of [8,4,2,1]) for(let i=0;i<KARE;i+=k) if(!s.includes(es(i))) s.push(es(i)); const sonra=()=>{const i=s.shift(); if(i!==undefined) indir(kareU(i)).catch(()=>{}).then(sonra)}; for(let k=0;k<4;k++) sonra(); }
@@ -98,16 +98,13 @@ const hizK=new Float32Array(15), HV=[0,1.6,1.2,1.2,1,1,1,1,1,1,.9,.8,.7,.8,.9];
 function olc(){ const y=scrollY,t=root.getBoundingClientRect().top+y,sh=Math.max(1,stage.offsetHeight||innerHeight),d=Math.max(1,space.offsetHeight-sh); if(y<t)root.classList.remove('is-exploded-pinned','is-exploded-pinned-end');else if(y<=t+d){root.classList.add('is-exploded-pinned');root.classList.remove('is-exploded-pinned-end')}else{root.classList.remove('is-exploded-pinned');root.classList.add('is-exploded-pinned-end')} return {p:clamp((y-t)/d),yakin:clamp(1-(t-y)/sh)} }
 function tick(now){ raf=0; if(!acik) return; const dt=clamp((now-(son||now))/1000,.001,.1); son=now; const o=olc(); ilerleme=o.p; hedef=kareOf(o.p); if(hedef>ANA&&now-kay>150){ const n=BUYUK?1:2; hedef=Math.min(KARE-1,Math.round(hedef/n)*n) }   // durunca en yakin tam kareye oturur
   if(!ilk.bas&&o.yakin>.45&&S&&S.S.hazirCizgi) ilk.bas=true;
-  const fark=hedef-cur, on=cur; if(sakin.matches||Math.abs(fark)<.004) cur=hedef; else cur+=fark*(1-Math.exp(-10*dt)); const v=(cur-on)/dt; hizD+=(v-hizD)*(1-Math.exp(-9*dt));
-  acilis(dt,o.p); const gk=S&&S.S.kare>=0?S.S.kare:-1, geri=gk>=0&&Math.abs(cur-gk)>2;   // BG: sahne geride kaldiysa ekrandaki kareden ileriye dogru yukle
-  pencere(geri?clamp(gk+Math.sign(cur-gk)*2,0,KARE-1):cur,geri?Math.sign(cur-gk):(fark>=0?1:-1),Math.abs(hizD)>26,geri&&!kucuk.matches?18:0); ciz(now,dt); arayuz(now);
+  const fark=hedef-cur, on=cur; if(sakin.matches||Math.abs(fark)<.004) cur=hedef; else cur+=fark*(1-Math.exp(-10.5*dt));   // BG: Revak ile ayni suzulme (~0,4 sn) const v=(cur-on)/dt; hizD+=(v-hizD)*(1-Math.exp(-9*dt));
+  acilis(dt,o.p); pencere(cur,fark>=0?1:-1,Math.abs(hizD)>26); ciz(now,dt); arayuz(now);
   if(S?gorunur&&!sakin.matches||cur!==hedef||yolda.size||!ilk.bitti:cur!==hedef||yolda.size) uyan(); else son=0; }
 function uyan(){ if(!raf&&acik) raf=requestAnimationFrame(tick) }
 function enYakin(i){ if(hazir(i)) return i; let b=-1,d=1e9; havuz.k.forEach((_,k)=>{const q=Math.abs(k-i);if(q<d&&hazir(k)){d=q;b=k}}); return b }
-function ciz(now,dt){ const n=BUYUK?1:2, ia=Math.min(es(clamp(Math.floor(cur),0,KARE-1)),KARE-1-n), ara=S&&!kayip&&ia>=ANA&&!(S.S.kare>=0&&Math.abs(ia-S.S.kare)>2*n)&&S.araOlur()&&havuz.z.has(pozOf(ia))&&havuz.z.has(pozOf(ia+n))&&havuz.k.has(ia)&&havuz.k.has(ia+n)&&(havuz.p.has(pj(pozOf(ia)))||S.S.ek===pj(pozOf(ia)));   // ara: içeri girişte iki kare arası hesaplanır
-  const i0=es(clamp(Math.round(cur),0,KARE-1)); let i;
-  { const sk=S&&S.S.kare>=0?S.S.kare:-1, g=sk<0?0:i0-sk, ag=Math.abs(g);   // BG: film gibi: kare atlamadan sirayla ilerler, sonraki hazir degilse bekler; cok geride kalinca kucuk adimla yetisir
-    if(ara) i=ia; else if(sk>=0&&ag>n&&ag<=160){ const st=ag<=40?n:Math.ceil(ag/40)*n; i=sk; for(let q=Math.min(st,ag);q>=n;q-=n){ const c=es(sk+Math.sign(g)*q); if(hazir(c)){i=c;break} } } else i=enYakin(i0); }
+function ciz(now,dt){ const n=BUYUK?1:2, ia=Math.min(es(clamp(Math.floor(cur),0,KARE-1)),KARE-1-n), ara=S&&!kayip&&ia>=ANA&&S.araOlur()&&havuz.z.has(pozOf(ia))&&havuz.z.has(pozOf(ia+n))&&havuz.k.has(ia)&&havuz.k.has(ia+n)&&(havuz.p.has(pj(pozOf(ia)))||S.S.ek===pj(pozOf(ia)));   // ara: içeri girişte iki kare arası hesaplanır
+  const i0=es(clamp(Math.round(cur),0,KARE-1)),i=ara?ia:enYakin(i0);   // BG: sahne kaydirmayla ayni anda: hedefe en yakin hazir kare
   const t=(now-T0)/1000, ak=clamp((cur-ia)/n);
   if(!S){ if(i<0)return; const a=i+':'+canvas.width+'x'+canvas.height; if(a===cizilen)return; cizilen=a; c2.fillStyle='#030303';c2.fillRect(0,0,canvas.width,canvas.height);c2.imageSmoothingQuality='high';c2.drawImage(havuz.k.get(i),kutu[0]*canvas.width,kutu[1]*canvas.height,kutu[2]*canvas.width,kutu[3]*canvas.height);return }
   if(kayip) return; S.S.n=0;   // BG: kare basina tek buyuk doku yuklemesi; maske ve fener verisi bir poz geriden gelebilir
