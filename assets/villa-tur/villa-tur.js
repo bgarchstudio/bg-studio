@@ -5,7 +5,7 @@
 (() => {
   'use strict';
   const root = document.getElementById('exploded-architecture');
-  const video = document.getElementById('villaTur');
+  let video = document.getElementById('villaTur');
   if (!root || !video) return;
   const space = root.querySelector('.exploded-scroll-space'), stage = root.querySelector('.exploded-stage');
   const KARE = 288, FPS = 24;
@@ -28,17 +28,43 @@
 
   let yuklendi = false, basladi = false, cur = 0, hedef = 0, son = 0, raf = 0, istenen = -1, araniyor = false, evre = -1;
 
-  /* Video bir kerede belleğe alınır: her yerde anında arama, sunucunun parça isteği desteğine bağlı kalmaz */
+  /* Yükleme iki adımda: önce 1280px hafif kopya (~5 MB) iner ve tur hemen oynar; sonra 2560px keskin video
+     arka planda iner ve aynı kareye gelince boşluk olmadan yerine geçer. Videolar bir kerede belleğe alınır:
+     her yerde anında arama, sunucunun parça isteği desteğine bağlı kalmaz. */
+  const blobAl = u => fetch(u).then(r => { if (!r.ok) throw Error(r.status); return r.blob(); }).then(b => URL.createObjectURL(b));
   function yukle() {
     if (basladi || !masaustu.matches) return; basladi = true;
-    const kaynak = video.dataset.src;
-    const hazir = () => { yuklendi = true; root.classList.add('tur-hazir'); istenen = -1; ara(); uyan(); };
-    fetch(kaynak).then(r => { if (!r.ok) throw Error(r.status); return r.blob(); })
-      .then(b => { video.addEventListener('loadeddata', hazir, { once: true }); video.src = URL.createObjectURL(b); video.load(); })
-      .catch(() => { video.addEventListener('loadeddata', hazir, { once: true }); video.preload = 'auto'; video.src = kaynak; });
+    const hizli = video.dataset.srcHizli, net = video.dataset.src;
+    const hazir = () => { yuklendi = true; root.classList.add('tur-hazir'); istenen = -1; araniyor = false; ara(); uyan(); };
+    const kur = (u, sonra) => { video.addEventListener('loadeddata', sonra, { once: true }); video.src = u; video.load(); };
+    blobAl(hizli || net)
+      .then(u => kur(u, () => { hazir(); if (hizli) netYukle(net); }))
+      .catch(() => { video.preload = 'auto'; kur(net, hazir); });
+  }
+  function netYukle(u) {
+    blobAl(u).then(url => {
+      const v2 = document.createElement('video');
+      v2.className = video.className; v2.muted = true; v2.playsInline = true; v2.preload = 'auto';
+      v2.setAttribute('disablepictureinpicture', ''); v2.style.opacity = '0';
+      video.after(v2);
+      v2.addEventListener('loadeddata', () => {
+        const k = clamp(Math.round(cur), 0, KARE - 1);
+        v2.addEventListener('seeked', () => {           // keskin video aynı karede: hafif kopyanın yerine geç
+          const eski = video, eskiUrl = eski.src;
+          v2.id = eski.id; v2.setAttribute('aria-label', eski.getAttribute('aria-label') || '');
+          eski.remove(); v2.style.opacity = '';
+          video = v2; istenen = k; araniyor = false;
+          v2.addEventListener('seeked', bulundu); ara();
+          if (eskiUrl.startsWith('blob:')) URL.revokeObjectURL(eskiUrl);
+        }, { once: true });
+        v2.currentTime = (k + .5) / FPS;
+      }, { once: true });
+      v2.src = url; v2.load();
+    }).catch(() => {});                                 // inmezse hafif kopyayla devam
   }
   // Aynı anda tek arama: biri bitince en güncel kareye gidilir, aramalar kuyrukta birikmez
-  video.addEventListener('seeked', () => { araniyor = false; ara(); });
+  function bulundu() { araniyor = false; ara(); }
+  video.addEventListener('seeked', bulundu);
   function ara() {
     if (!yuklendi || araniyor) return;
     const k = clamp(Math.round(cur), 0, KARE - 1); if (k === istenen) return;
@@ -91,8 +117,12 @@
   // 0–21, 27–66 ve 245–287 dış cephe kareleri zaten sakin. Arada (yemek dahil) kamera hep hareketli, net kare yok.
   const NET = [21, 27, 66, 126, 181, 245];
   const serbest = k => k <= 21 || (k >= 27 && k <= 66) || k >= 245;
-  let durT = 0, oturuyor = 0, sonY = -1;
-  const yakinNet = k => NET.reduce((a, b) => Math.abs(b - k) < Math.abs(a - k) ? b : a);
+  let durT = 0, oturuyor = 0, sonY = -1, oncekiY = scrollY, yon = 0;
+  // Kaydırılan yöndeki ilk net kare: aşağı inen ileri, yukarı çıkan geri gider; o yönde net kare kalmadıysa en yakını
+  const yakinNet = k => {
+    const yonde = NET.filter(n => yon > 0 ? n >= k : yon < 0 ? n <= k : true);
+    return (yonde.length ? yonde : NET).reduce((a, b) => Math.abs(b - k) < Math.abs(a - k) ? b : a);
+  };
   function otur() {
     if (!yuklendi || !masaustu.matches) return;
     const y = scrollY, t = root.getBoundingClientRect().top + y;
@@ -101,11 +131,11 @@
     const k = (y - t) / d * (KARE - 1); if (serbest(k)) return;
     const hedefY = Math.round(t + yakinNet(k) / (KARE - 1) * d), bas = y, fark = hedefY - bas;
     if (Math.abs(fark) < 2) return;
-    if (sakin.matches) { sonY = hedefY; scrollTo({ top: hedefY, behavior: 'instant' }); return; }
-    const sure = clamp(Math.abs(fark) * 1.1, 380, 900), t0 = performance.now();
+    if (sakin.matches) { sonY = oncekiY = hedefY; scrollTo({ top: hedefY, behavior: 'instant' }); return; }
+    const sure = clamp(Math.abs(fark) * 1.1, 380, 1100), t0 = performance.now();
     const adim = now => {
       const p = clamp((now - t0) / sure, 0, 1), e = 1 - Math.pow(1 - p, 3);   // ease-out: hızlı başlar, yumuşak oturur
-      sonY = Math.round(bas + fark * e); scrollTo({ top: sonY, behavior: 'instant' });
+      sonY = oncekiY = Math.round(bas + fark * e); scrollTo({ top: sonY, behavior: 'instant' });
       oturuyor = p < 1 ? requestAnimationFrame(adim) : 0;
     };
     oturuyor = requestAnimationFrame(adim);
@@ -113,6 +143,7 @@
   function birak() { if (oturuyor) { cancelAnimationFrame(oturuyor); oturuyor = 0; } clearTimeout(durT); }
   addEventListener('scroll', () => {
     if (Math.abs(scrollY - sonY) < 2) return;               // kendi oturma kaydırmamızın olayı
+    const dy = scrollY - oncekiY; if (Math.abs(dy) >= 1) yon = Math.sign(dy); oncekiY = scrollY;
     birak(); durT = setTimeout(otur, 220);
   }, { passive: true });
   ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(o => addEventListener(o, birak, { passive: true }));
@@ -122,5 +153,8 @@
   addEventListener('resize', uyan, { passive: true });
   addEventListener('bg:languagechange', dilYaz);
   masaustu.addEventListener && masaustu.addEventListener('change', () => { yukle(); uyan(); });
+  // Sayfa yüklenir yüklenmez indirmeye başla: ziyaretçi bölüme geldiğinde tur hazır olsun
+  const erken = () => setTimeout(yukle, 200);
+  if (document.readyState === 'complete') erken(); else addEventListener('load', erken, { once: true });
   dilYaz(); uyan();
 })();
