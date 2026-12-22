@@ -1,0 +1,38 @@
+/* bölümün mevcut stillerine ek */
+@font-face{font-family:"Archivo BG";src:url("fonts/archivo-latin.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+#exploded-architecture .exploded-canvas{background:#03070a}
+#exploded-architecture .exploded-ui{z-index:3}
+/* açılışta gök dev yazının; başlık, yazı evin arkasına inince gelir */
+#exploded-architecture .exploded-head{transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+#exploded-architecture.bg-yazi .exploded-head{opacity:0;transform:translateY(-22px);transition-duration:.3s}
+#exploded-architecture .exploded-intro{display:none}
+#exploded-architecture .exploded-bottom{position:relative}
+#exploded-architecture .exploded-phase,#exploded-architecture .exploded-nav,#exploded-architecture .exploded-meta{transition:opacity .9s ease}
+#exploded-architecture:not(.bg-basladi):not(.bg-2b) :is(.exploded-phase,.exploded-nav,.exploded-title-row,.exploded-meta){opacity:0}
+#exploded-architecture .exploded-vignette{transition:opacity .9s ease;background:linear-gradient(rgba(0,0,0,.40) 0%,rgba(0,0,0,.05) 24%,rgba(0,0,0,0) 56%,rgba(0,0,0,.70) 100%),linear-gradient(90deg,rgba(0,0,0,.30) 0%,transparent 30%,transparent 80%,rgba(0,0,0,.16) 100%)}
+#exploded-architecture .exploded-meta span:last-child{transition:opacity .4s ease}
+#exploded-architecture[data-phase="2"] .exploded-meta span:last-child{opacity:0}
+#exploded-architecture:not(.bg-basladi):not(.bg-2b) .exploded-vignette{opacity:0}
+#exploded-architecture .exploded-vignette::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .9s ease;background:linear-gradient(rgba(8,5,3,0) 62%,rgba(8,5,3,.62) 86%,rgba(8,5,3,.82) 100%),radial-gradient(60% 46% at 12% 100%,rgba(8,5,3,.6),transparent)}
+#exploded-architecture[data-phase="5"] .exploded-vignette::after{opacity:1}
+#exploded-architecture.bg-yazi .exploded-vignette{background:linear-gradient(rgba(0,0,0,.34) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 58%,rgba(0,0,0,.7) 100%)}
+#exploded-architecture .bg-ipucu{position:absolute;right:0;bottom:34px;margin:0;display:flex;gap:18px;color:rgba(255,255,255,.88);font:500 13px/1.4 Inter,sans-serif;text-shadow:0 1px 12px rgba(0,0,0,.75);transition:opacity .5s ease;white-space:nowrap}
+#exploded-architecture.bg-kaydi .bg-ipucu,#exploded-architecture:not(.bg-basladi) .bg-ipucu{opacity:0}
+/* katman etiketleri */
+#exploded-architecture .bg-etiket{position:absolute;z-index:3;height:0;visibility:hidden;pointer-events:none;--k:0}
+#exploded-architecture .bg-etiket i{position:absolute;left:0;right:0;top:0;height:1px;background:#cfae7c;transform-origin:0 50%;transform:scaleX(var(--k))}
+#exploded-architecture .bg-etiket b{position:absolute;left:-4px;top:-4px;width:9px;height:9px;border-radius:50%;background:#cfae7c;box-shadow:0 0 0 5px rgba(207,174,124,.22),0 0 22px 4px rgba(255,190,110,.45);transform:scale(var(--k))}
+#exploded-architecture .bg-etiket div{position:absolute;right:0;top:0;width:min(230px,calc(100% - 26px));opacity:calc(var(--k)*2.2 - 1.2);text-shadow:0 1px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}
+#exploded-architecture .bg-etiket span{position:absolute;left:0;bottom:calc(100% + 8px);color:#f6ecd9;font:600 12px/1 "Space Grotesk",sans-serif;letter-spacing:.11em;white-space:pre}
+#exploded-architecture .bg-etiket p{position:absolute;left:0;top:9px;margin:0;color:rgba(255,255,255,.84);font:400 13px/1.45 Inter,sans-serif;text-wrap:pretty}
+@media (max-width:900px){#exploded-architecture .bg-ipucu{position:static;margin-top:12px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){#exploded-architecture *{transition:none!important}}
+/* sağ alttaki yuvarlak düğmeler sayacı kapatmasın */
+#exploded-architecture{--bg-sag:0px}
+@media (min-width:901px) and (max-width:1720px){#exploded-architecture{--bg-sag:clamp(0px,calc(112px - 5vw),66px)}}
+#exploded-architecture .exploded-nav{margin-right:var(--bg-sag)}
+@media (min-width:901px){#exploded-architecture .bg-ipucu{right:var(--bg-sag)}}
+/* içeride üst başlık çekilir */
+#exploded-architecture[data-phase="5"] .exploded-head{opacity:0;transition:opacity .6s ease}
+/* site bu bölümü telefonda gizliyor; data-telefon="acik" ile açılır */
+@media (max-width:900px){html body #exploded-architecture[data-telefon="acik"]{display:block!important;padding:0!important}html body #exploded-architecture[data-telefon="acik"] .exploded-ui{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}html body #exploded-architecture[data-telefon="acik"] .exploded-bottom{padding-right:52px}}
