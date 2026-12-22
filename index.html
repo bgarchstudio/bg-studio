@@ -3975,12 +3975,20 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
         .filter(Boolean);
 
     let ticking = false;
+    let lastProgress = '';
+    let progressTargets = [];
+    let lastNavCheck = 0, navTimer = 0;
 
     function updatePageProgress(){
         const doc = document.documentElement;
         const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
         const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
-        root.style.setProperty('--page-progress', progress.toFixed(4));
+        // Only the two elements that read it get the variable; setting it on <html> restyled the whole page every scroll frame.
+        const v = progress.toFixed(4);
+        if (!progressTargets.length) progressTargets = Array.from(document.querySelectorAll('.site-nav-progress, .back-to-top'));
+        if (v === lastProgress || !progressTargets.length) return;
+        lastProgress = v;
+        progressTargets.forEach(el => el.style.setProperty('--page-progress', v));
     }
 
     function updateActiveNav(){
@@ -4066,10 +4074,17 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
         });
     }
 
+    // elementsFromPoint forces a full layout, so the active link is checked at most every 150 ms (and once more after scrolling stops).
+    function scheduleActiveNav(){
+        const wait = 150 - (performance.now() - lastNavCheck);
+        if (wait <= 0) { lastNavCheck = performance.now(); updateActiveNav(); return; }
+        if (!navTimer) navTimer = setTimeout(() => { navTimer = 0; lastNavCheck = performance.now(); updateActiveNav(); }, wait);
+    }
+
     function update(){
         ticking = false;
         updatePageProgress();
-        updateActiveNav();
+        scheduleActiveNav();
     }
 
     function requestUpdate(){
