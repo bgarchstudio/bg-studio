@@ -66,6 +66,9 @@
     v.addEventListener('playing', function () {
       v.classList.add('is-ready'); kutu.classList.add('video-ready');
     }, { once: true });
+    /* Ekrandayken bizden habersiz durursa surdurur (en cok 5 kez). */
+    var surdur = 5;
+    v.addEventListener('pause', function () { if (gorunur && !document.hidden && surdur-- > 0) setTimeout(oyna, 300); });
     /* Tarayici kendiliginden oynatmayi reddederse ilk dokunusta baslar. */
     ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function (o) {
       addEventListener(o, function () { if (v.paused) oyna(); }, { passive: true });
