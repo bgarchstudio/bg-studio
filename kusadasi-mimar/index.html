@@ -554,7 +554,7 @@
     <main>
         <section class="lp-hero">
             <div class="lp-hero-media" aria-hidden="true">
-                <video muted loop playsinline webkit-playsinline preload="none" data-mobile-src="/head-city-mobile.mp4" data-desktop-src="/head-city-desktop.mp4"></video>
+                <video muted loop playsinline webkit-playsinline preload="none" data-arkaplan="/assets/arkaplan/sehir" data-mobil data-ilk></video>
             </div>
             <div class="rail">
                 <nav class="lp-crumbs" aria-label="Sayfa konumu">
@@ -674,7 +674,7 @@
 
         <section class="lp-film" aria-label="Stüdyo yaklaşımı">
             <div class="lp-film-media" aria-hidden="true">
-                <video muted loop playsinline webkit-playsinline preload="none" poster="/vizyon-poster.webp" data-src="/vizyon.mp4"></video>
+                <video muted loop playsinline webkit-playsinline preload="none" data-arkaplan="/assets/arkaplan/beton" data-tek data-mobil data-foto></video>
             </div>
             <div class="rail">
                 <blockquote class="lp-film-quote">Her proje, yerin <em>ışığını, rüzgârını ve manzarasını</em> okuyarak başlar.<cite class="lp-film-cite">Mimar Berkant Gökbel · BG Studio Architecture</cite></blockquote>
@@ -839,43 +839,13 @@
         })();
     </script>
 
+    <script src="/assets/arkaplan/arkaplan.js" defer></script>
     <script>
-        // Background films (same files as the main site), hero parallax and fact counters.
+        // Hero parallax and fact counters (films: /assets/arkaplan/arkaplan.js).
         (function () {
             var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var conn = navigator.connection || {};
-            var lite = reduce || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
-
-            function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-            function watch(v, box) {
-                if (!('IntersectionObserver' in window)) { play(v); return; }
-                new IntersectionObserver(function (es) {
-                    es.forEach(function (e) { if (e.isIntersecting) play(v); else v.pause(); });
-                }, { rootMargin: '120px 0px' }).observe(box);
-            }
-
             var hero = document.querySelector('.lp-hero');
-            var heroVideo = document.querySelector('.lp-hero-media video');
-            if (heroVideo && !lite) {
-                window.addEventListener('load', function () {
-                    var mobile = window.matchMedia('(max-width: 768px)').matches;
-                    heroVideo.src = heroVideo.getAttribute(mobile ? 'data-mobile-src' : 'data-desktop-src');
-                    heroVideo.addEventListener('playing', function () { heroVideo.classList.add('is-ready'); }, { once: true });
-                    watch(heroVideo, hero);
-                });
-            }
-
             var film = document.querySelector('.lp-film');
-            var filmVideo = document.querySelector('.lp-film-media video');
-            if (film && filmVideo && !lite && 'IntersectionObserver' in window) {
-                var loader = new IntersectionObserver(function (es) {
-                    if (!es[0].isIntersecting) return;
-                    loader.disconnect();
-                    filmVideo.src = filmVideo.getAttribute('data-src');
-                    watch(filmVideo, film);
-                }, { rootMargin: '400px 0px' });
-                loader.observe(film);
-            }
 
             if (!reduce) {
                 // Slow parallax: each film drifts against the scroll while its section is on screen.

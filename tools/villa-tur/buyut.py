@@ -2,7 +2,7 @@
 import sys,os,time,torch,numpy as np
 from PIL import Image
 from spandrel import ModelLoader
-model_yolu,giris,cikis=sys.argv[1],sys.argv[2],sys.argv[3]; W,H=2560,1440
+model_yolu,giris,cikis=sys.argv[1],sys.argv[2],sys.argv[3]; W,H=(int(sys.argv[4]),int(sys.argv[5])) if len(sys.argv)>5 else (2560,1440)
 m=ModelLoader().load_from_file(model_yolu).model.cuda().half().eval()
 K,O=512,24
 def buyut(x):

@@ -415,6 +415,8 @@
   addEventListener('bg:languagechange', dilYaz);
   masaustu.addEventListener && masaustu.addEventListener('change', () => { yukle(); uyan(); });
   // Açılışın yazı tipleri iner inmez başlar: ilk ekranı yavaşlatmaz, ziyaretçi bölüme geldiğinde tur hazır olur
-  Promise.race([Promise.resolve(window.bgYaziHazir), bekle(3000)]).then(yukle, yukle);
+  // Önce yazılar, sonra giriş filmi iner; tur hattı onlarla paylaşmaz (en çok 10 sn bekler)
+  const sehir = new Promise((r) => window.bgSehirIndi ? r() : addEventListener('bg-sehir-indi', r, { once: true }));
+  Promise.race([Promise.all([window.bgYaziHazir, sehir]), bekle(10000)]).then(yukle, yukle);
   dilYaz(); uyan();
 })();

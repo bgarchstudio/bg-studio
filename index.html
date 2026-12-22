@@ -43,8 +43,8 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="preload" as="image" href="hero-poster-mobile.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
-    <link rel="preload" as="image" href="hero-poster-desktop.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/arkaplan/sehir-mobil.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/arkaplan/sehir-1920.webp" imagesrcset="assets/arkaplan/sehir-1920.webp 1920w, assets/arkaplan/sehir-2560.webp 2560w" imagesizes="100vw" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 <link rel="dns-prefetch" href="//www.googletagmanager.com">
 <!-- yazi-tipleri -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -273,8 +273,6 @@ var ac=function(){h.classList.remove('yazi-bekle')},m='BG Studio ŞİĞışç';w
     transition:opacity .9s cubic-bezier(.22,1,.36,1)!important;
 }.hero.video-ready .video-bg{
     opacity:1!important;
-}.hero.video-ready .hero-poster{
-    opacity:0;
 }.project-type-card svg{width:31px;height:31px;min-width:31px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;color:rgba(198,168,124,.72);transition:color .3s ease,transform .3s ease}.project-type-option input:checked+.project-type-card svg{color:#fff;transform:translateY(-1px)}.footer-social-item svg{flex:0 0 auto}.site-nav{
     padding:22px 5%;
     transition:background .45s ease,border-color .45s ease,backdrop-filter .45s ease,padding .45s ease;
@@ -331,9 +329,8 @@ var ac=function(){h.classList.remove('yazi-bekle')},m='BG Studio ŞİĞışç';w
 .hero-cinematic .video-bg{
     filter:grayscale(100%) contrast(1.08) brightness(.72)!important;
 }.hero-cinematic .hero-poster img{
-    transform:scale(1.025);
-    transition:transform 8s cubic-bezier(.2,.7,.2,1),filter .8s ease;
-}.hero-cinematic.video-ready .hero-poster img{transform:scale(1.045)}.hero-cinematic .video-bg{
+    transform:scale(1.015);
+}.hero-cinematic .video-bg{
     min-width:101.5%;
     min-height:101.5%;
 }.hero-ambient{
@@ -1374,10 +1371,10 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
     <main id="main-content">
     <header class="hero hero-cinematic" aria-labelledby="heroTitle">
         <picture class="hero-poster" aria-hidden="true">
-            <source media="(max-width: 768px)" type="image/webp" srcset="hero-poster-mobile.webp">
-            <img src="hero-poster-desktop.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
+            <source media="(max-width: 768px)" type="image/webp" srcset="assets/arkaplan/sehir-mobil.webp">
+            <img src="assets/arkaplan/sehir-1920.webp" srcset="assets/arkaplan/sehir-1920.webp 1920w, assets/arkaplan/sehir-2560.webp 2560w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
         </picture>
-        <video class="video-bg" loop muted playsinline webkit-playsinline preload="none" poster="hero-poster-desktop.webp" data-mobile-src="head-city-mobile.mp4" data-desktop-src="head-city-desktop.mp4" aria-hidden="true"></video>
+        <video class="video-bg" loop muted playsinline webkit-playsinline preload="none" data-arkaplan="assets/arkaplan/sehir" data-mobil data-ilk aria-hidden="true"></video>
 
         <div class="hero-ambient" aria-hidden="true"></div>
         <div class="hero-architecture-lines" aria-hidden="true">
@@ -1912,9 +1909,7 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
     </section>
 
     <section id="about" class="studio-editorial">
-        <video class="vision-video studio-editorial-video" loop muted playsinline preload="none" aria-hidden="true">
-            <source data-src="vizyon.mp4" type="video/mp4">
-        </video>
+        <video class="vision-video studio-editorial-video" loop muted playsinline preload="none" data-arkaplan="assets/arkaplan/beton" data-tek data-mobil data-foto aria-hidden="true"></video>
         <div class="studio-editorial-overlay" aria-hidden="true"></div>
         <div class="studio-editorial-grid" aria-hidden="true"></div>
 
@@ -2726,223 +2721,10 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
             });
         }
 
-        // HERO & STUDIO VIDEO / V1.8.2
-        // Ağır videolar veri tasarrufu veya azaltılmış hareket tercihinde hiç yüklenmez.
-        // Görünür alandan çıkınca oynatma durur; geri gelince devam eder.
+        // Arka plan filmleri: assets/arkaplan/arkaplan.js
         const heroContent = document.querySelector('.hero-content');
-        const heroVideo = document.querySelector('.video-bg');
         const heroEl = document.querySelector('.hero');
-        const visionVideo = document.querySelector('#about .vision-video');
-
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const saveDataEnabled = Boolean(navigator.connection && navigator.connection.saveData);
-        const allowDecorativeVideo = !prefersReducedMotion && !saveDataEnabled;
-
-        let heroVideoLoadStarted = false;
-        let heroInView = true;
-        let visionVideoLoadStarted = false;
-        let visionInView = false;
-
-        const markHeroVideoReady = () => {
-            if (heroVideo) heroVideo.classList.add('is-ready');
-            if (heroEl) heroEl.classList.add('video-ready');
-        };
-
-        // Video bir kez "istendi" mi: zamanlayıcı dolunca true olur. Sekme gizli ya da hero
-        // ekran dışındaysa beklenir, görünür olunca başlar. Reddedilen oynatma, ilk
-        // etkileşimde ve video oynatılabilir olunca yeniden denenir; takılırsa yeniden yüklenir.
-        let heroVideoWanted = false;
-        let heroVideoPlaying = false;
-        let heroVideoRetries = 0;
-        let heroWatchdog = 0;
-
-        const loadHeroVideoSources = () => {
-            if (!heroVideo || heroVideoLoadStarted || !allowDecorativeVideo) return;
-            heroVideoLoadStarted = true;
-
-            const isMobileHero = window.matchMedia('(max-width: 768px)').matches;
-            heroVideo.setAttribute('preload', 'auto');
-            heroVideo.src = isMobileHero
-                ? heroVideo.dataset.mobileSrc
-                : heroVideo.dataset.desktopSrc;
-
-            heroVideo.load();
-        };
-
-        const armHeroWatchdog = () => {
-            window.clearTimeout(heroWatchdog);
-            heroWatchdog = window.setTimeout(() => {
-                if (heroVideoPlaying || !heroVideoWanted || document.hidden || !heroInView) return;
-                if (heroVideoRetries >= 2) return;
-                heroVideoRetries += 1;
-                heroVideo.load();
-                playHeroVideoSafely();
-            }, 7000);
-        };
-
-        const playHeroVideoSafely = () => {
-            if (!heroVideo || !allowDecorativeVideo) return;
-            heroVideoWanted = true;
-            if (document.hidden || !heroInView) return;
-
-            loadHeroVideoSources();
-            heroVideo.muted = true;
-            heroVideo.defaultMuted = true;
-            heroVideo.autoplay = true;
-            heroVideo.playsInline = true;
-            heroVideo.setAttribute('muted', '');
-            heroVideo.setAttribute('playsinline', '');
-            heroVideo.setAttribute('webkit-playsinline', '');
-
-            if (!heroVideo.paused && heroVideo.readyState >= 3) {
-                markHeroVideoReady();
-                return;
-            }
-
-            const playAttempt = heroVideo.play();
-            if (playAttempt && typeof playAttempt.then === 'function') {
-                playAttempt.then(markHeroVideoReady).catch(() => {});
-            } else if (!heroVideo.paused && heroVideo.readyState >= 2) {
-                markHeroVideoReady();
-            }
-            if (!heroVideoPlaying) armHeroWatchdog();
-        };
-
-        const pauseHeroVideo = () => {
-            if (heroVideo && !heroVideo.paused) heroVideo.pause();
-        };
-
-        let heroVideoTimer = 0;
-        const scheduleHeroVideo = () => {
-            if (!heroVideo || heroVideoWanted || heroVideoTimer || !allowDecorativeVideo) return;
-
-            const heroVideoDelay = window.matchMedia('(max-width: 768px)').matches ? 2500 : 600;
-
-            heroVideoTimer = window.setTimeout(() => {
-                heroVideoTimer = 0;
-                playHeroVideoSafely();
-            }, heroVideoDelay);
-        };
-
-        if (heroVideo) {
-            if (!allowDecorativeVideo) {
-                heroVideo.removeAttribute('src');
-                heroVideo.setAttribute('preload', 'none');
-            } else {
-                const retryOnInteraction = () => { if (!heroVideoPlaying) playHeroVideoSafely(); };
-                const interactionEvents = ['pointerdown', 'touchstart', 'keydown', 'wheel'];
-                interactionEvents.forEach((name) => window.addEventListener(name, retryOnInteraction, { passive: true }));
-
-                heroVideo.addEventListener('playing', () => {
-                    heroVideoPlaying = true;
-                    window.clearTimeout(heroWatchdog);
-                    interactionEvents.forEach((name) => window.removeEventListener(name, retryOnInteraction));
-                    markHeroVideoReady();
-                }, { once: true });
-                heroVideo.addEventListener('loadeddata', () => {
-                    if (!heroVideo.paused) markHeroVideoReady();
-                }, { once: true });
-                heroVideo.addEventListener('canplay', () => {
-                    if (!heroVideoPlaying && heroVideoWanted) playHeroVideoSafely();
-                });
-                heroVideo.addEventListener('error', () => {
-                    if (!heroVideoPlaying) armHeroWatchdog();
-                });
-
-                if ('IntersectionObserver' in window && heroEl) {
-                    const heroVideoObserver = new IntersectionObserver((entries) => {
-                        const entry = entries[0];
-                        heroInView = Boolean(entry && entry.isIntersecting);
-
-                        if (!heroInView) {
-                            pauseHeroVideo();
-                        } else if (heroVideoWanted) {
-                            playHeroVideoSafely();
-                        }
-                    }, {
-                        rootMargin: '80px 0px',
-                        threshold: 0.02
-                    });
-
-                    heroVideoObserver.observe(heroEl);
-                }
-
-                if (document.readyState === 'complete') scheduleHeroVideo();
-                else window.addEventListener('load', scheduleHeroVideo, { once: true, passive: true });
-
-                window.addEventListener('pageshow', (event) => {
-                    if (event.persisted && heroVideoWanted) playHeroVideoSafely();
-                    else scheduleHeroVideo();
-                }, { passive: true });
-            }
-        }
-
-        const loadVisionVideo = () => {
-            if (!visionVideo || visionVideoLoadStarted || !allowDecorativeVideo) return;
-
-            const source = visionVideo.querySelector('source[data-src]');
-            if (source) {
-                source.src = source.dataset.src;
-                source.removeAttribute('data-src');
-            }
-
-            visionVideoLoadStarted = true;
-            visionVideo.load();
-        };
-
-        const playVisionVideoSafely = () => {
-            if (!visionVideo || !allowDecorativeVideo || !visionInView || document.hidden) return;
-
-            loadVisionVideo();
-            visionVideo.muted = true;
-            visionVideo.defaultMuted = true;
-            visionVideo.playsInline = true;
-            visionVideo.play().catch(() => {});
-        };
-
-        const pauseVisionVideo = () => {
-            if (visionVideo && !visionVideo.paused) visionVideo.pause();
-        };
-
-        if (visionVideo) {
-            if (!allowDecorativeVideo) {
-                const source = visionVideo.querySelector('source[data-src]');
-                if (source) source.removeAttribute('data-src');
-                visionVideo.setAttribute('preload', 'none');
-            } else if ('IntersectionObserver' in window) {
-                const visionVideoObserver = new IntersectionObserver((entries) => {
-                    const entry = entries[0];
-                    visionInView = Boolean(entry && entry.isIntersecting);
-
-                    if (visionInView) {
-                        playVisionVideoSafely();
-                    } else {
-                        pauseVisionVideo();
-                    }
-                }, {
-                    rootMargin: '260px 0px',
-                    threshold: 0.01
-                });
-
-                visionVideoObserver.observe(visionVideo);
-            } else {
-                scheduleBgStudioIdle(() => {
-                    visionInView = true;
-                    playVisionVideoSafely();
-                });
-            }
-        }
-
-        document.addEventListener('visibilitychange', () => {
-            if (document.hidden) {
-                pauseHeroVideo();
-                pauseVisionVideo();
-                return;
-            }
-
-            if (heroInView && heroVideoWanted) playHeroVideoSafely();
-            if (visionInView) playVisionVideoSafely();
-        }, { passive: true });
 
         if (heroEl && heroContent) {
             const heroObserver = new IntersectionObserver((entries) => {
@@ -9220,6 +9002,7 @@ applyLanguage(initial,false);
 </script>
 
 
+    <script src="assets/arkaplan/arkaplan.js" defer></script>
 <script src="assets/villa-tur/villa-tur.js"></script>
 <script src="assets/hareket/hareket.js"></script>
 <script src="assets/hareket/bolumler.js"></script>
