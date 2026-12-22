@@ -79,6 +79,7 @@
     if (PC) PC.textContent = String(Math.round(p * 100)).padStart(2, '0') + '%';
     if (FL) FL.textContent = pad(Math.round(cur) + 1) + ' / ' + KARE;
     root.classList.toggle('bg-yazi', cur < 42 || cur > 246);   // dev yazi gorunurken bolum basligi cekilir
+    root.classList.toggle('tur-ilerledi', cur > 100);           // ice girince giris yazisi cekilir
     let i = 0; while (i < BOLUM.length - 1 && cur >= BOLUM[i + 1][0]) i++; evreYaz(i);
     if (cur !== hedef) uyan(); else son = 0;
   }

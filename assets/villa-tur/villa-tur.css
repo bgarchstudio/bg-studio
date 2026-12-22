@@ -6,3 +6,25 @@ html body #exploded-architecture{--exploded-scrub-distance:560vh}
 #exploded-architecture .exploded-head{transition:opacity .3s ease,transform .3s ease}
 #exploded-architecture.bg-yazi .exploded-head{opacity:0;transform:translateY(-22px)}
 #exploded-architecture.bg-yazi .exploded-vignette{background:linear-gradient(rgba(0,0,0,.34) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 58%,rgba(0,0,0,.7) 100%)}
+
+/* Yazılar kenarlarda: tur izlenirken dikkat çekmesin. Başlık sol üst köşede tek satır, bölüm adı sol altta,
+   ilerleme sağ altta; giriş yazısı yalnızca turun başında görünür. (Bölüm 900px altında zaten gizli.) */
+html body #exploded-architecture .exploded-ui{width:100%;padding:clamp(86px,10vh,104px) clamp(28px,3.2vw,60px) clamp(26px,4vh,40px)}
+html body #exploded-architecture .exploded-head{max-width:360px}
+html body #exploded-architecture .exploded-meta{font-size:10.5px;letter-spacing:1.4px;padding-bottom:9px;border-bottom-color:rgba(255,255,255,.12)}
+html body #exploded-architecture .exploded-title-row{display:block!important;margin-top:12px}
+html body #exploded-architecture .exploded-title{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 .32em;font-size:clamp(1.15rem,1.45vw,1.6rem)!important;line-height:1;letter-spacing:-.02em;text-shadow:0 1px 3px rgba(0,0,0,.7),0 2px 16px rgba(0,0,0,.55)}
+html body #exploded-architecture .exploded-title em{margin-top:0;font-size:1.12em;letter-spacing:-.01em}
+html body #exploded-architecture .exploded-intro{margin-top:12px;padding-left:12px;font-size:clamp(.92rem,.95vw,1.02rem);line-height:1.45;color:rgba(255,255,255,.62);transition:opacity .45s ease,transform .45s ease}
+html body #exploded-architecture.tur-ilerledi .exploded-intro{opacity:0;transform:translateY(-6px)}
+html body #exploded-architecture .exploded-phase{width:auto;max-width:380px;grid-template-columns:26px minmax(0,1fr);gap:10px;padding-top:11px;border-top-color:rgba(255,255,255,.12)}
+html body #exploded-architecture .exploded-phase-no{font-size:10px;padding-top:2px}
+html body #exploded-architecture .exploded-phase-kicker{font-size:10.5px;margin-bottom:4px}
+html body #exploded-architecture .exploded-phase strong{font-size:clamp(1.05rem,1.25vw,1.35rem);text-shadow:0 1px 3px rgba(0,0,0,.7),0 2px 14px rgba(0,0,0,.5)}
+html body #exploded-architecture .exploded-nav{width:min(240px,22vw);gap:10px;margin-right:clamp(76px,4.6vw,96px)}  /* sağdaki yukarı/WhatsApp düğmelerine çarpmasın */
+html body #exploded-architecture .exploded-scroll-copy,html body #exploded-architecture .exploded-percent{font-size:10.5px}
+/* Yazılar küçüldü: ağır karartma yerine yalnızca köşelerde hafif gölge */
+html body #exploded-architecture .exploded-vignette,html body #exploded-architecture.bg-yazi .exploded-vignette{background:
+  linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 80%,rgba(0,0,0,.45) 100%),
+  linear-gradient(90deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,0) 26%)}
+@media (prefers-reduced-motion:reduce){html body #exploded-architecture .exploded-intro{transition:none}}
