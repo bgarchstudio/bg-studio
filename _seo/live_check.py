@@ -4,6 +4,7 @@ Yayından (git push) birkaç dakika sonra çalıştırın:
   python _seo/live_check.py             # canlı testler
   python _seo/live_check.py --indexnow  # testler + Bing/Yandex'e IndexNow bildirimi
 """
+import html
 import json
 import re
 import sys
@@ -82,8 +83,8 @@ for url in HIDDEN_404:
 
 for url in PAGES:
     _, _, body = fetch(url)
-    title = re.search(r"<title>(.*?)</title>", body, re.S).group(1).strip()
-    desc = re.search(r'<meta name="description" content="([^"]*)"', body).group(1)
+    title = html.unescape(re.search(r"<title>(.*?)</title>", body, re.S).group(1).strip())
+    desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', body).group(1))
     check(len(title) <= 60, f"{url} başlık {len(title)} karakter: {title}")
     check(len(desc) <= 155, f"{url} açıklama {len(desc)} karakter")
     types = set()
