@@ -105,10 +105,8 @@ function enYakin(i){ if(hazir(i)) return i; let b=-1,d=1e9; havuz.k.forEach((_,k
 function ciz(now,dt){ const n=BUYUK?1:2, ia=Math.min(es(clamp(Math.floor(cur),0,KARE-1)),KARE-1-n), ara=S&&!kayip&&ia>=ANA&&S.araOlur()&&havuz.z.has(pozOf(ia))&&havuz.z.has(pozOf(ia+n))&&havuz.k.has(ia)&&havuz.k.has(ia+n)&&(havuz.p.has(pj(pozOf(ia)))||S.S.ek===pj(pozOf(ia)));   // ara: içeri girişte iki kare arası hesaplanır
   const i0=es(clamp(Math.round(cur),0,KARE-1)),i=ara?ia:enYakin(i0), t=(now-T0)/1000, ak=clamp((cur-ia)/n);
   if(!S){ if(i<0)return; const a=i+':'+canvas.width+'x'+canvas.height; if(a===cizilen)return; cizilen=a; c2.fillStyle='#030303';c2.fillRect(0,0,canvas.width,canvas.height);c2.imageSmoothingQuality='high';c2.drawImage(havuz.k.get(i),kutu[0]*canvas.width,kutu[1]*canvas.height,kutu[2]*canvas.width,kutu[3]*canvas.height);return }
-  if(kayip) return; S.S.n=0; let karK=0;   // BG: kare basina tek buyuk doku yuklemesi; maske ve fener verisi bir poz geriden gelebilir
-  const ka=ia,kb=ia+n,kk=clamp((cur-ka)/n);   // BG: iki komsu kare hazirsa aradaki kaydirma payi kadar karistirilir
+  if(kayip) return; S.S.n=0;   // BG: kare basina tek buyuk doku yuklemesi; maske ve fener verisi bir poz geriden gelebilir
   if(ara) S.cift(ia,havuz.k.get(ia),havuz.z.get(pozOf(ia)),ia+n,havuz.k.get(ia+n),havuz.z.get(pozOf(ia+n)));
-  else if(kk>.002&&kk<.998&&hazir(ka)&&hazir(kb)){ S.ikili(ka,havuz.k.get(ka),kb,havuz.k.get(kb)); karK=kk }
   else if(i>=0&&S.S.kare!==i) S.koy('kare',havuz.k.get(i),i); const ik=S.S.kare<0?0:S.S.kare, j=pozOf(ik); const yak=(x)=>x>=0&&Math.abs(x-j)<=1; if(i>=0&&maskeli(ik)&&S.S.mat!==j&&havuz.m.has(j)&&(S.S.n<1||!yak(S.S.mat))) S.koy('mat',havuz.m.get(j),j);
   const jp=pj(j);
   const pv=havuz.p.get(jp); if(pv&&S.S.ek!==jp&&(S.S.n<1||S.S.ek<0)){ S.koy('ek',pv.im,jp) } const uy=S.S.ek>=0&&Math.abs(S.S.ek-j)<=1&&(S.S.ek<76)===(j<76); uygun=uy; if(!uy) ekV=0; else ekV+=(1-ekV)*(1-Math.exp(-7*dt));
@@ -126,7 +124,7 @@ function ciz(now,dt){ const n=BUYUK?1:2, ia=Math.min(es(clamp(Math.floor(cur),0,
   let yo=0,yy=0,yr=[.955,.925,.885]; if(ik<60){ const b=ss(5,34,ik); yo=1-ss(22,37,ik); yy=b*1.15 } else if(ik>140){ const n=ik-ANA+1, b=1-ss(158,186,ik); yo=ss(150,168,ik)*(n>0?0:1); yy=b*1.05; yr=[1.0,.90,.77]; if(GIR){ const s=(ilerleme*TOP-VH.ana)/VH.bek; const c=ss(.55,1,s); yo*=1-c; yy+=c*.5 } }
   if(!(S.S.mat===j||(S.S.mat>=0&&Math.abs(S.S.mat-j)<=1))) yo=0; root.classList.toggle('bg-yazi',ik<60?yo>.04:p>.70);
   const fK=.10*(ic?S.yakin(j)/11*.62:1)*(ilk.dal>0||S.S.ek>=0?ekV:1);
-  S.ciz({j,K,karK,kaba:kalite<.9,ara:ara?{a:j,b:pozOf(ia+n),k:ss(.25,.75,ak)}:null,t,kutu,bant,fare:[tx*fK,ty*fK*.55],acil:S.S.kare<0?0:ilk.dal**1.5,ciz:ilk.ciz<1?ilk.ciz:1,dalga:ilk.bitti?70:ilk.dal**1.5*50-1.5,iz:ilk.bitti?iz*(ic?1-ss(76,88,j):1):0,hiz:hizK,kal:Math.max(1,1.15*dpr),fener,fenerI:pI*ekV*(ilk.bitti?1:0),yaziO:yaziHazir?yo:0,yaziY:yy,yaziK:ilk.bitti?1.4:ilk.yk,yaziB:yB,yaziR:yr,gece:gece*ekV*(ilk.bitti?1:0)*(ic?1-ss(76,96,j):1),ekVar:uy?1:0,matVar:yak(S.S.mat)?1:0,sol:1,suVar:ic&&j>112?0:1,halka:halka.flat()});
+  S.ciz({j,K,kaba:kalite<.9,ara:ara?{a:j,b:pozOf(ia+n),k:ss(.25,.75,ak)}:null,t,kutu,bant,fare:[tx*fK,ty*fK*.55],acil:S.S.kare<0?0:ilk.dal**1.5,ciz:ilk.ciz<1?ilk.ciz:1,dalga:ilk.bitti?70:ilk.dal**1.5*50-1.5,iz:ilk.bitti?iz*(ic?1-ss(76,88,j):1):0,hiz:hizK,kal:Math.max(1,1.15*dpr),fener,fenerI:pI*ekV*(ilk.bitti?1:0),yaziO:yaziHazir?yo:0,yaziY:yy,yaziK:ilk.bitti?1.4:ilk.yk,yaziB:yB,yaziR:yr,gece:gece*ekV*(ilk.bitti?1:0)*(ic?1-ss(76,96,j):1),ekVar:uy?1:0,matVar:yak(S.S.mat)?1:0,sol:1,suVar:ic&&j>112?0:1,halka:halka.flat()});
   // yavaş ekran kartında çözünürlük bir kademe iner
   if(document.hasFocus()&&dt<.05&&++sayi>30){ yavas+=((dt>.030?1:0)-yavas)*.02; if(yavas>.85&&kalite>.62){ kalite*=.8; yavas=0; sayi=0; boyut() } } }
 function arayuz(){ const p=clamp(cur/(ANA-1)), n=cur-ANA+1, q=clamp(ilerleme); if(PR)PR.style.transform='scaleX('+q.toFixed(4)+')'; if(PC)PC.textContent=String(Math.round(q*100)).padStart(2,'0')+'%'; if(FL)FL.textContent=pad(Math.round(cur)+1)+' / '+KARE; evreYaz(n>GIR*.42&&GIR?5:Math.min(4,Math.floor(clamp(p,0,.9999)*5)),false);
