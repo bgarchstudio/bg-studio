@@ -81,9 +81,9 @@
      Sitenin span/b kuralları tutmasın diye kendi etiketleri kullanılır. Harfler yalnızca açılış boyunca ayrı durur; bitince başlık düz metne döner, dil düğmesi onu yine çevirir. */
   if (!sakin && 'IntersectionObserver' in window) {
     const ayir = h => {
-      const metin = h.textContent.replace(/\s+/g, ' ').trim();
       const dugumler = []; const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
       while (w.nextNode()) if (w.currentNode.nodeValue.trim()) dugumler.push(w.currentNode);
+      const metin = dugumler.map(d => d.nodeValue).join(' ').replace(/\s+/g, ' ').trim();   // <br> ile bölünen kelimeler bitişmesin
       let n = 0;
       dugumler.forEach(d => {
         const kap = document.createElement('harf-k'); kap.dataset.asil = d.nodeValue; kap.setAttribute('aria-hidden', 'true');
