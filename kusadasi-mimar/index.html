@@ -17,7 +17,7 @@
     <link rel="alternate" hreflang="tr-TR" href="https://bgstudio.com.tr/kusadasi-mimar/">
 
     <meta property="og:title" content="Kuşadası Mimar: Villa, Konut ve İç Mekân | BG Studio">
-    <meta property="og:description" content="Kuşadası merkezli mimarlık ofisi: villa, konut, iç mekân ve ticari projelerde mimari tasarım, uygulama projesi ve 3D görselleştirme.">
+    <meta property="og:description" content="Kuşadası merkezli mimarlık stüdyosu: villa, konut, iç mekân ve ticari projelerde mimari tasarım, uygulama projesi ve 3D görselleştirme.">
     <meta property="og:url" content="https://bgstudio.com.tr/kusadasi-mimar/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="tr_TR">
@@ -25,7 +25,7 @@
     <meta property="og:image" content="https://bgstudio.com.tr/whatsapp-preview.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="BG Studio Architecture, Kuşadası mimarlık ofisi">
+    <meta property="og:image:alt" content="BG Studio Architecture, Kuşadası mimarlık stüdyosu">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Kuşadası Mimar: Villa, Konut ve İç Mekân | BG Studio">
     <meta name="twitter:description" content="Kuşadası'nda mimar mı arıyorsunuz? Villa, konut, iç mekân ve ticari projelerde mimari tasarım, uygulama projesi ve 3D görselleştirme.">
@@ -63,7 +63,7 @@
       "@id": "https://bgstudio.com.tr/kusadasi-mimar/#webpage",
       "url": "https://bgstudio.com.tr/kusadasi-mimar/",
       "name": "Kuşadası Mimar | Mimarlık Ofisi | BG Studio Architecture",
-      "description": "Kuşadası merkezli mimarlık ofisi BG Studio Architecture'ın villa, konut, iç mekân ve ticari projeler için mimari tasarım, uygulama projesi ve 3D görselleştirme hizmetleri.",
+      "description": "Kuşadası merkezli mimarlık stüdyosu BG Studio Architecture'ın villa, konut, iç mekân ve ticari projeler için mimari tasarım, uygulama projesi ve 3D görselleştirme hizmetleri.",
       "inLanguage": "tr-TR",
       "isPartOf": {
         "@id": "https://bgstudio.com.tr/#website"
@@ -348,6 +348,10 @@
         .lp-section h2{max-width:780px;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.08;letter-spacing:-.01em}
         .lp-section .rail > p{max-width:760px;margin-top:18px;color:var(--muted);font-size:1.02rem}
         .lp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:36px}
+        /* Five cards: one row on desktop, 3 + 2 on tablets, never a lone card */
+        @media(min-width:1100px){.lp-grid-5{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.lp-grid-5 .lp-card{padding:24px 18px}.lp-grid-5 .lp-card h3{font-size:1rem}.lp-grid-5 .lp-card p{font-size:.94rem}}
+        @media(min-width:760px) and (max-width:1099px){.lp-grid-5{grid-template-columns:repeat(6,minmax(0,1fr))}.lp-grid-5 .lp-card{grid-column:span 2}.lp-grid-5 .lp-card:nth-child(n+4){grid-column:span 3}}
+        @media(max-width:759px){.lp-grid-5{grid-template-columns:1fr}}
         .lp-card{padding:26px 24px;border:1px solid rgba(198,168,124,.2);background:linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.012))}
         .lp-card h3{margin-bottom:10px;font-family:"Space Grotesk",sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:.2px}
         .lp-card p{color:var(--muted);font-size:.97rem}
@@ -583,9 +587,9 @@
                 <nav class="lp-crumbs" aria-label="Sayfa konumu">
                     <a href="/" lang="en">BG Studio Architecture</a> / <span>Kuşadası Mimar</span>
                 </nav>
-                <span class="lp-kicker">Kuşadası Mimarlık Ofisi</span>
+                <span class="lp-kicker">Kuşadası Mimarlık Stüdyosu</span>
                 <h1>Kuşadası'nda mimar <em>tasarımdan uygulama projesine</em></h1>
-                <p class="lp-lead">BG Studio Architecture, Mimar Berkant Gökbel'in Kuşadası merkezli mimarlık ofisidir. Villa, müstakil konut, iç mekân ve ticari alan projelerinde fikri; uygulanabilir çizimlere ve gerçeğe yakın 3D görsellere dönüştürüyoruz.</p>
+                <p class="lp-lead">BG Studio Architecture, Mimar Berkant Gökbel'in Kuşadası merkezli mimarlık stüdyosudur. Villa, müstakil konut, iç mekân ve ticari alan projelerinde fikri; uygulanabilir çizimlere ve gerçeğe yakın 3D görsellere dönüştürüyoruz.</p>
                 <div class="lp-actions">
                     <a class="lp-btn lp-btn-primary" href="https://wa.me/905302466903?text=Merhaba%2C%20Ku%C5%9Fadas%C4%B1%27ndaki%20projem%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">WhatsApp'tan yazın</a>
                     <a class="lp-btn" href="/#contact">Proje formunu doldurun</a>
@@ -604,7 +608,7 @@
                 <span class="lp-label" aria-hidden="true">01 / Proje türleri</span>
                 <h2 id="projeler-baslik">Kuşadası'nda hangi projelerde çalışıyoruz?</h2>
                 <p>Kıyı yerleşimi, yazlık kullanım ve turizm, Kuşadası'ndaki projelerin ihtiyaçlarını belirler. Her proje türüne bu bağlamla yaklaşıyoruz.</p>
-                <div class="lp-grid">
+                <div class="lp-grid lp-grid-5">
                     <article class="lp-card">
                         <span class="lp-num">01</span>
                         <h3>Villa ve yazlık konut</h3>
