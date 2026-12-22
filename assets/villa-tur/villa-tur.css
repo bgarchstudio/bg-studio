@@ -28,3 +28,10 @@ html body #exploded-architecture .exploded-vignette,html body #exploded-architec
   linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 80%,rgba(0,0,0,.45) 100%),
   linear-gradient(90deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,0) 26%)}
 @media (prefers-reduced-motion:reduce){html body #exploded-architecture .exploded-intro{transition:none}}
+/* Sahnede yalnızca sağ alttaki ilerleme kalır. Başlık arama motorları ve ekran okuyucular için sayfada durur, görünmez. */
+html body #exploded-architecture .exploded-head{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+html body #exploded-architecture .exploded-phase{display:none!important}
+html body #exploded-architecture .exploded-bottom{justify-content:flex-end;margin-top:auto}
+html body #exploded-architecture .exploded-nav{margin-left:auto}
+html body #exploded-architecture .exploded-vignette,html body #exploded-architecture.bg-yazi .exploded-vignette{background:
+  linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 14%,rgba(0,0,0,0) 86%,rgba(0,0,0,.32) 100%)}
