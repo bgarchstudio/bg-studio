@@ -1,6 +1,12 @@
 /* Villa turu: bölümün eski düzeni kullanılır, sahne yerine video. Kaydırma mesafesi 288 kareye göre. */
 html body #exploded-architecture{--exploded-scrub-distance:560vh}
+/* Video belleğe alınıp çözülene kadar bölüm tek ekranlık fotoğraftır; hazır olunca tur mesafesi açılır */
+html body #exploded-architecture:not(.tur-acik){--exploded-scrub-distance:0vh}
+html body #exploded-architecture:not(.tur-hazir) .exploded-nav{visibility:hidden}
 #exploded-architecture video.exploded-canvas{object-fit:cover;background:#030303 url("villa-tur-ilk.webp") center/cover no-repeat}
+/* Klipler: her durak arası ayrı video. Afişin üstünde durur, yalnızca sırası gelen görünür. */
+#exploded-architecture .tur-katman{position:absolute;inset:0;isolation:isolate}
+#exploded-architecture video.tur-klip{background:none;opacity:0;z-index:1}
 #exploded-architecture .exploded-phase p{display:none}
 /* Dev "BG Studio" yazisi videoda, evin arkasinda; gorunurken baslik yer acar (eski sahnedeki kural) */
 #exploded-architecture .exploded-head{transition:opacity .3s ease,transform .3s ease}
