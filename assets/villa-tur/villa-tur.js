@@ -84,6 +84,36 @@
   }
   function uyan() { if (!raf) raf = requestAnimationFrame(tick); }
 
+  /* Durunca net kare: videoda kamera hareket ederken çizilen kareler kayıttan bulanık. Kaydırma durunca
+     sayfa, kameranın durduğu en yakın keskin kareye yumuşakça oturur; dış cephe kareleri zaten net. */
+  const NET = [32, 66, 113, 125, 152, 181, 195, 206];
+  const serbest = k => k <= 30 || k >= 220;
+  let durT = 0, oturuyor = 0, sonY = -1;
+  const yakinNet = k => NET.reduce((a, b) => Math.abs(b - k) < Math.abs(a - k) ? b : a);
+  function otur() {
+    if (!yuklendi || !masaustu.matches) return;
+    const y = scrollY, t = root.getBoundingClientRect().top + y;
+    const d = Math.max(1, space.offsetHeight - Math.max(1, stage.offsetHeight || innerHeight));
+    if (y <= t || y >= t + d) return;                       // yalnızca sahne sabitken
+    const k = (y - t) / d * (KARE - 1); if (serbest(k)) return;
+    const hedefY = Math.round(t + yakinNet(k) / (KARE - 1) * d), bas = y, fark = hedefY - bas;
+    if (Math.abs(fark) < 2) return;
+    if (sakin.matches) { sonY = hedefY; scrollTo({ top: hedefY, behavior: 'instant' }); return; }
+    const sure = clamp(Math.abs(fark) * 1.1, 380, 900), t0 = performance.now();
+    const adim = now => {
+      const p = clamp((now - t0) / sure, 0, 1), e = 1 - Math.pow(1 - p, 3);   // ease-out: hızlı başlar, yumuşak oturur
+      sonY = Math.round(bas + fark * e); scrollTo({ top: sonY, behavior: 'instant' });
+      oturuyor = p < 1 ? requestAnimationFrame(adim) : 0;
+    };
+    oturuyor = requestAnimationFrame(adim);
+  }
+  function birak() { if (oturuyor) { cancelAnimationFrame(oturuyor); oturuyor = 0; } clearTimeout(durT); }
+  addEventListener('scroll', () => {
+    if (Math.abs(scrollY - sonY) < 2) return;               // kendi oturma kaydırmamızın olayı
+    birak(); durT = setTimeout(otur, 220);
+  }, { passive: true });
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(o => addEventListener(o, birak, { passive: true }));
+
   new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { yukle(); uyan(); } }), { rootMargin: '1800px 0px' }).observe(root);
   addEventListener('scroll', uyan, { passive: true });
   addEventListener('resize', uyan, { passive: true });
