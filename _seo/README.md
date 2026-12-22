@@ -19,7 +19,7 @@ Son çalışma: 23 Aralık 2026. Bu klasör (`_seo/`) GitHub Pages'te yayınlanm
 - Ana sayfa sayaçları (4+ yıl, 30+ proje, %100) HTML'de gerçek sayıyla duruyor. JavaScript çalıştırmayan yapay zekâ botları artık "0" okumuyor; animasyon tarayıcıda aynı.
 - Alt bilgi: ana sayfaya Google Haritalar ve tıklanınca arayan telefon bağlantısı, `/kusadasi-mimar/`'a Facebook ve Google Haritalar bağlantısı; iki sayfaya "Son güncelleme" tarihi.
 - `sitemap.xml`: `lastmod` ve proje görselleri (`image:image`).
-- `robots.txt`: arama motorları ve yapay zekâ arama botları (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot) açıkça izinli. Model eğitim botları (GPTBot, ClaudeBot, Google-Extended, CCBot vb.) 22.12.2026'dan beri kapalı (kullanıcı kararı, `WEB-ORTAK-REHBER.md` 6. bölüm); `User-agent: *` grubunda `Content-Signal: search=yes,ai-train=no` var.
+- `robots.txt`: arama motorları ve yapay zekâ arama botları (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot) açıkça izinli. Model eğitim botları (GPTBot, ClaudeBot, CCBot vb.) 22.12.2026'dan beri kapalı (kullanıcı kararı, `WEB-ORTAK-REHBER.md` 6. bölüm); `User-agent: *` grubunda `Content-Signal: search=yes,ai-train=no` var.
 - `llms.txt`: yapay zekâ araçları için stüdyonun sade dille özeti.
 - IndexNow anahtarı: kökteki `c2420a0219a87aaaf49dfdd98eae3498.txt` (gizli değildir).
 
@@ -56,6 +56,7 @@ Ardından Google Search Console'da (`https://bgstudio.com.tr/`) site haritasın�
 - `rehber/kusadasi-insaat-tadilat-yasagi` her nisanda o yılın duyurusuyla güncellenmeli.
 - `Content-Security-Policy` meta etiketi `kusadasi-mimar/index.html` ve `index.html` içinde; diğer sayfalar ilkinden alır. Siteye yeni bir dış hizmet (harita gömme, video, sohbet) eklenirse adresi bu etikete de yazılmalı, yoksa tarayıcı engeller.
 - Analytics alt sayfalarda ilk etkileşimde ya da yüklemeden 4 sn sonra başlar.
+- `robots.txt`: `Google-Extended` kullanıcı kararıyla açıldı (Gemini'de kaynak gösterilmek için; Google eğitimde de kullanabilir).
 - `_config.yml`: `tools/` ve `pages-redeploy.txt` yayınlanmaz. `.gitignore`: `STOK MEDYA/` ve geçici dosyalar depoya giremez.
 
 ## WEB-ORTAK-REHBER'den alınanlar (22.12.2026)
