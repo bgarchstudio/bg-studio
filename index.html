@@ -7750,6 +7750,7 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
 }
 @media(max-width:1100px){
     #service-finder .service-finder-inner{
+        width:91%;
         grid-template-columns:1fr;
         gap:52px;
         padding:92px 0;
@@ -7763,8 +7764,13 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
     }
 }
 @media(max-width:768px){
+    /* One 20px side margin, like the other sections (the shared section padding is replaced) */
+    #service-finder{
+        padding-left:20px !important;
+        padding-right:20px !important;
+    }
     #service-finder .service-finder-inner{
-        width:calc(100% - 36px);
+        width:100%;
         padding:72px 0;
         gap:38px;
     }
@@ -7814,6 +7820,12 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
         flex-direction:column;
         gap:8px;
     }
+}
+@media(max-width:374px){
+    #service-finder .service-finder-option{grid-template-columns:16px minmax(0,1fr);gap:10px;padding:16px 12px}
+    #service-finder .service-finder-option strong{font-size:1.08rem;letter-spacing:.05em}
+    #service-finder .service-finder-result h3{font-size:1.6rem}
+    #service-finder .service-finder-back,#service-finder .service-finder-next{padding-left:10px;padding-right:10px;gap:8px}
 }
 @media(prefers-reduced-motion:reduce){
     #service-finder *{
