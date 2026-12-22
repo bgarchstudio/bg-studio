@@ -1,0 +1,4 @@
+/* Villa turu: bölümün eski düzeni kullanılır, sahne yerine video. Kaydırma mesafesi 288 kareye göre. */
+#exploded-architecture{--exploded-scrub-distance:640vh}
+#exploded-architecture video.exploded-canvas{object-fit:cover;background:#030303 url("villa-tur-ilk.webp") center/cover no-repeat}
+#exploded-architecture .exploded-phase p{display:none}

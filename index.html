@@ -1329,7 +1329,7 @@ body.whatsapp-chat-open .mobile-contact-bar{opacity:0!important;visibility:hidde
 /* Step copy fades in when a pinned step changes; skipped for reduced motion. */
 window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;els.forEach(function(el,i){if(!el||!el.animate)return;el.getAnimations&&el.getAnimations().forEach(function(a){a.cancel()});el.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:420,delay:i*40,easing:"cubic-bezier(.22,1,.36,1)",fill:"backwards"})})};
 </script>
-<link rel="stylesheet" href="assets/exploded/sahne/bg-bolum.css">
+<link rel="stylesheet" href="assets/villa-tur/villa-tur.css">
 </head>
 <body>
     <div id="bgScrollProgressTrack" aria-hidden="true">
@@ -1636,17 +1636,17 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
         </div>
     </section>
 
-        <section id="exploded-architecture" class="exploded-architecture" data-yazi="BG Studio" aria-labelledby="explodedTitle">
+        <section id="exploded-architecture" class="exploded-architecture" aria-labelledby="explodedTitle">
         <div class="exploded-scroll-space">
             <div class="exploded-stage">
-                <canvas id="explodedCanvas" class="exploded-canvas" aria-hidden="true"></canvas>
+                <video id="villaTur" class="exploded-canvas" muted playsinline preload="none" disablepictureinpicture poster="assets/villa-tur/villa-tur-ilk.webp" data-src="assets/villa-tur/villa-tur.mp4" aria-label="Villa turu: havuz, katmanlar, giriş, salon, yemek, mutfak ve cephe"></video>
                 <div class="exploded-vignette" aria-hidden="true"></div>
 
                 <div class="exploded-ui">
                     <div class="exploded-head">
                         <div class="exploded-meta">
                             <span>ARCHITECTURAL BREAKDOWN</span>
-                            <span id="explodedFrameLabel">001 / 120</span>
+                            <span id="explodedFrameLabel">001 / 288</span>
                         </div>
                         <div class="exploded-title-row">
                             <h2 id="explodedTitle" class="exploded-title">
@@ -1665,8 +1665,8 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
                         <div class="exploded-phase" id="explodedPhase" aria-live="polite">
                             <span class="exploded-phase-no" id="explodedPhaseNo">01</span>
                             <div>
-                                <span class="exploded-phase-kicker" id="explodedPhaseKicker">BÜTÜN</span>
-                                <strong id="explodedPhaseTitle">Yapı tek kompozisyon olarak okunur.</strong>
+                                <span class="exploded-phase-kicker" id="explodedPhaseKicker">BAŞLANGIÇ</span>
+                                <strong id="explodedPhaseTitle">Havuz başında, akşam ışığında.</strong>
                                 <p id="explodedPhaseText">Mimari, peyzaj ve çevre ilişkisi başlangıçta tek bir bütün olarak görünür.</p>
                             </div>
                         </div>
@@ -1680,7 +1680,7 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
                 </div>
 
                 <noscript>
-                    <img class="exploded-noscript" src="assets/exploded/seq5/f_188.webp" alt="BG Studio mimari exploded view">
+                    <img class="exploded-noscript" src="assets/villa-tur/villa-tur-ilk.webp" alt="BG Studio villa projesi, havuz başından akşam görünümü">
                 </noscript>
             </div>
         </div>
@@ -9049,8 +9049,7 @@ applyLanguage(initial,false);
 </script>
 
 
-<script src="assets/exploded/sahne/bg-sahne.js"></script>
-<script src="assets/exploded/sahne/bg-bolum.js"></script>
+<script src="assets/villa-tur/villa-tur.js"></script>
 <script src="assets/hareket/hareket.js"></script>
 <script src="assets/hareket/bolumler.js"></script>
 

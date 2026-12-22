@@ -1,0 +1,92 @@
+/* Yapının Katmanları: villa turu videosu kaydırmayla oynar (Revak mantığı).
+   Görüntü = f(kaydırma): kaydırma yalnızca hedefi verir, gösterilen kare ona ~0,4 sn'de süzülür.
+   Video her karesi anahtar kare olacak biçimde kodlandı; her arama tek kare çözer, kare doğrudan
+   tarayıcının video katmanında gösterilir (ana iş parçacığında doku yüklemesi yok). */
+(() => {
+  'use strict';
+  const root = document.getElementById('exploded-architecture');
+  const video = document.getElementById('villaTur');
+  if (!root || !video) return;
+  const space = root.querySelector('.exploded-scroll-space'), stage = root.querySelector('.exploded-stage');
+  const KARE = 288, FPS = 24;
+  const masaustu = matchMedia('(min-width: 901px)'), sakin = matchMedia('(prefers-reduced-motion: reduce)');
+  const $ = id => document.getElementById(id);
+  const PR = $('explodedProgress'), PC = $('explodedPercent'), FL = $('explodedFrameLabel');
+  const PN = $('explodedPhaseNo'), PK = $('explodedPhaseKicker'), PT = $('explodedPhaseTitle');
+  const BOLUM = [   // videodaki bölümlerin başladığı kare
+    [0,   'BAŞLANGIÇ', 'Havuz başında, akşam ışığında.',        'START',       'By the pool, in the evening light.'],
+    [15,  'KATMANLAR', 'Yapı katmanlarına ayrılır.',             'LAYERS',      'The building separates into its layers.'],
+    [66,  'GİRİŞ',     'Taş kemerlerden içeri.',                 'ENTRANCE',    'In through the stone arches.'],
+    [111, 'SALON',     'Evin merkezi: salon.',                   'LIVING ROOM', 'The heart of the house: the living room.'],
+    [144, 'YEMEK',     'Sofra salona açılır.',                   'DINING',      'The dining table opens onto the living room.'],
+    [168, 'MUTFAK',    'Ahşap, taş ve ışıkla mutfak.',           'KITCHEN',     'A kitchen of wood, stone and light.'],
+    [208, 'CEPHE',     'Ve yeniden dışarıda: bütün yapı.',       'FACADE',      'And outside again: the whole building.']
+  ];
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const pad = n => String(n).padStart(3, '0');
+  const en = () => window.bgStudioLanguage === 'en';
+
+  let yuklendi = false, basladi = false, cur = 0, hedef = 0, son = 0, raf = 0, istenen = -1, araniyor = false, evre = -1;
+
+  /* Video bir kerede belleğe alınır: her yerde anında arama, sunucunun parça isteği desteğine bağlı kalmaz */
+  function yukle() {
+    if (basladi || !masaustu.matches) return; basladi = true;
+    const kaynak = video.dataset.src;
+    const hazir = () => { yuklendi = true; root.classList.add('tur-hazir'); istenen = -1; ara(); uyan(); };
+    fetch(kaynak).then(r => { if (!r.ok) throw Error(r.status); return r.blob(); })
+      .then(b => { video.addEventListener('loadeddata', hazir, { once: true }); video.src = URL.createObjectURL(b); video.load(); })
+      .catch(() => { video.addEventListener('loadeddata', hazir, { once: true }); video.preload = 'auto'; video.src = kaynak; });
+  }
+  // Aynı anda tek arama: biri bitince en güncel kareye gidilir, aramalar kuyrukta birikmez
+  video.addEventListener('seeked', () => { araniyor = false; ara(); });
+  function ara() {
+    if (!yuklendi || araniyor) return;
+    const k = clamp(Math.round(cur), 0, KARE - 1); if (k === istenen) return;
+    istenen = k; araniyor = true; video.currentTime = (k + .5) / FPS;
+  }
+
+  function evreYaz(i, zorla) {
+    if (i === evre && !zorla) return; evre = i; root.dataset.phase = String(i);
+    const b = BOLUM[i];
+    if (PN) PN.textContent = String(i + 1).padStart(2, '0');
+    if (PK) PK.textContent = en() ? b[3] : b[1];
+    if (PT) PT.textContent = en() ? b[4] : b[2];
+  }
+  function dilYaz() {
+    root.querySelectorAll('[data-exploded-tr][data-exploded-en]').forEach(e => { e.textContent = en() ? e.dataset.explodedEn : e.dataset.explodedTr; });
+    evreYaz(Math.max(0, evre), true);
+  }
+
+  function olc() {
+    const y = scrollY, t = root.getBoundingClientRect().top + y;
+    const d = Math.max(1, space.offsetHeight - Math.max(1, stage.offsetHeight || innerHeight));
+    if (y < t) root.classList.remove('is-exploded-pinned', 'is-exploded-pinned-end');
+    else if (y <= t + d) { root.classList.add('is-exploded-pinned'); root.classList.remove('is-exploded-pinned-end'); }
+    else { root.classList.remove('is-exploded-pinned'); root.classList.add('is-exploded-pinned-end'); }
+    return clamp((y - t) / d, 0, 1);
+  }
+
+  function tick(now) {
+    raf = 0;
+    if (!masaustu.matches) { root.classList.remove('is-exploded-pinned', 'is-exploded-pinned-end'); return; }
+    const dt = clamp((now - (son || now)) / 1000, .001, .1); son = now;
+    hedef = olc() * (KARE - 1);
+    const fark = hedef - cur;
+    if (sakin.matches || Math.abs(fark) < .01) cur = hedef; else cur += fark * (1 - Math.exp(-10.5 * dt));   // 30, 60, 144 Hz'de aynı süzülme
+    ara();
+    const p = cur / (KARE - 1);
+    if (PR) PR.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    if (PC) PC.textContent = String(Math.round(p * 100)).padStart(2, '0') + '%';
+    if (FL) FL.textContent = pad(Math.round(cur) + 1) + ' / ' + KARE;
+    let i = 0; while (i < BOLUM.length - 1 && cur >= BOLUM[i + 1][0]) i++; evreYaz(i);
+    if (cur !== hedef) uyan(); else son = 0;
+  }
+  function uyan() { if (!raf) raf = requestAnimationFrame(tick); }
+
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { yukle(); uyan(); } }), { rootMargin: '1800px 0px' }).observe(root);
+  addEventListener('scroll', uyan, { passive: true });
+  addEventListener('resize', uyan, { passive: true });
+  addEventListener('bg:languagechange', dilYaz);
+  masaustu.addEventListener && masaustu.addEventListener('change', () => { yukle(); uyan(); });
+  dilYaz(); uyan();
+})();
