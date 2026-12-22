@@ -52,13 +52,34 @@ def geometri(json_yolu):
     return harfler
 
 
-def katman(harfler, olcek=4):
-    """Videoya islenecek renk ve saydamlik katmani."""
+def kes(c, e):
+    """Kapali kenarin basindan itibaren uzunlugunun e kadarini acik cizgi olarak verir (SVG stroke-dashoffset ile ayni)."""
+    if e >= 1: return c, True
+    k = np.vstack([c, c[:1]]); u = np.r_[0, np.cumsum(np.hypot(*np.diff(k, axis=0).T))]
+    L = e * u[-1]; j = int(np.searchsorted(u, L, side='right'))
+    if j <= 1 and L <= 0: return None, False
+    j = min(j, len(k) - 1); t = (L - u[j - 1]) / max(u[j] - u[j - 1], 1e-9)
+    return np.vstack([k[:j], k[j - 1] + (k[j] - k[j - 1]) * t]), False
+
+
+def harf_ilerleme(p, n, gec=0.07):
+    """Sitedeki cizimle ayni sira: harfler soldan saga, ust uste binerek (villa-tur.js yaziCiz)."""
+    pay = 1 - gec * (n - 1)
+    def ss(x): x = min(max(x, 0.0), 1.0); return x * x * (3 - 2 * x)
+    return [ss((p - i * gec) / pay) for i in range(n)]
+
+
+def katman(harfler, olcek=4, ilerleme=None):
+    """Videoya islenecek renk ve saydamlik katmani. ilerleme: harf basina 0-1 cizim orani (yoksa tam)."""
     tuval = np.zeros((H * olcek, W * olcek), np.uint8)
-    for h in harfler:
+    for i, h in enumerate(harfler):
+        e = 1.0 if ilerleme is None else ilerleme[i]
+        if e <= 0: continue
         for c in h:
+            c, kapali = kes(c, e)
+            if c is None: continue
             p = np.round(c * olcek * 16).astype(np.int32).reshape(-1, 1, 2)
-            cv2.polylines(tuval, [p], True, 255, int(round(CIZGI * olcek)), cv2.LINE_AA, shift=4)
+            cv2.polylines(tuval, [p], kapali, 255, int(round(CIZGI * olcek)), cv2.LINE_AA, shift=4)
     cizgi = cv2.resize(tuval, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
     on = np.zeros((H, W, 3), np.float32); a = np.zeros((H, W), np.float32)      # on carpimli renk, ustuste bindirme
     katmanlar = [(np.array(c, np.float32), np.clip(cv2.GaussianBlur(cizgi, (0, 0), b) * g, 0, 1)) for c, b, g in ISIMA]

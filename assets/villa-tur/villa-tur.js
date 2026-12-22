@@ -86,10 +86,9 @@
     evreYaz(Math.max(0, evre), true);
   }
 
-  /* Altın kontur BG STUDIO: bölüme inerken kaydırmayla harf harf çizilir, sahne ekranı doldurduğunda tamamdır.
-     Yollar videoya işlenen yazıyla aynı geometriden (tools/villa-tur/kontur.py). Turun 1-5. karelerinde videodaki
-     yazı belirirken bu katman aynı oranda söner; 0. karede video yazısızdır. Son adımda (254-286) yazı yine burada
-     çizilir; videonun o karelerinde yazı yoktur. */
+  /* Işıklı kontur BG STUDIO. Başta yazı videonun içinde çizilir: bölüme girince katlar yukarıdan düşerken
+     (2-44. kareler) harf harf belirir, katlar önünden geçer. Son adımda (254-286) yazı bu SVG katmanında, video
+     oynarken yeniden çizilir; videonun o karelerinde yazı yoktur. Yollar aynı geometriden (tools/villa-tur/kontur.py). */
   const YZ = $('turYazi'); let yzHarf = [], yzP = -1, yzO = -1;
   const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   if (YZ) fetch(YZ.dataset.src).then(r => r.json()).then(h => {
@@ -101,9 +100,9 @@
   }).catch(() => {});
   function yaziCiz() {
     if (!yzHarf.length) return;
-    const ust = root.getBoundingClientRect().top, bas = innerHeight * .9, son = cur > 150;
-    // Başta: bölüme inerken kaydırmayla. Sonda (4. adım): video 254. kareden 286. kareye oynarken; o karelerde yazı tamamen gökte
-    const p = sakin.matches ? 1 : son ? clamp((cur - 254) / 32, 0, 1) : clamp((bas - ust) / bas, 0, 1);
+    const son = cur > 150;
+    // 4. adım: video 254. kareden 286. kareye oynarken çizilir; o karelerde yazı tamamen gökte, evin üstünde
+    const p = !son ? 0 : sakin.matches ? 1 : clamp((cur - 254) / 32, 0, 1);
     if (Math.abs(p - yzP) > .0005) {
       yzP = p;
       const n = yzHarf.length, gec = .07, pay = 1 - gec * (n - 1);      // harfler sırayla, üst üste binerek
@@ -112,7 +111,7 @@
         yollar.forEach(y => { y.style.strokeDashoffset = o; });
       });
     }
-    const op = son ? 1 : 1 - ss(0, 5, Math.round(cur));
+    const op = son ? 1 : 0;
     if (op !== yzO) { yzO = op; YZ.style.opacity = op.toFixed(3); YZ.style.visibility = op > 0 ? '' : 'hidden'; }
   }
 
@@ -178,6 +177,7 @@
   addEventListener('scroll', () => {
     if (Math.abs(scrollY - sonY) < 2) return;               // kendi oturma kaydırmamızın olayı
     const dy = scrollY - oncekiY; if (Math.abs(dy) >= 1) yon = Math.sign(dy); oncekiY = scrollY;
+    if (dy > 0 && girdi(scrollY - dy)) return;
     birak(); durT = setTimeout(otur, 220);
   }, { passive: true });
   ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(o => addEventListener(o, birak, { passive: true }));
@@ -186,11 +186,20 @@
      Duraklar ölçülmüş net karelerdir: başlangıç, bina yazının önüne inip oturmuş (59; çatı duvara göre 58. karede durur, optik akışla ölçüldü), salon (126), mutfak (181), dış görünüm (287).
      İlk durakta yukarı, son durakta aşağı kaydırınca sayfa normal akar. Kaydırma çubuğu sürüklemesi serbest kalır. */
   const DURAK = [0, 59, 126, 181, KARE - 1];   // ekrandaki sayaçta 1, 60, 127, 182, 288
+  // 0 bir ekran değil, giriş anıdır: aşağı inen ziyaretçi sahne sabitlendiği anda katların düşüşünü (0→59) izler,
+  // yukarı çıkan 59'dan doğrudan bölümün dışına çıkar. Böylece tur dört ekrandır: bina, salon, mutfak, dış cephe.
   let gecis = 0, kilitBitis = 0, dokY = null;
   function bolge() {
     const y = scrollY, t = root.getBoundingClientRect().top + y;
     const d = Math.max(1, space.offsetHeight - Math.max(1, stage.offsetHeight || innerHeight));
     return { y, t, d, k: (y - t) / d * (KARE - 1) };
+  }
+  function girdi(oncekiYer) {                               // aşağı kaydırırken sahne sabitlendiyse düşüşü başlat
+    if (!yuklendi || !masaustu.matches || sakin.matches || gecis || oynuyor) return false;
+    const { y, t, d, k } = bolge();
+    if (oncekiYer >= t - 1 || y < t - 1 || k >= DURAK[1] - .5) return false;
+    birak(); cur = 0; sonY = oncekiY = t; scrollTo({ top: t, behavior: 'instant' });
+    oynat(DURAK[1], t, d); return true;
   }
   function durakla(yonu) {                                  // true: hareket bizde; false: sayfa normal kaysın
     if (!yuklendi || !masaustu.matches) return false;
@@ -200,9 +209,10 @@
     const hedefK = yonu > 0 ? DURAK.find(n => n > k + .5) : [...DURAK].reverse().find(n => n < k - .5);
     if (hedefK === undefined) return false;                 // son/ilk durak: bölümden çık
     birak();
-    const bas = y, fark = Math.round(t + hedefK / (KARE - 1) * d) - bas;
+    const bas = y; let fark = Math.round(t + hedefK / (KARE - 1) * d) - bas;
     if (sakin.matches) { sonY = oncekiY = bas + fark; scrollTo({ top: bas + fark, behavior: 'instant' }); kilitBitis = performance.now() + 500; return true; }
     if (yonu > 0) { oynat(hedefK, t, d); return true; }
+    if (hedefK === 0 && !sakin.matches) fark -= Math.round(innerHeight * .6);   // ilk duraktan yukarı: bölümün dışına kadar
     const sure = clamp(Math.abs(hedefK - k) / 40, .9, 2.6) * 1000, t0 = performance.now();   // geri: aramayla, ~1,7x hız
     const adim = now => {
       const p = clamp((now - t0) / sure, 0, 1), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;  // yumuşak başla, yumuşak dur
