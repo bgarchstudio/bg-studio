@@ -152,9 +152,9 @@
   ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(o => addEventListener(o, birak, { passive: true }));
 
   /* Duraktan durağa tur: sahne sabitken her kaydırma hareketi turu bir sonraki durağa kendiliğinden oynatır.
-     Duraklar ölçülmüş net karelerdir: başlangıç, bina yazının önüne inip oturmuş (54), salon (126), mutfak (181), dış görünüm (287).
+     Duraklar ölçülmüş net karelerdir: başlangıç, bina yazının önüne inip oturmuş (60; çatı duvara göre 58. karede durur, optik akışla ölçüldü), salon (126), mutfak (181), dış görünüm (287).
      İlk durakta yukarı, son durakta aşağı kaydırınca sayfa normal akar. Kaydırma çubuğu sürüklemesi serbest kalır. */
-  const DURAK = [0, 54, 126, 181, KARE - 1];
+  const DURAK = [0, 60, 126, 181, KARE - 1];
   let gecis = 0, kilitBitis = 0, dokY = null;
   function bolge() {
     const y = scrollY, t = root.getBoundingClientRect().top + y;
