@@ -86,6 +86,36 @@
     evreYaz(Math.max(0, evre), true);
   }
 
+  /* Altın kontur BG STUDIO: bölüme inerken kaydırmayla harf harf çizilir, sahne ekranı doldurduğunda tamamdır.
+     Yollar videoya işlenen yazıyla aynı geometriden (tools/villa-tur/kontur.py). Turun 1-5. karelerinde videodaki
+     yazı belirirken bu katman aynı oranda söner; 0. karede video yazısızdır. Son adımda (254-286) yazı yine burada
+     çizilir; videonun o karelerinde yazı yoktur. */
+  const YZ = $('turYazi'); let yzHarf = [], yzP = -1, yzO = -1;
+  const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  if (YZ) fetch(YZ.dataset.src).then(r => r.json()).then(h => {
+    const ns = 'http://www.w3.org/2000/svg', gruplar = [...YZ.querySelectorAll('g')];   // geniş ışıma, yakın ışıma, çizgi
+    yzHarf = h.map(yollar => yollar.flatMap(d => gruplar.map(g => {
+      const y = document.createElementNS(ns, 'path'); y.setAttribute('d', d); y.setAttribute('pathLength', '1'); g.appendChild(y); return y;
+    })));
+    yzP = -1; uyan();
+  }).catch(() => {});
+  function yaziCiz() {
+    if (!yzHarf.length) return;
+    const ust = root.getBoundingClientRect().top, bas = innerHeight * .9, son = cur > 150;
+    // Başta: bölüme inerken kaydırmayla. Sonda (4. adım): video 254. kareden 286. kareye oynarken; o karelerde yazı tamamen gökte
+    const p = sakin.matches ? 1 : son ? clamp((cur - 254) / 32, 0, 1) : clamp((bas - ust) / bas, 0, 1);
+    if (Math.abs(p - yzP) > .0005) {
+      yzP = p;
+      const n = yzHarf.length, gec = .07, pay = 1 - gec * (n - 1);      // harfler sırayla, üst üste binerek
+      yzHarf.forEach((yollar, i) => {
+        const e = ss(0, 1, (p - i * gec) / pay), o = (1 - e).toFixed(4);
+        yollar.forEach(y => { y.style.strokeDashoffset = o; });
+      });
+    }
+    const op = son ? 1 : 1 - ss(0, 5, Math.round(cur));
+    if (op !== yzO) { yzO = op; YZ.style.opacity = op.toFixed(3); YZ.style.visibility = op > 0 ? '' : 'hidden'; }
+  }
+
   function olc() {
     const y = scrollY, t = root.getBoundingClientRect().top + y;
     const d = Math.max(1, space.offsetHeight - Math.max(1, stage.offsetHeight || innerHeight));
@@ -110,6 +140,7 @@
     root.classList.toggle('bg-yazi', cur < 42 || cur > 246);   // dev yazi gorunurken bolum basligi cekilir
     root.classList.toggle('tur-ilerledi', cur > 100);           // ice girince giris yazisi cekilir
     let i = 0; while (i < BOLUM.length - 1 && cur >= BOLUM[i + 1][0]) i++; evreYaz(i);
+    yaziCiz();
     if (oynuyor || cur !== hedef) uyan(); else son = 0;
   }
   function uyan() { if (!raf) raf = requestAnimationFrame(tick); }
