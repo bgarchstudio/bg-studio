@@ -52,11 +52,6 @@ EXTRA_CSS = """    <style>
         /* Header: clear over the hero, solid once the page moves; thin gold progress line. */
         .lp-nav{background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background-color .45s ease,border-color .45s ease}
         .lp-nav.is-scrolled{background:rgba(5,5,5,.9);border-bottom-color:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-        .lp-menu{display:flex;align-items:center;gap:30px;margin:0 28px 0 auto}
-        .lp-menu a{position:relative;padding:6px 0;color:rgba(255,255,255,.62);font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase;text-decoration:none;transition:color .3s ease}
-        .lp-menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.22,1,.36,1)}
-        .lp-menu a[aria-current]{color:var(--text)}
-        .lp-menu a[aria-current]::after{transform:scaleX(1)}
         .lp-progress{position:fixed;top:0;left:0;right:0;z-index:60;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-soft));transform:scaleX(0);transform-origin:left;pointer-events:none}
 
         /* Hero: the project photo fills the screen, the title sits low on the left. */
@@ -166,8 +161,6 @@ EXTRA_CSS = """    <style>
         .lp-contact h2{font-size:clamp(2.6rem,7.2vw,6.2rem);line-height:.92;letter-spacing:-.04em}
 
         @media (hover:hover) and (pointer:fine){
-            .lp-menu a:hover{color:var(--text)}
-            .lp-menu a:hover::after{transform:scaleX(1)}
             .lp-tile:hover img{filter:none;transform:scale(1.035)}
             .lp-tile:hover .lp-tile-cap::before{transform:scaleX(1)}
             .lp-related a:hover{color:var(--gold-soft)}
@@ -209,7 +202,6 @@ EXTRA_CSS = """    <style>
             .lp-hero-meta{display:none}
         }
         @media (max-width:900px){
-            .lp-menu{display:none}
             .lp-head{grid-template-columns:1fr;gap:28px}
             .lp-scope{grid-template-columns:1fr;margin-top:44px}
             .lp-stage{display:none}
@@ -409,10 +401,12 @@ def nav(msg, current=""):
     <header class="lp-nav">
         <div class="rail">
             <a class="lp-logo" href="/" aria-label="BG Studio Architecture ana sayfa">BG STUDIO</a>
-            <nav class="lp-menu" aria-label="Ana menü">{menu}</nav>
+            <nav class="lp-menu" id="lpMenu" aria-label="Ana menü">{menu}</nav>
             <a class="lp-nav-cta" href="{esc(wa_link(msg))}" target="_blank" rel="noopener noreferrer">Teklif Al</a>
+            <button type="button" class="lp-menu-toggle" aria-label="Menüyü aç veya kapat" aria-controls="lpMenu" aria-expanded="false">☰</button>
         </div>
     </header>
+    <script>(function(){{var b=document.querySelector('.lp-menu-toggle'),m=document.getElementById('lpMenu');if(!b||!m)return;function set(o){{m.classList.toggle('is-open',o);b.setAttribute('aria-expanded',String(o))}}b.addEventListener('click',function(){{set(!m.classList.contains('is-open'))}});m.addEventListener('click',function(e){{if(e.target.closest('a'))set(false)}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')set(false)}});document.addEventListener('click',function(e){{if(!e.target.closest('.lp-nav'))set(false)}})}})();</script>
 
     <main>
 """

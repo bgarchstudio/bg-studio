@@ -273,6 +273,27 @@
         .lp-logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;letter-spacing:2px;text-decoration:none}
         .lp-nav-cta{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid rgba(198,168,124,.6);color:var(--gold-soft);font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:700;letter-spacing:1.4px;text-decoration:none;text-transform:uppercase;transition:background .3s ease,color .3s ease}
         .lp-nav-cta:hover{background:var(--gold);color:#050505}
+        /* Top menu. Below 900px it becomes the home page's mobile menu: a ☰ button and a dark panel under the header. */
+        .lp-menu{display:flex;align-items:center;gap:30px;margin:0 28px 0 auto}
+        .lp-menu a{position:relative;padding:6px 0;color:rgba(255,255,255,.62);font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase;text-decoration:none;transition:color .3s ease}
+        .lp-menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+        .lp-menu a[aria-current]{color:var(--text)}
+        .lp-menu a[aria-current]::after{transform:scaleX(1)}
+        .lp-menu-toggle{display:none}
+        @media (hover:hover) and (pointer:fine){
+            .lp-menu a:hover{color:var(--text)}
+            .lp-menu a:hover::after{transform:scaleX(1)}
+        }
+        @media (max-width:900px){
+            .lp-nav-cta{margin-left:auto}
+            .lp-menu-toggle{display:grid;place-items:center;width:40px;height:40px;margin:0 -8px 0 8px;padding:0;border:0;background:transparent;color:#fff;font-family:Arial,sans-serif;font-size:26px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .3s ease}
+            .lp-menu-toggle:active{transform:scale(.9)}
+            .lp-menu{position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;justify-content:flex-start;gap:18px;padding:28px 20px 32px;background:rgba(0,0,0,.95);-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);border-bottom:1px solid rgba(255,255,255,.1);opacity:0;visibility:hidden;transform:translateY(-10px);pointer-events:none;transition:opacity .4s cubic-bezier(.4,0,.2,1),transform .4s cubic-bezier(.4,0,.2,1),visibility .4s}
+            .lp-menu.is-open{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+            .lp-menu a{display:inline-flex;align-items:center;min-height:42px;padding:0 6px 4px;font-size:14px;letter-spacing:2px}
+            .lp-menu a::after{bottom:2px}
+        }
+        @media (prefers-reduced-motion:reduce){.lp-menu,.lp-menu-toggle{transition:none}}
 
         /* Breadcrumb */
         .lp-crumbs{font-family:"Space Grotesk",sans-serif;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
@@ -511,9 +532,12 @@
     <header class="lp-nav">
         <div class="rail">
             <a class="lp-logo" href="/" aria-label="BG Studio Architecture ana sayfa">BG STUDIO</a>
+            <nav class="lp-menu" id="lpMenu" aria-label="Ana menü"><a href="/#projects">Projeler</a><a href="/kusadasi-mimar/#hizmetler-baslik">Hizmetler</a><a href="/kusadasi-mimar/" aria-current="page">Kuşadası Mimar</a><a href="/rehber/">Rehber</a></nav>
             <a class="lp-nav-cta" href="https://wa.me/905302466903?text=Merhaba%2C%20Ku%C5%9Fadas%C4%B1%27ndaki%20projem%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">Teklif Al</a>
+            <button type="button" class="lp-menu-toggle" aria-label="Menüyü aç veya kapat" aria-controls="lpMenu" aria-expanded="false">☰</button>
         </div>
     </header>
+    <script>(function(){var b=document.querySelector('.lp-menu-toggle'),m=document.getElementById('lpMenu');if(!b||!m)return;function set(o){m.classList.toggle('is-open',o);b.setAttribute('aria-expanded',String(o))}b.addEventListener('click',function(){set(!m.classList.contains('is-open'))});m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});document.addEventListener('click',function(e){if(!e.target.closest('.lp-nav'))set(false)})})();</script>
 
     <main>
         <section class="lp-hero">
