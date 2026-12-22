@@ -17,9 +17,13 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="tr_TR">
     <meta property="og:site_name" content="BG Studio Architecture">
-    <meta property="og:image" content="https://bgstudio.com.tr/alpine-stone-house-03.webp">
+    <meta property="og:image" content="https://bgstudio.com.tr/alpine-stone-house-03-og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Taş dağ evinin atmosfer görseli">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bgstudio.com.tr/alpine-stone-house-03-og.jpg">
     <meta name="theme-color" content="#050505">
     <meta name="color-scheme" content="dark">
 
@@ -30,9 +34,11 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
 
+    <link rel="preload" as="image" href="/alpine-stone-house-03-900.webp" imagesrcset="/alpine-stone-house-03-560.webp 560w, /alpine-stone-house-03-736.webp 736w, /alpine-stone-house-03-900.webp 900w, /alpine-stone-house-03.webp 1122w" imagesizes="100vw" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@500;600;700&display=swap">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@500;600;700&display=swap"></noscript>
 
     <script type="application/ld+json">
 {
@@ -135,7 +141,7 @@
         }
         @media (max-width:900px){
             .lp-nav-cta{margin-left:auto}
-            .lp-menu-toggle{display:grid;place-items:center;width:40px;height:40px;margin:0 -8px 0 8px;padding:0;border:0;background:transparent;color:#fff;font-family:Arial,sans-serif;font-size:26px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .3s ease}
+            .lp-menu-toggle{display:grid;place-items:center;width:44px;height:44px;margin:0 -10px 0 6px;padding:0;border:0;background:transparent;color:#fff;font-family:Arial,sans-serif;font-size:26px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .3s ease}
             .lp-menu-toggle:active{transform:scale(.9)}
             .lp-menu{position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;justify-content:flex-start;gap:18px;padding:28px 20px 32px;background:rgba(0,0,0,.95);-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);border-bottom:1px solid rgba(255,255,255,.1);opacity:0;visibility:hidden;transform:translateY(-10px);pointer-events:none;transition:opacity .4s cubic-bezier(.4,0,.2,1),transform .4s cubic-bezier(.4,0,.2,1),visibility .4s}
             .lp-menu.is-open{opacity:1;visibility:visible;transform:none;pointer-events:auto}
@@ -291,8 +297,9 @@
         .lp-hero-media video.is-ready{opacity:.62}
         .lp-hero-scroll{position:absolute;right:max(20px,calc((100% - var(--rail)) / 2));bottom:34px;display:flex;align-items:center;gap:12px;color:var(--muted);font-family:"Space Grotesk",sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
         .lp-hero-scroll i{position:relative;display:block;width:1px;height:46px;overflow:hidden;background:rgba(255,255,255,.14)}
-        .lp-hero-scroll i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--gold);animation:lpScroll 2.2s cubic-bezier(.65,0,.35,1) infinite}
-        @keyframes lpScroll{to{top:100%}}
+        .lp-hero-scroll i::after{content:"";position:absolute;left:0;top:0;width:1px;height:40%;transform:translateY(-100%);background:var(--gold);animation:lpScroll 2.2s cubic-bezier(.65,0,.35,1) infinite}
+        @keyframes lpScroll{to{transform:translateY(250%)}}
+        html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animation-play-state:paused!important}
 
         /* Hero entrance: title leads, the rest follows as one wave. Plays once per visit. */
         @keyframes lpIn{from{opacity:0;translate:0 var(--in-y,18px)}to{opacity:1;translate:0 0}}
@@ -645,6 +652,7 @@ footer{display: flex; justify-content: space-between; align-items: center; paddi
 
     <style id="copy-guard">html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img,svg,video,canvas{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}</style>
     <script>(function(){var d=document;function ed(t){return !!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))}d.addEventListener('contextmenu',function(e){if(!ed(e.target))e.preventDefault()},true);['copy','cut','selectstart'].forEach(function(n){d.addEventListener(n,function(e){if(!ed(e.target))e.preventDefault()},true)});d.addEventListener('dragstart',function(e){if(!ed(e.target))e.preventDefault()},true);d.addEventListener('keydown',function(e){var k=String(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;if(k==='f12'||(c&&(k==='u'||k==='s'))||(c&&(e.shiftKey||e.altKey)&&(k==='i'||k==='j'||k==='c'||k==='u'))){e.preventDefault();e.stopPropagation()}},true)})();</script>
+    <script>document.addEventListener('visibilitychange',function(){document.documentElement.classList.toggle('page-hidden',document.hidden)});</script>
 </head>
 <body>
     <div class="lp-progress" aria-hidden="true"></div>

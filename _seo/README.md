@@ -19,7 +19,7 @@ Son çalışma: 21 Aralık 2026. Bu klasör (`_seo/`) GitHub Pages'te yayınlanm
 - Ana sayfa sayaçları (4+ yıl, 30+ proje, %100) HTML'de gerçek sayıyla duruyor. JavaScript çalıştırmayan yapay zekâ botları artık "0" okumuyor; animasyon tarayıcıda aynı.
 - Alt bilgi: ana sayfaya Google Haritalar ve tıklanınca arayan telefon bağlantısı, `/kusadasi-mimar/`'a Facebook ve Google Haritalar bağlantısı; iki sayfaya "Son güncelleme" tarihi.
 - `sitemap.xml`: `lastmod` ve proje görselleri (`image:image`).
-- `robots.txt`: arama motorları ve yapay zekâ arama botları (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot) açıkça izinli. Eğitim botları da açık bırakıldı: yerel bir hizmet işletmesinin modellerin bilgisinde yer alması öneri almasına yardım eder.
+- `robots.txt`: arama motorları ve yapay zekâ arama botları (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot) açıkça izinli. Model eğitim botları (GPTBot, ClaudeBot, Google-Extended, CCBot vb.) 22.12.2026'dan beri kapalı (kullanıcı kararı, `WEB-ORTAK-REHBER.md` 6. bölüm); `User-agent: *` grubunda `Content-Signal: search=yes,ai-train=no` var.
 - `llms.txt`: yapay zekâ araçları için stüdyonun sade dille özeti.
 - IndexNow anahtarı: kökteki `c2420a0219a87aaaf49dfdd98eae3498.txt` (gizli değildir).
 
@@ -48,3 +48,13 @@ python _seo/live_check.py --indexnow
 `live_check.py`: yönlendirmeleri, durum kodlarını, `X-Robots-Tag`'i, başlık ve açıklama uzunluğunu, JSON-LD türlerini ve `_seo/` klasörünün yayında olmadığını test eder; `--indexnow` ile Bing ve Yandex'e bildirim gönderir (202 beklenir).
 
 Ardından Google Search Console'da (`https://bgstudio.com.tr/`) site haritasını yeniden gönderin ve değişen sayfalar için "Dizine eklenmesini iste"ye basın.
+
+## WEB-ORTAK-REHBER'den alınanlar (22.12.2026)
+
+- `robots.txt`: model eğitim botları kapatıldı, `Content-Signal: search=yes,ai-train=no` eklendi. Arama ve yapay zekâ arama botları açık.
+- Alt sayfalar (`sayfa_uret.py`): paylaşım görseli 1200×630 JPG (`<görsel>-og.jpg`, 83–169 KB) + `og:image:type/width/height` + `twitter:image`; hero görseline `preload` (`imagesrcset`, `fetchpriority="high"`); Google Fonts ilk çizimi engellemiyor (`preload` + `onload`, `<noscript>` yedeği). `kusadasi-mimar` de aynı font düzeninde.
+- Alt sayfalar: kaydırma ipucu çizgisi `top` yerine `transform` ile canlanıyor; sekme gizliyken `html.page-hidden` bütün CSS animasyonlarını durduruyor; ☰ düğmesi 44×44 px.
+- Ana sayfa: 13 `transition: all` kuralı açık özellik listesine çevrildi; ☰ düğmesinin dokunma alanı görünmeden 44 px'e büyütüldü.
+- Ana sayfa hero videosu: zamanlayıcı dolduğunda sekme gizli ya da hero ekran dışındaysa video artık "istenmiş" olarak bekliyor ve görünür olunca başlıyor (önceden hiç başlamıyordu). Reddedilen oynatma, ilk etkileşimde (dokunma, tık, tekerlek, tuş) ve `canplay` anında yeniden deneniyor; 7 sn içinde başlamazsa en fazla 2 kez yeniden yükleniyor. Bekleme masaüstünde 1,8 → 0,6 sn, telefonda 6,5 → 2,5 sn (sayfa `load` olduktan sonra).
+- Bilerek alınmayanlar: ana sayfanın tek HTML yapısı (çalışanı yeniden yazmamak için); proje galerisindeki 6 px noktalar (görsel göstergedir, galeri kaydırmayla geziliyor); sabitlenen Hizmetler/Süreç sahnelerindeki `100vh` (yalnız masaüstünde sabitleniyor).
+- Açık kararlar (kullanıcıda): İngilizce içerik için `/en/` adresi; GitHub Pages önüne Cloudflare proxy.

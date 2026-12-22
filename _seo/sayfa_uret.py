@@ -358,9 +358,13 @@ def head(p, ld):
     <meta property="og:type" content="{'article' if p.get('article') else 'website'}">
     <meta property="og:locale" content="tr_TR">
     <meta property="og:site_name" content="BG Studio Architecture">
-    <meta property="og:image" content="{SITE}/{p['image']}.webp">
+    <meta property="og:image" content="{SITE}/{p['image']}-og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="{esc(p['image_alt'])}">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{SITE}/{p['image']}-og.jpg">
     <meta name="theme-color" content="#050505">
     <meta name="color-scheme" content="dark">
 
@@ -371,9 +375,11 @@ def head(p, ld):
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
 
+    <link rel="preload" as="image" href="/{p['image']}-900.webp" imagesrcset="/{p['image']}-560.webp 560w, /{p['image']}-736.webp 736w, /{p['image']}-900.webp 900w, /{p['image']}.webp 1122w" imagesizes="100vw" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@500;600;700&display=swap">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@500;600;700&display=swap"></noscript>
 
     <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=2)}
