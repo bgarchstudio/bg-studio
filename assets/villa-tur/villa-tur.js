@@ -27,6 +27,7 @@
   const en = () => window.bgStudioLanguage === 'en';
 
   let yuklendi = false, basladi = false, cur = 0, hedef = 0, son = 0, raf = 0, istenen = -1, araniyor = false, evre = -1;
+  let oynuyor = false;   // ileri geçişlerde video kendi akışıyla, gerçek hızda oynar; kare = videonun anlık zamanı
 
   /* Yükleme iki adımda: önce 1280px hafif kopya (~5 MB) iner ve tur hemen oynar; sonra 2560px keskin video
      arka planda iner ve aynı kareye gelince boşluk olmadan yerine geçer. Videolar bir kerede belleğe alınır:
@@ -47,12 +48,14 @@
       v2.className = video.className; v2.muted = true; v2.playsInline = true; v2.preload = 'auto';
       v2.setAttribute('disablepictureinpicture', ''); v2.style.opacity = '0';
       video.after(v2);
-      v2.addEventListener('loadeddata', () => {
+      v2.addEventListener('loadeddata', function gec() {
+        if (oynuyor) { setTimeout(gec, 250); return; }   // geçiş oynarken değiştirme, durakta değiştir
         const k = clamp(Math.round(cur), 0, KARE - 1);
         v2.addEventListener('seeked', () => {           // keskin video aynı karede: hafif kopyanın yerine geç
           const eski = video, eskiUrl = eski.src;
           v2.id = eski.id; v2.setAttribute('aria-label', eski.getAttribute('aria-label') || '');
-          eski.remove(); v2.style.opacity = '';
+          eski.remove(); eski.removeAttribute('src'); eski.load();   // kaldırılan video kaynağını bıraksın, yoksa silinen adresi istemeye devam eder
+          v2.style.opacity = '';
           video = v2; istenen = k; araniyor = false;
           v2.addEventListener('seeked', bulundu); ara();
           if (eskiUrl.startsWith('blob:')) URL.revokeObjectURL(eskiUrl);
@@ -66,7 +69,7 @@
   function bulundu() { araniyor = false; ara(); }
   video.addEventListener('seeked', bulundu);
   function ara() {
-    if (!yuklendi || araniyor) return;
+    if (!yuklendi || araniyor || oynuyor) return;     // oynarken arama yapma, akışı bozar
     const k = clamp(Math.round(cur), 0, KARE - 1); if (k === istenen) return;
     istenen = k; araniyor = true; video.currentTime = (k + .5) / FPS;
   }
@@ -98,8 +101,8 @@
     const dt = clamp((now - (son || now)) / 1000, .001, .1); son = now;
     hedef = olc() * (KARE - 1);
     const fark = hedef - cur;
-    if (sakin.matches || Math.abs(fark) < .01) cur = hedef; else cur += fark * (1 - Math.exp(-10.5 * dt));   // 30, 60, 144 Hz'de aynı süzülme
-    ara();
+    if (oynuyor) cur = clamp(video.currentTime * FPS - .5, 0, KARE - 1);
+    else { if (sakin.matches || Math.abs(fark) < .01) cur = hedef; else cur += fark * (1 - Math.exp(-10.5 * dt)); ara(); }   // 30, 60, 144 Hz'de aynı süzülme
     const p = cur / (KARE - 1);
     if (PR) PR.style.transform = 'scaleX(' + p.toFixed(4) + ')';
     if (PC) PC.textContent = String(Math.round(p * 100)).padStart(2, '0') + '%';
@@ -107,7 +110,7 @@
     root.classList.toggle('bg-yazi', cur < 42 || cur > 246);   // dev yazi gorunurken bolum basligi cekilir
     root.classList.toggle('tur-ilerledi', cur > 100);           // ice girince giris yazisi cekilir
     let i = 0; while (i < BOLUM.length - 1 && cur >= BOLUM[i + 1][0]) i++; evreYaz(i);
-    if (cur !== hedef) uyan(); else son = 0;
+    if (oynuyor || cur !== hedef) uyan(); else son = 0;
   }
   function uyan() { if (!raf) raf = requestAnimationFrame(tick); }
 
@@ -147,6 +150,74 @@
     birak(); durT = setTimeout(otur, 220);
   }, { passive: true });
   ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(o => addEventListener(o, birak, { passive: true }));
+
+  /* Duraktan durağa tur: sahne sabitken her kaydırma hareketi turu bir sonraki durağa kendiliğinden oynatır.
+     Duraklar ölçülmüş net karelerdir: başlangıç, bina yazının önüne inip oturmuş (54), salon (126), mutfak (181), dış görünüm (287).
+     İlk durakta yukarı, son durakta aşağı kaydırınca sayfa normal akar. Kaydırma çubuğu sürüklemesi serbest kalır. */
+  const DURAK = [0, 54, 126, 181, KARE - 1];
+  let gecis = 0, kilitBitis = 0, dokY = null;
+  function bolge() {
+    const y = scrollY, t = root.getBoundingClientRect().top + y;
+    const d = Math.max(1, space.offsetHeight - Math.max(1, stage.offsetHeight || innerHeight));
+    return { y, t, d, k: (y - t) / d * (KARE - 1) };
+  }
+  function durakla(yonu) {                                  // true: hareket bizde; false: sayfa normal kaysın
+    if (!yuklendi || !masaustu.matches) return false;
+    const { y, t, d, k } = bolge();
+    if (y < t - 2 || y > t + d + 2) return false;           // sahne sabit değil
+    if (gecis || performance.now() < kilitBitis) return true; // oynarken ve hemen sonrasında gelen tekerlek ataleti yutulur
+    const hedefK = yonu > 0 ? DURAK.find(n => n > k + .5) : [...DURAK].reverse().find(n => n < k - .5);
+    if (hedefK === undefined) return false;                 // son/ilk durak: bölümden çık
+    birak();
+    const bas = y, fark = Math.round(t + hedefK / (KARE - 1) * d) - bas;
+    if (sakin.matches) { sonY = oncekiY = bas + fark; scrollTo({ top: bas + fark, behavior: 'instant' }); kilitBitis = performance.now() + 500; return true; }
+    if (yonu > 0) { oynat(hedefK, t, d); return true; }
+    const sure = clamp(Math.abs(hedefK - k) / 40, .9, 2.6) * 1000, t0 = performance.now();   // geri: aramayla, ~1,7x hız
+    const adim = now => {
+      const p = clamp((now - t0) / sure, 0, 1), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;  // yumuşak başla, yumuşak dur
+      sonY = oncekiY = Math.round(bas + fark * e); scrollTo({ top: sonY, behavior: 'instant' });
+      if (p < 1) gecis = requestAnimationFrame(adim); else { gecis = 0; kilitBitis = performance.now() + 450; }
+    };
+    gecis = requestAnimationFrame(adim);
+    return true;
+  }
+  /* İleri geçiş: video tarayıcının kendi çözücüsüyle gerçek hızda (24 kare/sn) oynar, kare atlamaz; mutfaktaki
+     hareketler olduğu gibi görünür. Sayfa konumu videoyu izler; hedef karede durur ve tam o kareye oturur. */
+  function oynat(hedefK, t, d) {
+    const bas = clamp(Math.round(cur), 0, KARE - 1);
+    oynuyor = true; video.playbackRate = 1;
+    const bitir = () => {
+      video.pause(); oynuyor = false; gecis = 0; kilitBitis = performance.now() + 450;
+      cur = hedefK; istenen = -1; araniyor = false; ara();
+      sonY = oncekiY = Math.round(t + hedefK / (KARE - 1) * d); scrollTo({ top: sonY, behavior: 'instant' }); uyan();
+    };
+    const izle = () => {
+      const f = video.currentTime * FPS - .5;
+      if (f >= hedefK - .5 || video.ended) { bitir(); return; }
+      sonY = oncekiY = Math.round(t + clamp(f, 0, KARE - 1) / (KARE - 1) * d); scrollTo({ top: sonY, behavior: 'instant' });
+      gecis = requestAnimationFrame(izle);
+    };
+    video.currentTime = (bas + .5) / FPS;
+    const p = video.play();
+    gecis = requestAnimationFrame(izle); uyan();
+    if (p && p.catch) p.catch(() => { oynuyor = false; cancelAnimationFrame(gecis); gecis = 0; });   // oynatma reddedilirse kaydırmaya bırak
+  }
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX) || Math.abs(e.deltaY) < 2) return;
+    if (durakla(Math.sign(e.deltaY))) e.preventDefault();
+  }, { passive: false });
+  addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+    const yonu = { ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 }[e.key];
+    if (yonu && durakla(yonu)) e.preventDefault();
+  });
+  addEventListener('touchstart', e => { dokY = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (dokY === null) { if (gecis) e.preventDefault(); return; }   // geçiş sürerken parmak sayfayı kaydırmasın
+    const dy = dokY - e.touches[0].clientY; if (Math.abs(dy) < 24) { const { y, t, d } = bolge(); if (y >= t - 2 && y <= t + d + 2 && yuklendi) e.preventDefault(); return; }
+    if (durakla(Math.sign(dy))) { e.preventDefault(); dokY = null; }
+  }, { passive: false });
+  addEventListener('touchend', () => { dokY = null; }, { passive: true });
 
   new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { yukle(); uyan(); } }), { rootMargin: '1800px 0px' }).observe(root);
   addEventListener('scroll', uyan, { passive: true });
