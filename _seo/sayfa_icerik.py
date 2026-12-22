@@ -542,7 +542,7 @@ GUIDES = [
         "published": "2026-12-22",
         "headline": "Kuşadası'nda villa yapım süreci: arsadan iskâna adım adım",
         "title": "Kuşadası'nda Villa Yapım Süreci: Adım Adım | BG Studio",
-        "description": "Kuşadası'nda villa yaptırırken imar durumu, zemin etüdü, projeler, yapı ruhsatı, yapı denetimi, şantiye kontrolleri ve iskân adımları ile yasal süreler.",
+        "description": "Kuşadası'nda villa yaptırırken imar durumu, zemin etüdü, projeler, yapı ruhsatı, yapı denetimi, şantiye kontrolleri, iskân ve yasal süreler.",
         "wa": "Merhaba, Kuşadası'nda villa yaptırmak istiyorum, süreç hakkında görüşmek istiyorum.",
         "h1": 'Villa yapım süreci',
         "h1_em": 'arsadan iskâna',
