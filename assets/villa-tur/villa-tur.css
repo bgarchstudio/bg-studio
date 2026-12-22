@@ -1,4 +1,8 @@
 /* Villa turu: bölümün eski düzeni kullanılır, sahne yerine video. Kaydırma mesafesi 288 kareye göre. */
-#exploded-architecture{--exploded-scrub-distance:640vh}
+html body #exploded-architecture{--exploded-scrub-distance:560vh}
 #exploded-architecture video.exploded-canvas{object-fit:cover;background:#030303 url("villa-tur-ilk.webp") center/cover no-repeat}
 #exploded-architecture .exploded-phase p{display:none}
+/* Dev "BG Studio" yazisi videoda, evin arkasinda; gorunurken baslik yer acar (eski sahnedeki kural) */
+#exploded-architecture .exploded-head{transition:opacity .3s ease,transform .3s ease}
+#exploded-architecture.bg-yazi .exploded-head{opacity:0;transform:translateY(-22px)}
+#exploded-architecture.bg-yazi .exploded-vignette{background:linear-gradient(rgba(0,0,0,.34) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 58%,rgba(0,0,0,.7) 100%)}
