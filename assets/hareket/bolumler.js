@@ -59,7 +59,7 @@
     addEventListener('resize', () => { olcu = false; }, { passive: true });
     ekle(surec, r => {
       if (!masaustu.matches) return;
-      if (!olcu && surec.classList.contains('is-scroll-pinned')) {
+      if (!olcu) {
         olcu = true;
         const bosluk = yan.getBoundingClientRect().top - bas.getBoundingClientRect().bottom - 36 - 40;
         svg.style.height = Math.min(300, Math.max(0, bosluk)) + 'px';
@@ -67,5 +67,45 @@
       }
       ciz(sabitOran(r));
     });
+  }
+
+  /* Başlıklar: harfler dardan genişe açılarak yerine oturur, bir kez, 22 ms arayla.
+     Sitenin span/b kuralları tutmasın diye kendi etiketleri kullanılır. Harfler yalnızca açılış boyunca ayrı durur; bitince başlık düz metne döner, dil düğmesi onu yine çevirir. */
+  if (!sakin && 'IntersectionObserver' in window) {
+    const ayir = h => {
+      const metin = h.textContent.replace(/\s+/g, ' ').trim();
+      const dugumler = []; const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) if (w.currentNode.nodeValue.trim()) dugumler.push(w.currentNode);
+      let n = 0;
+      dugumler.forEach(d => {
+        const kap = document.createElement('harf-k'); kap.dataset.asil = d.nodeValue; kap.setAttribute('aria-hidden', 'true');
+        d.nodeValue.split(/(\s+)/).forEach(k => {
+          if (!k.trim()) { if (k) kap.append(' '); return; }
+          const s = document.createElement('harf-s');
+          for (const c of k) { const b = document.createElement('harf-b'); b.textContent = c; b.style.setProperty('--i', n++); s.append(b); }
+          kap.append(s);
+        });
+        d.replaceWith(kap);
+      });
+      h.setAttribute('aria-label', metin); h.dataset.harf = n;
+    };
+    const birlestir = h => {
+      h.querySelectorAll('harf-k').forEach(k => k.replaceWith(document.createTextNode(window.bgTranslateString ? window.bgTranslateString(k.dataset.asil) : k.dataset.asil)));
+      h.removeAttribute('aria-label'); h.classList.remove('harf', 'harf-ac');
+    };
+    const bekleyen = new Set();
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const h = e.target; io.unobserve(h); bekleyen.delete(h);
+      h.classList.add('harf-ac');
+      setTimeout(() => birlestir(h), (+h.dataset.harf || 0) * 22 + 1150);
+    }), { rootMargin: '0px 0px -12% 0px' });
+    document.querySelectorAll('main h2, body > section h2, section h2').forEach(h => {
+      if (h.closest('#exploded-architecture, footer') || h.querySelector('[data-contact-tr]') || h.getBoundingClientRect().top < innerHeight) return;
+      if (bekleyen.has(h)) return;
+      ayir(h); h.classList.add('harf'); bekleyen.add(h); io.observe(h);
+    });
+    // Dil değişince henüz açılmamış başlıklar yeni dilde yeniden kurulur
+    addEventListener('bg:languagechange', () => bekleyen.forEach(h => { birlestir(h); ayir(h); h.classList.add('harf'); }));
   }
 })();
