@@ -2001,7 +2001,7 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
         <div class="studio-stat-item">
             <div class="studio-stat-top">
                 <span class="studio-stat-index">01</span>
-                <div class="stat-number studio-stat-number" data-target="4" data-suffix="+">4</div>
+                <div class="stat-number studio-stat-number" data-target="4" data-suffix="+"><span>4</span></div>
             </div>
             <div class="stat-label studio-stat-label">YIL TASARIM DENEYİMİ</div>
         </div>
@@ -2009,7 +2009,7 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
         <div class="studio-stat-item">
             <div class="studio-stat-top">
                 <span class="studio-stat-index">02</span>
-                <div class="stat-number studio-stat-number" data-target="30" data-suffix="+">30</div>
+                <div class="stat-number studio-stat-number" data-target="30" data-suffix="+"><span>30</span></div>
             </div>
             <div class="stat-label studio-stat-label">TAMAMLANMIŞ PROJE</div>
         </div>
@@ -2017,7 +2017,7 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
         <div class="studio-stat-item">
             <div class="studio-stat-top">
                 <span class="studio-stat-index">03</span>
-                <div class="stat-number studio-stat-number" data-target="100" data-suffix="%">100</div>
+                <div class="stat-number studio-stat-number" data-target="100" data-suffix="%"><span>100</span></div>
             </div>
             <div class="stat-label studio-stat-label">MÜŞTERİ MEMNUNİYETİ</div>
         </div>
@@ -2770,10 +2770,6 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
                     const counters = document.querySelectorAll('.stat-number');
 
                     if (prefersReducedMotion) {
-                        counters.forEach(counter => {
-                            const target = Number(counter.getAttribute('data-target')) || 0;
-                            counter.textContent = target;
-                        });
                         statsObserver.unobserve(entry.target);
                         return;
                     }
@@ -2782,7 +2778,7 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
                     const startTime = performance.now();
 
                     counters.forEach(counter => {
-                        counter.textContent = '0';
+                        counter.setAttribute('data-count', '0');
                     });
 
                     const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
@@ -2795,16 +2791,13 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
                         counters.forEach(counter => {
                             const target = Number(counter.getAttribute('data-target')) || 0;
                             const value = Math.round(target * easedProgress);
-                            counter.textContent = value;
+                            counter.setAttribute('data-count', value);
                         });
 
                         if (progress < 1) {
                             requestAnimationFrame(animateCounters);
                         } else {
-                            counters.forEach(counter => {
-                                const target = Number(counter.getAttribute('data-target')) || 0;
-                                counter.textContent = target;
-                            });
+                            counters.forEach(counter => counter.removeAttribute('data-count'));
                         }
                     };
 
@@ -2812,7 +2805,8 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
                     statsObserver.unobserve(entry.target);
                 });
             }, { threshold: 0.5 });
-            if (!prefersReducedMotion) document.querySelectorAll('.stat-number').forEach(c => { c.textContent = '0'; });
+            // The real figure always stays in the text (crawlers, screen readers); CSS draws the running count
+            if (!prefersReducedMotion) document.querySelectorAll('.stat-number').forEach(c => c.setAttribute('data-count', '0'));
             statsObserver.observe(statsSection);
         });
 
@@ -5453,6 +5447,12 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
     font-weight:650!important;
     line-height:.9!important;
     letter-spacing:-.06em;
+}#stats .studio-stat-number[data-count]>span{
+    position:absolute;
+    opacity:0;
+}#stats .studio-stat-number[data-count]::before{
+    content:attr(data-count);
+    content:attr(data-count) / "";
 }#stats .studio-stat-number::after{
     content:attr(data-suffix);
     display:inline-block;
