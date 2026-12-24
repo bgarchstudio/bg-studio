@@ -1,6 +1,6 @@
 /* Yapının Katmanları: villa turu. Apple'ın ürün sayfalarındaki yöntem: tek ağır video yok, duraklar arası her hareket
    kısa, ayrı ve tam net bir klip. Klip tarayıcının kendi oynatıcısıyla baştan sona oynar; geri gidiş de ayrı (ters)
-   kliptir, hiçbir geçişte arama yapılmaz. Düşük çözünürlüklü sürüm yoktur. */
+   kliptir. Sayfanın kaydırması hiç tutulmaz. Düşük çözünürlüklü sürüm yoktur. */
 (() => {
   'use strict';
   const root = document.getElementById('exploded-architecture');
@@ -10,7 +10,7 @@
   const KARE = 288, FPS = 24;
   const masaustu = matchMedia('(min-width: 901px)'), sakin = matchMedia('(prefers-reduced-motion: reduce)');
   const $ = id => document.getElementById(id);
-  const PR = $('explodedProgress'), PC = $('explodedPercent'), FL = $('explodedFrameLabel');
+  const PR = $('explodedProgress'), PC = $('explodedPercent');
   const PN = $('explodedPhaseNo'), PK = $('explodedPhaseKicker'), PT = $('explodedPhaseTitle');
   const BOLUM = [   // videodaki bölümlerin başladığı kare
     [0,   'BAŞLANGIÇ', 'Havuz başında, akşam ışığında.',        'START',       'By the pool, in the evening light.'],
@@ -22,13 +22,10 @@
     [208, 'CEPHE',     'Ve yeniden dışarıda: bütün yapı.',       'FACADE',      'And outside again: the whole building.']
   ];
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
-  const pad = n => String(n).padStart(3, '0');
   const en = () => window.bgStudioLanguage === 'en';
 
-  let yuklendi = false, basladi = false, cur = 0, hedef = 0, son = 0, raf = 0, evre = -1;
-  let elle = false;               // sayfayı ziyaretçi mi kaydırıyor (tekerlek, parmak, ok tuşu)
-  let gecis = 0, sonDurak = -1;   // süren geçişin rAF'ı; sayfanın üstünde durduğu durak (yoksa -1)
-  let oynuyor = false;   // ileri geçişlerde video kendi akışıyla, gerçek hızda oynar; kare = videonun anlık zamanı
+  let yuklendi = false, basladi = false, cur = 0, raf = 0, evre = -1;
+  let elle = false;               // sayfayı ziyaretçi mi kaydırıyor (tekerlek, parmak, tuş)
 
   /* Yükleme: ileri giden dört klibin tamamı belleğe alınmadan bölüm açılmaz; o ana kadar (ya da hiç inemezse) bölüm
      tek ekranlık bir fotoğraftır. Oynarken internete ihtiyaç yoktur, bağlantı kopsa da tur takılmaz. */
@@ -55,7 +52,7 @@
     throw Error('inmedi');
   }
 
-  /* Klipler: 'i1'..'i4' ileri (24 kare/sn), 'g1'..'g4' geri (40 kare/sn). Aynı anda en çok birkaçı çözücüye bağlıdır:
+  /* Klipler: 'i1'..'i4' ileri (24 kare/sn), 'g2'..'g4' geri (40 kare/sn). Aynı anda en çok birkaçı çözücüye bağlıdır:
      görünen klip ile o noktadan ileri ve geri gidecek olanlar, ilk kareleri çözülmüş halde bekler. */
   const SINIR = [0, 59, 126, 181, KARE - 1], url = {}, bagli = new Map();
   const no = a => +a[1], ileri = a => a[0] === 'i';
@@ -65,7 +62,7 @@
   const asagiAd = k => 'i' + (SINIR.findIndex(n => n > k + .5) + 1 ? SINIR.findIndex(n => n > k + .5) : 4);
   const yukariAd = k => 'g' + Math.max(1, SINIR.findIndex(n => n >= k - .5));
   const katman = document.createElement('div'); katman.className = 'tur-katman'; video.before(katman); katman.append(video);
-  let aktif = '', gosterilen = -1, araniyor = false;
+  let aktif = '', gosterilen = -1;
 
   function bagla(a) {
     if (bagli.has(a)) return bagli.get(a).hazir;
@@ -77,7 +74,7 @@
       v.addEventListener('error', () => {                       // çözücü çökerse (uyku, ekran kartı sıfırlanması) klip bellekten yeniden bağlanır
         if (!v.src) return;
         bagli.delete(a); v.remove(); hata(Error('çözülemedi'));
-        if (a === aktif) { aktif = ''; gosterilen = -1; if (!oynuyor) setTimeout(ara, 300); }
+        if (a === aktif) { aktif = ''; gosterilen = -1; setTimeout(yurut, 300); }
       });
     });
     hazir.catch(() => {});
@@ -90,35 +87,100 @@
     v.addEventListener('seeked', bit); v.currentTime = t;
   });
   // Yeni klip üste gelir; eskisi, yenisinin karesi ekrana gerçekten basılana kadar altta kalır (boş kare görünmez)
-  function goster(a) {
+  function goster(a, solar) {
     if (a === aktif) return;
     const yeni = bagli.get(a).v; aktif = a;
-    bagli.forEach(({ v }) => { v.style.zIndex = v === yeni ? 3 : v.style.opacity === '1' ? 2 : 1; }); yeni.style.opacity = '1';
-    const gizle = () => bagli.forEach(({ v }, ad) => { if (ad !== aktif) { v.style.opacity = ''; v.pause(); } });
+    bagli.forEach(({ v }) => { v.style.zIndex = v === yeni ? 3 : v.style.opacity === '1' ? 2 : 1; });
+    if (solar) { yeni.style.transition = 'none'; yeni.style.opacity = '0'; void yeni.offsetWidth; yeni.style.transition = 'opacity ' + SOLMA + 'ms ease'; }
+    else yeni.style.transition = 'none';
+    yeni.style.opacity = '1';
+    const gizle = () => bagli.forEach(({ v }, ad) => { if (ad !== aktif) { v.style.transition = 'none'; v.style.opacity = ''; v.pause(); } });
     const son_ = () => { if (aktif === a) requestAnimationFrame(() => { if (aktif === a) gizle(); }); };
+    if (solar) { setTimeout(son_, SOLMA); return; }
     if (yeni.requestVideoFrameCallback) yeni.requestVideoFrameCallback(son_);
     setTimeout(son_, 400);
   }
-  /* Serbest konum: kaydırma çubuğu, yenileme, azaltılmış hareket. Tek arama sürer, bitince en güncel kareye gidilir. */
-  async function ara() {
-    if (!yuklendi || araniyor || oynuyor) return;
-    const k = clamp(Math.round(cur), 0, KARE - 1); if (k === gosterilen) return;
-    araniyor = true;
-    try {
-      const a = aktif && icerir(aktif, k) ? aktif : 'i' + Math.max(1, SINIR.findIndex(n => n >= k)), v = await bagla(a);
-      if (!oynuyor) { await git_(v, zaman(a, k)); if (!oynuyor) { goster(a); gosterilen = k; } }
-    } catch (e) { await bekle(300); }
-    araniyor = false; if (!oynuyor) { if (Math.round(cur) !== gosterilen) ara(); else komsular(); }
+  /* Sahneler: sayfa her zaman serbest kayar; tekerlek, parmak ve klavye hiçbir yerde engellenmez, sayfa kendiliğinden
+     yer değiştirmez. Kaydırma yalnızca hangi sahnede olunduğunu söyler, sahneye giden klip kendi hızında oynar.
+     Ziyaretçi bir sahne öndeyse klip hızlanır; iki ve üstü öndeyse bulunduğu sahneye yumuşakça geçilir.
+     0 bir sahne değil giriş anıdır (katlar henüz yukarıda): 1 bina, 2 salon, 3 mutfak, 4 dış cephe. */
+  const ESIK = [-.4, .5, 1.05, 1.6];      // sonraki sahnenin başladığı yer, bölümün üstünden ekran boyu olarak
+  const PAY = .06, SOLMA = 380;           // sınırda ileri geri titremeyi önleyen pay; sahne atlarken geçiş süresi (ms)
+  let istenen = 0, gorunur = false, calisiyor = false, ilk = true;
+  function sahneBul(ust, alt, boyu) {
+    gorunur = alt > 0 && ust < innerHeight;
+    if (ust >= innerHeight) return 0;     // bölüm tamamen aşağıda: bir sonraki inişte katlar yeniden düşsün
+    const x = -ust / boyu; let s = istenen;
+    while (s < 4 && x >= ESIK[s]) s++;
+    while (s > 1 && x < ESIK[s - 1] - PAY) s--;
+    return s;
+  }
+  async function yurut() {
+    if (calisiyor || !yuklendi) return;
+    calisiyor = true; clearTimeout(komsuZ);
+    let hata = 0;
+    while (masaustu.matches && hata < 5 && (gosterilen < 0 || Math.round(cur) !== SINIR[istenen])) {
+      try { await adim(); hata = 0; } catch (e) { gosterilen = -1; hata++; await bekle(250); }
+    }
+    calisiyor = false; komsular();
+  }
+  function adim() {
+    if (gosterilen < 0) { const s = ilk && istenen < 2 ? 0 : istenen; ilk = false; return atla(s, false); }
+    if (!gorunur) return atla(istenen, false);
+    const k = clamp(Math.round(cur), 0, KARE - 1), asagi = SINIR[istenen] > k;
+    const a = asagi ? asagiAd(k) : yukariAd(k), son = asagi ? no(a) : no(a) - 1;
+    if (sakin.matches || !url[a] || Math.abs(istenen - son) > 1) return atla(istenen, true);
+    return oynat(a, son, asagi, k);
+  }
+  /* Sahnenin net karesine doğrudan geçiş. Kare, o sahneden sonra oynayacak klibin ilk karesidir: aranmadan hazırdır. */
+  async function atla(s, yumusak) {
+    const k = SINIR[s], yukari = k < cur;
+    const a = s === 4 ? (url.g4 ? 'g4' : 'i4') : yukari && s > 1 && url['g' + s] ? 'g' + s : 'i' + (s + 1);
+    const v = await bagla(a), solar = yumusak && a !== aktif;
+    v.pause(); await git_(v, zaman(a, k));
+    goster(a, solar); cur = gosterilen = k; uyan();
+    if (solar) await bekle(SOLMA + 40);
+  }
+  /* Klip kendi hızında oynar. Ziyaretçi geri dönerse ya da çok ileri giderse bulunduğu karede bırakılır, yurut() devam eder. */
+  async function oynat(a, son, asagi, k) {
+    const sonraki = asagi ? 'i' + (no(a) + 1) : 'g' + (no(a) - 1);
+    [...bagli].forEach(([ad, { v }]) => { if (ad !== aktif && ad !== a && ad !== sonraki && v.style.opacity !== '1') coz(ad); });
+    const v = await bagla(a);
+    await git_(v, zaman(a, k));
+    if (url[sonraki]) bagla(sonraki).catch(() => {});
+    v.playbackRate = 1;
+    const basla = v.play(); goster(a);
+    await new Promise((tamam, hata) => {
+      const h = SINIR[son]; let onceF = -1, onceT = performance.now(), sonIlerleme = onceT, bitti = false;
+      const bit = (e) => { if (bitti) return; bitti = true; v.pause(); gosterilen = Math.round(cur); e ? hata(e) : tamam(); };
+      if (basla) basla.catch(e => { if (e.name !== 'AbortError') bit(e); });
+      const izle = now => {
+        if (bitti) return;
+        if (now - onceT > 300) sonIlerleme = now;            // sekme arkadaydı ya da tarayıcı meşguldü
+        onceT = now;
+        const f = clamp(kareOku(a, v), SINIR[no(a) - 1], SINIR[no(a)]);
+        if (Math.abs(f - onceF) > .01) { onceF = f; sonIlerleme = now; }
+        if (v.ended || (asagi ? f >= h - .5 : f <= h + .5)) { cur = h; return bit(); }
+        cur = f;
+        const onde = asagi ? istenen - son : son - istenen;  // ziyaretçi bu klibin varacağı sahnenin kaç sahne ötesinde
+        if (onde < 0 || onde > 1 || !gorunur) { cur = Math.round(f); return bit(); }
+        if (now - sonIlerleme > 1500) return bit(Error('durdu'));
+        const hiz = onde ? (ileri(a) ? 2 : 1.5) : 1; if (v.playbackRate !== hiz) v.playbackRate = hiz;
+        if (v.paused && now - sonIlerleme > 120) v.play().catch(() => {});
+        requestAnimationFrame(izle);
+      };
+      requestAnimationFrame(izle);
+    });
   }
   /* Durunca: buradan ileri ve geri gidecek klipleri tam bu kareye getir, gerisini çözücüden bırak */
   let komsuZ = 0;
   function komsular() {
     clearTimeout(komsuZ);
     komsuZ = setTimeout(() => {
-      if (oynuyor || araniyor || gecis || !yuklendi) return;
-      const k = clamp(Math.round(cur), 0, KARE - 1), ist = [asagiAd(k), yukariAd(k)].filter(a => url[a] && icerir(a, k));
+      if (calisiyor || !yuklendi) return;
+      const k = clamp(Math.round(cur), 0, KARE - 1), ist = [asagiAd(k), k > SINIR[1] ? yukariAd(k) : ''].filter(a => url[a] && icerir(a, k));
       [...bagli.keys()].forEach(a => { if (a !== aktif && !ist.includes(a)) coz(a); });
-      ist.forEach(a => { if (a !== aktif) bagla(a).then(v => { if (!oynuyor && Math.round(cur) === k) return git_(v, zaman(a, k)); }).catch(() => {}); });
+      ist.forEach(a => { if (a !== aktif) bagla(a).then(v => { if (!calisiyor && Math.round(cur) === k) return git_(v, zaman(a, k)); }).catch(() => {}); });
     }, 60);
   }
 
@@ -142,7 +204,7 @@
       await Promise.all(['i1', 'i2', 'i3', 'i4'].map(al));
       await bagla('i1');
       veriVar = true; ac();
-      for (const a of ['g1', 'g2', 'g3', 'g4']) await al(a).then(komsular, () => {});   // inmezse geri gidiş ileri klipten kare kare gelir
+      for (const a of ['g4', 'g3', 'g2']) await al(a).then(komsular, () => {});   // inmezse geri gidişte sahneye yumuşakça geçilir
     } catch (e) {
       // Klipler inemedi: bölüm tamamlanmış evin fotoğrafı olarak kalır, sayfa normal kayar
       if (!veriVar) { root.classList.remove('tur-acik'); video.poster = D.foto; video.style.backgroundImage = 'none'; uyan(); }
@@ -157,12 +219,11 @@
       if ((b.top < 0 && !altinda) || (performance.now() - sonKayma < 200 && (altinda || !elle))) { clearTimeout(ac.z); ac.z = setTimeout(ac, 250); return; }
       const de = document.documentElement, once = root.offsetHeight; de.style.overflowAnchor = 'none';
       root.classList.add('tur-acik');
-      if (altinda) { oncekiY = scrollY + root.offsetHeight - once; sonY = oncekiY; scrollTo({ top: sonY, behavior: 'instant' }); }
+      if (altinda) scrollTo({ top: scrollY + root.offsetHeight - once, behavior: 'instant' });
       requestAnimationFrame(() => requestAnimationFrame(() => { de.style.overflowAnchor = ''; }));
       dispatchEvent(new Event('resize'));
     }
-    yuklendi = true; root.classList.add('tur-hazir'); cur = hedef = olc() * (KARE - 1); ara(); uyan();
-    if (elle && yon > 0 && performance.now() - sonKayma < 600) girdi(scrollY - 1, 1);   // tam o sırada bölüme giriyorsa ilk adım başlasın
+    yuklendi = true; root.classList.add('tur-hazir'); uyan();
   }
 
   function evreYaz(i, zorla) {
@@ -210,208 +271,28 @@
     if (op !== yzO) { yzO = op; YZ.style.opacity = op.toFixed(3); YZ.style.visibility = op > 0 ? '' : 'hidden'; }
   }
 
-  function olc() {
-    const y = scrollY, t = root.getBoundingClientRect().top + y;
-    const d = Math.max(1, space.offsetHeight - Math.max(1, stage.offsetHeight || innerHeight));
-    if (y < t) root.classList.remove('is-exploded-pinned', 'is-exploded-pinned-end');
-    else if (y <= t + d) { root.classList.add('is-exploded-pinned'); root.classList.remove('is-exploded-pinned-end'); }
-    else { root.classList.remove('is-exploded-pinned'); root.classList.add('is-exploded-pinned-end'); }
-    return clamp((y - t) / d, 0, 1);
-  }
-
-  function tick(now) {
+  let sonP = -1;
+  function tick() {
     raf = 0;
-    if (!yuklendi) { root.classList.remove('is-exploded-pinned', 'is-exploded-pinned-end'); if (acik()) olc(); return; }
-    if (!masaustu.matches) { root.classList.remove('is-exploded-pinned', 'is-exploded-pinned-end'); return; }
-    const dt = clamp((now - (son || now)) / 1000, .001, .1); son = now;
-    hedef = olc() * (KARE - 1);
-    const fark = hedef - cur;
-    if (oynuyor) { if (oynayan) cur = clamp(kareOku(oynayan, bagli.get(oynayan).v), 0, KARE - 1); }
-    else { if (sakin.matches || Math.abs(fark) < .01) cur = hedef; else cur += fark * (1 - Math.exp(-10.5 * dt)); ara(); }   // 30, 60, 144 Hz'de aynı süzülme
-    const p = cur / (KARE - 1);
-    if (PR) PR.style.transform = 'scaleX(' + p.toFixed(4) + ')';
-    if (PC) PC.textContent = String(Math.round(p * 100)).padStart(2, '0') + '%';
-    if (FL) FL.textContent = pad(Math.round(cur) + 1) + ' / ' + KARE;
-    root.classList.toggle('bg-yazi', cur < 42 || cur > 246);   // dev yazi gorunurken bolum basligi cekilir
-    root.classList.toggle('tur-ilerledi', cur > 100);           // ice girince giris yazisi cekilir
+    if (!yuklendi || !masaustu.matches) return;
+    const b = root.getBoundingClientRect(), boyu = stage.offsetHeight || innerHeight;
+    istenen = sahneBul(b.top, b.bottom, boyu);
+    // İlerleme doğrudan kaydırmayı gösterir: klip oynarken de ziyaretçinin her hareketi karşılık bulur
+    const p = clamp(-b.top / Math.max(1, space.offsetHeight - boyu), 0, 1);
+    if (p !== sonP) { sonP = p; if (PR) PR.style.transform = 'scaleX(' + p.toFixed(4) + ')'; if (PC) PC.textContent = String(Math.round(p * 100)).padStart(2, '0') + '%'; }
     let i = 0; while (i < BOLUM.length - 1 && cur >= BOLUM[i + 1][0]) i++; evreYaz(i);
     yaziCiz();
-    if (oynuyor || cur !== hedef) uyan(); else son = 0;
+    if (!calisiyor && (gosterilen < 0 || Math.round(cur) !== SINIR[istenen])) yurut();
+    if (calisiyor) uyan();
   }
   function uyan() { if (!raf) raf = requestAnimationFrame(tick); }
 
-  /* Durunca net kare: videoda kamera hareket ederken çizilen kareler kayıttan bulanık. Kaydırma durunca
-     sayfa, kameranın durduğu en yakın keskin kareye yumuşakça oturur; dış cephe kareleri zaten net. */
-  // Optik akışla ölçüldü (hareket ≤ 1,6 px/kare = net): kamera içeride yalnızca salonda (126) ve mutfakta (181) durur;
-  // 0–21, 27–66 ve 245–287 dış cephe kareleri zaten sakin. Arada (yemek dahil) kamera hep hareketli, net kare yok.
-  const NET = [21, 27, 66, 126, 181, 245];
-  const serbest = k => k <= 21 || (k >= 27 && k <= 66) || k >= 245;
-  let dokundu = false, durT = 0, oturuyor = 0, sonY = -1, oncekiY = scrollY, yon = 0;
-  // Kaydırılan yöndeki ilk net kare: aşağı inen ileri, yukarı çıkan geri gider; o yönde net kare kalmadıysa en yakını
-  const yakinNet = k => {
-    const yonde = NET.filter(n => yon > 0 ? n >= k : yon < 0 ? n <= k : true);
-    return (yonde.length ? yonde : NET).reduce((a, b) => Math.abs(b - k) < Math.abs(a - k) ? b : a);
-  };
-  function otur() {
-    if (!yuklendi || !masaustu.matches) return;
-    const y = scrollY, t = root.getBoundingClientRect().top + y;
-    const d = Math.max(1, space.offsetHeight - Math.max(1, stage.offsetHeight || innerHeight));
-    if (y <= t || y >= t + d) return;                       // yalnızca sahne sabitken
-    const k = (y - t) / d * (KARE - 1); if (serbest(k)) return;
-    const hedefY = Math.round(t + yakinNet(k) / (KARE - 1) * d), bas = y, fark = hedefY - bas;
-    if (Math.abs(fark) < 2) return;
-    if (sakin.matches) { sonY = oncekiY = hedefY; scrollTo({ top: hedefY, behavior: 'instant' }); return; }
-    const sure = clamp(Math.abs(fark) * 1.1, 380, 1100), t0 = performance.now();
-    const adim = now => {
-      const p = clamp((now - t0) / sure, 0, 1), e = 1 - Math.pow(1 - p, 3);   // ease-out: hızlı başlar, yumuşak oturur
-      sonY = oncekiY = Math.round(bas + fark * e); scrollTo({ top: sonY, behavior: 'instant' });
-      oturuyor = p < 1 ? requestAnimationFrame(adim) : 0;
-    };
-    oturuyor = requestAnimationFrame(adim);
-  }
-  function birak() { if (oturuyor) { cancelAnimationFrame(oturuyor); oturuyor = 0; } clearTimeout(durT); }
-  addEventListener('scroll', () => {
-    sonKayma = performance.now();
-    if (Math.abs(scrollY - sonY) < 2) return;               // kendi oturma kaydırmamızın olayı
-    sonY = -9;                                              // ziyaretçi durağa tam geri dönerse kendi kaydırmamız sanılmasın
-    const dy = scrollY - oncekiY; if (Math.abs(dy) >= 1) yon = dokundu ? Math.sign(dy) : 0;   // tarayıcının yenilemede eski yere dönüşü yön sayılmaz
-     oncekiY = scrollY;
-    if (girdi(scrollY - dy, Math.sign(dy))) return;
-    sonDurak = -1;
-    birak(); durT = setTimeout(otur, 220);
-  }, { passive: true });
-  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(o => addEventListener(o, () => { dokundu = true; birak(); }, { passive: true }));
-
-  /* Duraktan durağa tur: sahne sabitken her kaydırma hareketi turu bir sonraki durağa kendiliğinden oynatır.
-     Duraklar ölçülmüş net karelerdir: başlangıç, bina yazının önüne inip oturmuş (59; çatı duvara göre 58. karede durur, optik akışla ölçüldü), salon (126), mutfak (181), dış görünüm (287).
-     İlk durakta yukarı, son durakta aşağı kaydırınca sayfa normal akar. Kaydırma çubuğu sürüklemesi serbest kalır. */
-  const DURAK = [0, 59, 126, 181, KARE - 1];   // ekrandaki sayaçta 1, 60, 127, 182, 288
-  // 0 bir ekran değil, giriş anıdır: aşağı inen ziyaretçi sahne sabitlendiği anda katların düşüşünü (0→59) izler,
-  // yukarı çıkan 59'dan doğrudan bölümün dışına çıkar. Böylece tur dört ekrandır: bina, salon, mutfak, dış cephe.
-  let kilitBitis = 0, dokY = null, sonTeker = 0;
-  function bolge() {
-    const y = scrollY, t = root.getBoundingClientRect().top + y;
-    const d = Math.max(1, space.offsetHeight - Math.max(1, stage.offsetHeight || innerHeight));
-    return { y, t, d, k: (y - t) / d * (KARE - 1) };
-  }
-  /* Üstteki kartlar menü çubuğunun altında kaybolduğu an: bölüm üst kenardan bu kadar aşağıdayken ilk adım başlar */
-  const kartlar = document.querySelector('.quality-grid'), cubuk = document.querySelector('.site-nav');
-  function esik() {
-    if (!kartlar || !cubuk) return 0;
-    return clamp(root.getBoundingClientRect().top - kartlar.getBoundingClientRect().bottom + cubuk.getBoundingClientRect().bottom, 0, innerHeight * .45);
-  }
-  /* Bölüme giriş: kartlar kaybolunca sayfa kendiliğinden sahneye oturur ve katlar düşmeye başlar (0→59). Alttan yukarı
-     gelirken de aynısı: sahne yerine oturduğu an mutfağa geri gidilir, aynı görüntüde ikinci bir çevirme istenmez. Yalnızca ziyaretçi tekerlek, parmak ya da ok tuşlarıyla
-     kaydırıyorsa: menüden başka bölüme giden, kaydırma çubuğunu çeken ya da End'e basan ziyaretçi durdurulmaz. */
-  function girdi(oncekiYer, yonu) {
-    if (!elle || !yonu || !yuklendi || !masaustu.matches || gecis) return false;
-    const { y, t, d, k } = bolge();
-    if (yonu > 0) {
-      if (oncekiYer >= t - 1 || y < t - esik() || k >= DURAK[1] - .5) return false;
-      birak(); cur = 0;
-      if (sakin.matches) git(DURAK[1]); else gec(DURAK[1]);
-      return true;
-    }
-    if (oncekiYer <= t + d + 1 || y > t + d + 1 || k <= DURAK[3] + .5) return false;
-    birak(); cur = KARE - 1;
-    if (sakin.matches) tut(DURAK[3], 380); else gec(DURAK[3]);
-    return true;
-  }
-  // Sayfayı tam bir durağa oturt. Ölçü her seferinde yeniden alınır: pencere boyu değişse de durak kaymaz
-  function git(k) { const { t, d } = bolge(); sonDurak = k; sonY = oncekiY = Math.round(t + k / (KARE - 1) * d); scrollTo({ top: sonY, behavior: 'instant' }); }
-  // Tarayıcının sürmekte olan tekerlek kayması bitene kadar durakta tut
-  function tut(k, ms) {
-    const bitis = performance.now() + ms; oturt();
-    function oturt() { git(k); if (performance.now() < bitis) gecis = requestAnimationFrame(oturt); else { gecis = 0; kilitBitis = performance.now() + 450; } }
-    uyan();
-  }
-  function durakla(yonu) {                                  // true: hareket bizde; false: sayfa normal kaysın
-    if (!yuklendi || !masaustu.matches) return false;
-    if (gecis) return true;                                 // sahneye oturma da geçişin parçası
-    const { y, t, d, k } = bolge();
-    if (y < t - 2 || y > t + d + 2) return false;           // sahne sabit değil
-    if ( performance.now() < kilitBitis) return true; // oynarken ve hemen sonrasında gelen tekerlek ataleti yutulur
-    const hedefK = yonu > 0 ? DURAK.find(n => n > k + .5) : [...DURAK].reverse().find(n => n < k - .5);
-    if (hedefK === undefined) return false;                 // son/ilk durak: bölümden çık
-    birak();
-    if (sakin.matches) { git(hedefK); kilitBitis = performance.now() + 500; return true; }
-    gec(hedefK);
-    return true;
-  }
-  /* Yedek geçiş (tarayıcı oynatmayı reddederse ya da ters klip henüz inmediyse): aynı net kliplerden kare kare gider. */
-  function sar(hedefK) {
-    const { y: bas, t, d, k } = bolge();
-    const cikis = hedefK === 0 ? Math.round(innerHeight * .6) : 0;     // ilk duraktan yukarı: bölümün dışına kadar
-    const fark = Math.round(t + hedefK / (KARE - 1) * d) - cikis - bas;
-    const sure = clamp(Math.abs(hedefK - k) / 40, .9, 2.6) * 1000, t0 = performance.now();
-    const adim = now => {
-      const p = clamp((now - t0) / sure, 0, 1), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;  // yumuşak başla, yumuşak dur
-      sonY = oncekiY = Math.round(bas + fark * e); scrollTo({ top: sonY, behavior: 'instant' });
-      if (p < 1) gecis = requestAnimationFrame(adim); else { gecis = 0; sonDurak = cikis ? -1 : hedefK; kilitBitis = performance.now() + 450; }
-    };
-    gecis = requestAnimationFrame(adim);
-  }
-  /* Geçiş: hazır bekleyen klip baştan sona oynar, sayfa konumu onu izler, son karede tam durağa oturulur. */
-  let oynayan = '';
-  function gec(hedefK) {
-    const bas = clamp(Math.round(cur), 0, KARE - 1), asagi = hedefK > bas, a = asagi ? asagiAd(bas) : yukariAd(bas);
-    if (!url[a]) { sar(hedefK); return; }
-    const basY = scrollY, t0 = performance.now(), cikis = hedefK === 0;
-    let v = null, sonF = -1, sonIlerleme = t0, sonKare = t0;
-    const birakOynat = () => { cancelAnimationFrame(gecis); gecis = 0; oynuyor = false; oynayan = ''; if (v) v.pause(); };
-    const vazgec = () => { if (!oynuyor) return; birakOynat(); gosterilen = -1; sar(hedefK); uyan(); };
-    oynuyor = true;
-    const izle = now => {
-      gecis = requestAnimationFrame(izle);
-      if (now - sonKare > 300) sonIlerleme = now;                        // sekme arkadaydı ya da tarayıcı meşguldü
-      sonKare = now;
-      const f = v ? clamp(kareOku(a, v), 0, KARE - 1) : bas;
-      if (Math.abs(f - sonF) > .01) { sonF = f; sonIlerleme = now; }
-      const { t, d } = bolge(), yer = t + f / (KARE - 1) * d, p = clamp((now - t0) / 600, 0, 1);
-      if (v && (v.ended || (asagi ? f >= hedefK - .5 : f <= hedefK + .5))) {
-        birakOynat(); cur = gosterilen = hedefK; kilitBitis = performance.now() + 450;
-        if (cikis) { sonDurak = -1; sonY = oncekiY = Math.round(t - innerHeight * .6); scrollTo({ top: sonY, behavior: 'instant' }); } else git(hedefK);
-        uyan(); komsular(); return;
-      }
-      if (now - sonIlerleme > 1500) { vazgec(); return; }
-      if (v && v.paused && now - sonIlerleme > 120) v.play().catch(() => {});
-      let y;
-      if (cikis) { const q = (bas - f) / bas; y = basY + (t - innerHeight * .6 - basY) * q * q * (3 - 2 * q); }   // ilk duraktan yukarı: bölümün dışına kadar
-      else y = yer + ((asagi ? Math.min(basY, yer) : Math.max(basY, yer)) - yer) * Math.pow(1 - p, 3);             // sahneye yumuşakça otur
-      sonY = oncekiY = Math.round(y); scrollTo({ top: sonY, behavior: 'instant' });
-    };
-    gecis = requestAnimationFrame(izle); uyan();
-    bagla(a).then(async e => {
-      await git_(e, zaman(a, bas)); if (!oynuyor) return;
-      const s = e.play(); goster(a); v = e; oynayan = a; if (s) await s;
-    }).catch(e => { if (e.name !== 'AbortError') vazgec(); });
-  }
-  addEventListener('wheel', e => {
-    if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX) || Math.abs(e.deltaY) < 2) return;
-    elle = true;
-    // Durağa varınca yalnızca önceki çevirmenin ataleti yutulur; tekerlek durup yeniden çevrildiyse bu yeni bir harekettir
-    const simdi = performance.now(); if (simdi - sonTeker > 130 && simdi > kilitBitis - 330) kilitBitis = 0; sonTeker = simdi;
-    if (durakla(Math.sign(e.deltaY))) e.preventDefault();
-  }, { passive: false });
-  addEventListener('keydown', e => {
-    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
-    const yonu = { ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 }[e.key];
-    if (e.key === ' ' && e.target.closest && e.target.closest('a,button,summary,[role=button]')) return;   // boşluk düğmeye basar
-    elle = !!yonu;
-    if (yonu && durakla(yonu)) e.preventDefault();
-  });
+  // Yalnızca dinlenir, hiçbiri engellenmez: tur alanı açılırken sayfayı kimin kaydırdığı bilinsin
+  ['wheel', 'touchmove', 'keydown'].forEach(o => addEventListener(o, () => { elle = true; }, { passive: true }));
   ['mousedown', 'click'].forEach(o => addEventListener(o, () => { elle = false; }, { capture: true, passive: true }));
-  addEventListener('touchstart', e => { dokY = e.touches[0].clientY; }, { passive: true });
-  addEventListener('touchmove', e => {
-    elle = true;
-    if (dokY === null) { if (gecis) e.preventDefault(); return; }   // geçiş sürerken parmak sayfayı kaydırmasın
-    const dy = dokY - e.touches[0].clientY; if (Math.abs(dy) < 24) { const { y, t, d } = bolge(); if (y >= t - 2 && y <= t + d + 2 && yuklendi) e.preventDefault(); return; }
-    if (durakla(Math.sign(dy))) { e.preventDefault(); dokY = null; }
-  }, { passive: false });
-  addEventListener('touchend', () => { dokY = null; }, { passive: true });
-
+  addEventListener('scroll', () => { sonKayma = performance.now(); }, { passive: true });
   addEventListener('scroll', uyan, { passive: true });
-  addEventListener('resize', () => { if (sonDurak >= 0 && !gecis && masaustu.matches) git(sonDurak); uyan(); }, { passive: true });
+  addEventListener('resize', uyan, { passive: true });
   addEventListener('bg:languagechange', dilYaz);
   masaustu.addEventListener && masaustu.addEventListener('change', () => { yukle(); uyan(); });
   // Açılışın yazı tipleri iner inmez başlar: ilk ekranı yavaşlatmaz, ziyaretçi bölüme geldiğinde tur hazır olur

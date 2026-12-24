@@ -1,5 +1,11 @@
-/* Villa turu: bölümün eski düzeni kullanılır, sahne yerine video. Kaydırma mesafesi 288 kareye göre. */
-html body #exploded-architecture{--exploded-scrub-distance:560vh}
+/* Villa turu: bölümün eski düzeni kullanılır, sahne yerine video. Sayfa serbest kayar, dört sahne yaklaşık yarımşar
+   ekran arayla gelir (eşikler villa-tur.js içinde ESIK). */
+html body #exploded-architecture{--exploded-scrub-distance:230vh}
+/* Sabitleme tarayıcının kendisinde: sahne kaydırmayla aynı anda durur ve bırakılır, bir kare bile geriden gelmez */
+html body #exploded-architecture .exploded-stage{position:sticky;top:0}
+/* overflow-x:hidden gövdeyi ayrı bir kaydırma kutusu yapar ve sabitlemeyi bozar; clip aynı taşmayı kutu kurmadan keser */
+@media (min-width:901px){html body{overflow-x:clip!important}}
+@supports not (overflow-x:clip){html body #exploded-architecture{--exploded-scrub-distance:0vh}}
 /* Video belleğe alınıp çözülene kadar bölüm tek ekranlık fotoğraftır; hazır olunca tur mesafesi açılır */
 html body #exploded-architecture:not(.tur-acik){--exploded-scrub-distance:0vh}
 html body #exploded-architecture:not(.tur-hazir) .exploded-nav{visibility:hidden}
