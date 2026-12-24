@@ -20,7 +20,7 @@ import re
 import sys
 from pathlib import Path
 
-SITE_UPDATED = "2026-12-23"
+SITE_UPDATED = "2026-12-24"
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://bgstudio.com.tr"

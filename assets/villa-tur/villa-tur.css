@@ -21,7 +21,7 @@ html body #exploded-architecture .exploded-meta{font-size:10.5px;letter-spacing:
 html body #exploded-architecture .exploded-title-row{display:block!important;margin-top:12px}
 html body #exploded-architecture .exploded-title{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 .32em;font-size:clamp(1.15rem,1.45vw,1.6rem)!important;line-height:1;letter-spacing:-.02em;text-shadow:0 1px 3px rgba(0,0,0,.7),0 2px 16px rgba(0,0,0,.55)}
 html body #exploded-architecture .exploded-title em{margin-top:0;font-size:1.12em;letter-spacing:-.01em}
-html body #exploded-architecture .exploded-intro{margin-top:12px;padding-left:12px;font-size:clamp(.92rem,.95vw,1.02rem);line-height:1.45;color:rgba(255,255,255,.62);transition:opacity .45s ease,transform .45s ease}
+html body #exploded-architecture .exploded-intro{margin-top:12px;padding-left:12px;font-size:clamp(1rem,1vw,1.1rem);line-height:1.42;color:rgba(255,255,255,.78);transition:opacity .45s ease,transform .45s ease}
 html body #exploded-architecture.tur-ilerledi .exploded-intro{opacity:0;transform:translateY(-6px)}
 html body #exploded-architecture .exploded-phase{width:auto;max-width:380px;grid-template-columns:26px minmax(0,1fr);gap:10px;padding-top:11px;border-top-color:rgba(255,255,255,.12)}
 html body #exploded-architecture .exploded-phase-no{font-size:10px;padding-top:2px}

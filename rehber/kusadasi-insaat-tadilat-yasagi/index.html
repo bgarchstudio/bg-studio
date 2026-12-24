@@ -64,7 +64,7 @@
       "mainEntityOfPage": "https://bgstudio.com.tr/rehber/kusadasi-insaat-tadilat-yasagi/",
       "image": "https://bgstudio.com.tr/coastal-residence-02.webp",
       "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-24",
       "wordCount": 384,
       "author": {
         "@type": "Person",
@@ -155,9 +155,9 @@
         .lp-nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(5,5,5,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
         .lp-nav .rail{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
         .lp-logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;letter-spacing:2px;text-decoration:none}
-        .lp-nav-cta{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid rgba(198,168,124,.6);color:var(--gold-soft);font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:700;letter-spacing:1.4px;text-decoration:none;text-transform:uppercase;transition:background .3s ease,color .3s ease}
+        .lp-nav-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(198,168,124,.6);color:var(--gold-soft);font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:700;letter-spacing:1.4px;text-decoration:none;text-transform:uppercase;transition:background .3s ease,color .3s ease}
         .lp-nav-cta:hover{background:var(--gold);color:#050505}
-        /* Top menu. Below 900px it becomes the home page's mobile menu: a ☰ button and a dark panel under the header. */
+        /* Top menu. Below 1080px it becomes the home page's mobile menu: a ☰ button and a dark panel under the header. */
         .lp-menu{display:flex;align-items:center;gap:30px;margin:0 28px 0 auto}
         .lp-menu a{position:relative;padding:6px 0;color:rgba(255,255,255,.62);font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase;text-decoration:none;transition:color .3s ease}
         .lp-menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.22,1,.36,1)}
@@ -168,22 +168,36 @@
             .lp-menu a:hover{color:var(--text)}
             .lp-menu a:hover::after{transform:scaleX(1)}
         }
-        @media (max-width:900px){
+        @media (max-width:1080px){
             .lp-nav-cta{margin-left:auto}
-            .lp-menu-toggle{display:grid;place-items:center;width:44px;height:44px;margin:0 -10px 0 6px;padding:0;border:0;background:transparent;color:#fff;font-family:Arial,sans-serif;font-size:26px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .3s ease}
+            .lp-menu-toggle{display:grid;place-items:center;width:44px;height:44px;margin:0 -10px 0 6px;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .3s ease}
             .lp-menu-toggle:active{transform:scale(.9)}
-            .lp-menu{position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;justify-content:flex-start;gap:18px;padding:28px 20px 32px;background:rgba(0,0,0,.95);-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);border-bottom:1px solid rgba(255,255,255,.1);opacity:0;visibility:hidden;transform:translateY(-10px);pointer-events:none;transition:opacity .4s cubic-bezier(.4,0,.2,1),transform .4s cubic-bezier(.4,0,.2,1),visibility .4s}
+            .lp-menu{position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;justify-content:flex-start;align-items:center;gap:14px;max-height:calc(100vh - 66px);max-height:calc(100svh - 66px);overflow-y:auto;overscroll-behavior:contain;padding:28px 20px 32px;background:rgba(0,0,0,.95);-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);border-bottom:1px solid rgba(255,255,255,.1);opacity:0;visibility:hidden;transform:translateY(-10px);pointer-events:none;transition:opacity .4s cubic-bezier(.4,0,.2,1),transform .4s cubic-bezier(.4,0,.2,1),visibility .4s}
             .lp-menu.is-open{opacity:1;visibility:visible;transform:none;pointer-events:auto}
-            .lp-menu a{display:inline-flex;align-items:center;min-height:42px;padding:0 6px 4px;font-size:14px;letter-spacing:2px}
+            .lp-menu a{display:inline-flex;flex:0 0 auto;align-items:center;min-height:44px;padding:0 6px 4px;color:rgba(255,255,255,.92);font-size:14px;letter-spacing:2px}
             .lp-menu a::after{bottom:2px}
         }
-        @media (prefers-reduced-motion:reduce){.lp-menu,.lp-menu-toggle{transition:none}}
+        .menu-bars{position:relative;display:block;width:22px;height:2px;background:#fff;transition:background-color .2s ease}
+        .menu-bars::before,.menu-bars::after{content:"";position:absolute;left:0;width:100%;height:2px;background:#fff;transition:transform .22s cubic-bezier(.23,1,.32,1)}
+        .menu-bars::before{transform:translateY(-7px)}
+        .menu-bars::after{transform:translateY(7px)}
+        [aria-expanded="true"]>.menu-bars{background:transparent}
+        [aria-expanded="true"]>.menu-bars::before{transform:rotate(45deg)}
+        [aria-expanded="true"]>.menu-bars::after{transform:rotate(-45deg)}
+        .menu-backdrop{position:fixed;inset:0;z-index:49;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;touch-action:none;transition:opacity .22s ease,visibility .22s}
+        @media (max-width:1080px){.menu-backdrop.is-open{opacity:1;visibility:visible}}
+        @media (prefers-reduced-motion:reduce){.lp-menu,.lp-menu-toggle,.menu-bars,.menu-bars::before,.menu-bars::after,.menu-backdrop{transition:none}}
+
+        /* Tap targets: the look stays, the area grows to 44px. */
+        .lp-logo,.lp-crumbs a,.lp-link{position:relative}
+        .lp-logo::before,.lp-crumbs a::before,.lp-link::before{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
+        .lp-nap a{display:inline-block;margin:-10px 0;padding:10px 0;overflow-wrap:anywhere}
 
         /* Breadcrumb */
-        .lp-crumbs{font-family:"Space Grotesk",sans-serif;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
-        .lp-crumbs a{text-decoration:none;color:var(--muted)}
+        .lp-crumbs{font-family:"Space Grotesk",sans-serif;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.9);text-shadow:0 1px 3px rgba(0,0,0,.7)}
+        .lp-crumbs a{text-decoration:none;color:inherit}
         .lp-crumbs a:hover{color:var(--gold)}
-        .lp-crumbs span{color:var(--gold)}
+        .lp-crumbs span{color:var(--gold-soft)}
 
         /* Hero */
         .lp-hero{padding-bottom:72px;border-bottom:1px solid var(--line)}
@@ -197,6 +211,9 @@
         .lp-btn-primary:hover{background:var(--gold-soft)}
         .lp-btn:not(.lp-btn-primary):hover{border-color:var(--gold-soft);color:var(--gold-soft)}
         .lp-facts{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:38px;color:var(--muted);font-size:14px}
+        .lp-facts strong[data-count]{position:relative}
+        .lp-facts strong[data-count]>span{position:absolute;opacity:0}
+        .lp-facts strong[data-count]::before{content:attr(data-count) / ""}
         .lp-facts strong{color:var(--text);font-family:"Space Grotesk",sans-serif;font-weight:700}
 
         /* Sections */
@@ -257,7 +274,7 @@
 
         .lp-footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
         .lp-footer .rail{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-        .lp-footer a{text-decoration:none}
+        .lp-footer a{display:inline-block;padding:8px 0;text-decoration:none}
         .lp-footer a:hover{color:var(--gold)}
 
         /* ===== Motion and polish ===== */
@@ -387,6 +404,11 @@
         .back-to-top:active{transform:scale(.95)}
         .back-to-top:focus-visible{outline:2px solid #c6a87c;outline-offset:3px}
         @media (max-width:768px){.back-to-top{right:16px;bottom:calc(98px + env(safe-area-inset-bottom));width:52px;height:52px}}
+        @media (min-width:769px) and (max-width:1360px){
+            .whatsapp-widget.whatsapp-architecture{right:8px}
+            .whatsapp-architecture .whatsapp-float{width:46px;height:46px;min-width:46px;min-height:46px}
+            .back-to-top{right:8px;bottom:86px;width:46px;height:46px}
+        }
 
         /* Phones: fixed quick-contact bar (same idea as the main site). */
         .mobile-contact-bar{display:none}
@@ -438,7 +460,10 @@
         .js .lp-photo img{animation:lpKen 2.6s cubic-bezier(.22,1,.36,1) both}
         @keyframes lpKen{from{opacity:.25;transform:scale(1.14)}to{opacity:1;transform:scale(1)}}
         .lp-hero.cine .rail{position:relative}
-        .lp-copy{max-width:900px}
+        .lp-copy{position:relative;isolation:isolate;max-width:900px}
+        /* Soft dark field behind the copy, so small type stays readable on bright photos. */
+        .lp-copy::before{content:"";position:absolute;inset:-90px -40px -40px;z-index:-1;background:linear-gradient(180deg,transparent,rgba(5,5,5,.66) 84px,rgba(5,5,5,.66));-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent);pointer-events:none}
+        @media (max-width:900px){.lp-copy::before{inset:-90px -20px -60px;-webkit-mask-image:none;mask-image:none}}
         .lp-hero.cine .lp-crumbs{padding-bottom:30px}
         .lp-hero.cine h1{font-size:clamp(2.7rem,7.4vw,6.6rem);line-height:.92;letter-spacing:-.04em;text-wrap:balance}
         .lp-hero.cine h1 em{margin-top:12px;font-size:.74em;line-height:1.02}
@@ -591,11 +616,15 @@
             .lp-article{grid-template-columns:1fr;gap:28px;padding-top:56px}
             .lp-toc{position:static;padding:18px 20px;border:1px solid var(--line)}
             .lp-toc ol{border-left:0}
-            .lp-toc a{padding:6px 0;border-left:0;margin-left:0}
+            .lp-toc a{padding:12px 0;border-left:0;margin-left:0}
         }
         @media (max-width:640px){
             .lp-section{padding:76px 0}
             .lp-hero.cine{padding-top:108px;padding-bottom:56px}
+            /* Long words (görselleştirme) must fit at 320px and with text enlarged to 200%. */
+            .lp-hero.cine h1{font-size:min(2.7rem,11.2vw)}
+            .lp-contact h2{font-size:min(2.6rem,11.2vw)}
+            .lp-section .lp-head h2{font-size:min(2.5rem,11.2vw)}
             .lp-hero.cine::after{background:linear-gradient(180deg,rgba(5,5,5,.55) 0%,rgba(5,5,5,.35) 30%,rgba(5,5,5,.82) 64%,#050505 100%)}
             .lp-rows li{grid-template-columns:40px minmax(0,1fr);gap:6px 12px}
             .lp-gallery-foot{display:block}
@@ -689,6 +718,8 @@ footer{display: flex; justify-content: space-between; align-items: center; paddi
 @media (max-width: 430px){.site-footer.footer-editorial .footer-editorial-bottom{margin-top: -22px !important;}}
 /* Sütunlar uzayınca son satırın çizgisi alt çizgiye binmesin */
 html body .site-footer.footer-editorial .footer-editorial-top{margin-bottom:44px}
+/* Yazı %200 büyütüldüğünde dar ekranda marka adı taşmasın */
+@media (max-width:768px){.footer-editorial-brand h2{font-size:min(3.15rem,17vw)}}
     </style>
 
     <style id="copy-guard">html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img,svg,video,canvas{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}</style>
@@ -700,12 +731,43 @@ html body .site-footer.footer-editorial .footer-editorial-top{margin-bottom:44px
     <header class="lp-nav">
         <div class="rail">
             <a class="lp-logo" href="/" aria-label="BG Studio Architecture ana sayfa">BG STUDIO</a>
-            <nav class="lp-menu" id="lpMenu" aria-label="Ana menü"><a href="/">Ana Sayfa</a><a href="/#projects">Projeler</a><a href="/kusadasi-mimar/#hizmetler-baslik">Hizmetler</a><a href="/kusadasi-mimar/">Kuşadası Mimar</a><a href="/rehber/" aria-current="page">Rehber</a></nav>
+            <nav class="lp-menu" id="lpMenu" aria-label="Ana menü"><a href="/#projects">Projeler</a><a href="/kusadasi-mimar/#hizmetler-baslik">Hizmetler</a><a href="/#process">Süreç</a><a href="/#about">Stüdyo</a><a href="/kusadasi-mimar/">Kuşadası Mimar</a><a href="/rehber/" aria-current="page">Rehber</a><a href="/#contact">İletişim</a></nav>
             <a class="lp-nav-cta" href="https://wa.me/905302466903?text=Merhaba%2C%20Ku%C5%9Fadas%C4%B1%27nda%20tadilat%20takvimi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">Teklif Al</a>
-            <button type="button" class="lp-menu-toggle" aria-label="Menüyü aç veya kapat" aria-controls="lpMenu" aria-expanded="false">☰</button>
+            <button type="button" class="lp-menu-toggle" aria-label="Menüyü aç veya kapat" aria-controls="lpMenu" aria-expanded="false"><span class="menu-bars" aria-hidden="true"></span></button>
         </div>
     </header>
-    <script>(function(){var b=document.querySelector('.lp-menu-toggle'),m=document.getElementById('lpMenu');if(!b||!m)return;function set(o){m.classList.toggle('is-open',o);b.setAttribute('aria-expanded',String(o))}b.addEventListener('click',function(){set(!m.classList.contains('is-open'))});m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});document.addEventListener('click',function(e){if(!e.target.closest('.lp-nav'))set(false)})})();</script>
+    <script>
+        // Mobile menu: the page behind holds still; Escape or a tap outside closes it.
+        (function () {
+            var button = document.querySelector('.lp-menu-toggle'), menu = document.getElementById('lpMenu');
+            if (!button || !menu) return;
+            var backdrop = document.createElement('div');
+            backdrop.className = 'menu-backdrop';
+            document.querySelector('.lp-nav').before(backdrop);
+            function isOpen() { return menu.classList.contains('is-open'); }
+            function set(open) {
+                menu.classList.toggle('is-open', open);
+                backdrop.classList.toggle('is-open', open);
+                button.setAttribute('aria-expanded', String(open));
+            }
+            function hold(event) {
+                if (!isOpen() || getComputedStyle(button).display === 'none') return;
+                // On short screens the menu itself may scroll.
+                if (menu.contains(event.target) && menu.scrollHeight > menu.clientHeight) return;
+                if (event.cancelable) event.preventDefault();
+            }
+            [backdrop, document.querySelector('.lp-nav')].forEach(function (el) {
+                el.addEventListener('wheel', hold, { passive: false });
+                el.addEventListener('touchmove', hold, { passive: false });
+            });
+            button.addEventListener('click', function () { set(!isOpen()); });
+            menu.addEventListener('click', function (event) { if (event.target.closest('a')) set(false); });
+            backdrop.addEventListener('click', function () { set(false); });
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && isOpen()) { set(false); button.focus(); }
+            });
+        })();
+    </script>
 
     <main>
         <section class="lp-hero cine short">
@@ -721,7 +783,7 @@ html body .site-footer.footer-editorial .footer-editorial-top{margin-bottom:44px
                         <a class="lp-btn lp-btn-primary" href="https://wa.me/905302466903?text=Merhaba%2C%20Ku%C5%9Fadas%C4%B1%27nda%20tadilat%20takvimi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">WhatsApp'tan yazın</a>
                         <a class="lp-btn" href="#tarih">Yazıyı okuyun</a>
                     </div>
-                    <p class="lp-byline"><strong>Mimar Berkant Gökbel</strong> · 3 dakikalık okuma · Güncelleme: <time datetime="2026-12-23">23.12.2026</time></p>
+                    <p class="lp-byline"><strong>Mimar Berkant Gökbel</strong> · 3 dakikalık okuma · Güncelleme: <time datetime="2026-12-24">24.12.2026</time></p>
                 </div>
                 <p class="lp-hero-meta"><b>Rehber</b><span>Kuşadası · Aydın</span><span>3 dakikalık okuma</span></p>
             </div>
@@ -844,14 +906,14 @@ html body .site-footer.footer-editorial .footer-editorial-top{margin-bottom:44px
 
                 <div class="footer-editorial-nav" role="navigation" aria-label="Alt menü">
                     <span class="footer-editorial-label">SAYFALAR</span>
-                    <a href="/#projects">Projeler <i>01</i></a>
-                    <a href="/#services">Hizmetler <i>02</i></a>
-                    <a href="/#process">Süreç <i>03</i></a>
-                    <a href="/#about">Stüdyo <i>04</i></a>
-                    <a href="/#contact">İletişim <i>05</i></a>
-                    <a href="/kusadasi-mimar/">Kuşadası Mimar <i>06</i></a>
-                    <a href="/rehber/">Rehber <i>07</i></a>
-                    <a href="/hizmetler/kusadasi-ev-tadilati/">Ev Tadilatı <i>08</i></a>
+                    <a href="/#projects">Projeler</a>
+                    <a href="/#services">Hizmetler</a>
+                    <a href="/#process">Süreç</a>
+                    <a href="/#about">Stüdyo</a>
+                    <a href="/#contact">İletişim</a>
+                    <a href="/kusadasi-mimar/">Kuşadası Mimar</a>
+                    <a href="/rehber/">Rehber</a>
+                    <a href="/hizmetler/kusadasi-ev-tadilati/">Ev Tadilatı</a>
                 </div>
 
                 <div class="footer-editorial-social">
@@ -888,7 +950,7 @@ html body .site-footer.footer-editorial .footer-editorial-top{margin-bottom:44px
                 <div>
                     <span>© 2026 BG STUDIO</span>
                     <span>TÜM HAKLARI SAKLIDIR</span>
-                    <span class="site-updated"><span>SON GÜNCELLEME</span> <time datetime="2026-12-23">23.12.2026</time></span>
+                    <span class="site-updated"><span>SON GÜNCELLEME</span> <time datetime="2026-12-24">24.12.2026</time></span>
                 </div>
             </div>
 
@@ -1024,12 +1086,15 @@ html body .site-footer.footer-editorial .footer-editorial-top{margin-bottom:44px
         (function () {
             var top = document.querySelector('.back-to-top');
             if (!top) return;
-            var root = document.documentElement, ticking = false;
+            var root = document.documentElement, ticking = false, lastY = window.scrollY, goingUp = false;
             function sync() {
                 ticking = false;
                 var max = Math.max(1, root.scrollHeight - window.innerHeight);
                 top.style.setProperty('--page-progress', Math.max(0, Math.min(1, window.scrollY / max)).toFixed(4));
-                top.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.9);
+                var y = window.scrollY;
+                if (Math.abs(y - lastY) > 6) { goingUp = y < lastY; lastY = y; }
+                // Without a wide side margin the button would sit on the text: show it only on the way back up.
+                top.classList.toggle('is-visible', y > window.innerHeight * 0.9 && (goingUp || window.innerWidth > 1360));
             }
             window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
             window.addEventListener('resize', sync);

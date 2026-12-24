@@ -25,6 +25,7 @@ BASE_CSS = between("    <style>\n", "    </style>\n") + "    </style>\n"
 COPY_GUARD = between('    <style id="copy-guard">', "</head>")
 WIDGETS = between('    <div class="whatsapp-widget', "    <script>\n        // Scroll reveal")
 BACK_TOP = between("    <script>\n        // Back-to-top", "    <script>\n        // Google Analytics")
+MENU_JS = between("    <script>\n        // Mobile menu", "\n\n    <main>")
 CSP = between('    <meta http-equiv="Content-Security-Policy"', "\n    <title>")
 ANALYTICS = between("    <script>\n        // Google Analytics", "</body>")
 
@@ -65,7 +66,10 @@ EXTRA_CSS = """    <style>
         .js .lp-photo img{animation:lpKen 2.6s cubic-bezier(.22,1,.36,1) both}
         @keyframes lpKen{from{opacity:.25;transform:scale(1.14)}to{opacity:1;transform:scale(1)}}
         .lp-hero.cine .rail{position:relative}
-        .lp-copy{max-width:900px}
+        .lp-copy{position:relative;isolation:isolate;max-width:900px}
+        /* Soft dark field behind the copy, so small type stays readable on bright photos. */
+        .lp-copy::before{content:"";position:absolute;inset:-90px -40px -40px;z-index:-1;background:linear-gradient(180deg,transparent,rgba(5,5,5,.66) 84px,rgba(5,5,5,.66));-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent);pointer-events:none}
+        @media (max-width:900px){.lp-copy::before{inset:-90px -20px -60px;-webkit-mask-image:none;mask-image:none}}
         .lp-hero.cine .lp-crumbs{padding-bottom:30px}
         .lp-hero.cine h1{font-size:clamp(2.7rem,7.4vw,6.6rem);line-height:.92;letter-spacing:-.04em;text-wrap:balance}
         .lp-hero.cine h1 em{margin-top:12px;font-size:.74em;line-height:1.02}
@@ -218,11 +222,15 @@ EXTRA_CSS = """    <style>
             .lp-article{grid-template-columns:1fr;gap:28px;padding-top:56px}
             .lp-toc{position:static;padding:18px 20px;border:1px solid var(--line)}
             .lp-toc ol{border-left:0}
-            .lp-toc a{padding:6px 0;border-left:0;margin-left:0}
+            .lp-toc a{padding:12px 0;border-left:0;margin-left:0}
         }
         @media (max-width:640px){
             .lp-section{padding:76px 0}
             .lp-hero.cine{padding-top:108px;padding-bottom:56px}
+            /* Long words (görselleştirme) must fit at 320px and with text enlarged to 200%. */
+            .lp-hero.cine h1{font-size:min(2.7rem,11.2vw)}
+            .lp-contact h2{font-size:min(2.6rem,11.2vw)}
+            .lp-section .lp-head h2{font-size:min(2.5rem,11.2vw)}
             .lp-hero.cine::after{background:linear-gradient(180deg,rgba(5,5,5,.55) 0%,rgba(5,5,5,.35) 30%,rgba(5,5,5,.82) 64%,#050505 100%)}
             .lp-rows li{grid-template-columns:40px minmax(0,1fr);gap:6px 12px}
             .lp-gallery-foot{display:block}
@@ -402,7 +410,8 @@ def crumbs_html(items):
     return '                <nav class="lp-crumbs" aria-label="Sayfa konumu">\n                    ' + " / ".join(parts) + "\n                </nav>\n"
 
 def nav(msg, current=""):
-    links = [("Ana Sayfa", "/"), ("Projeler", "/#projects"), ("Hizmetler", "/kusadasi-mimar/#hizmetler-baslik"), ("Kuşadası Mimar", "/kusadasi-mimar/"), ("Rehber", "/rehber/")]
+    # Same order as the home page menu; the logo leads home.
+    links = [("Projeler", "/#projects"), ("Hizmetler", "/kusadasi-mimar/#hizmetler-baslik"), ("Süreç", "/#process"), ("Stüdyo", "/#about"), ("Kuşadası Mimar", "/kusadasi-mimar/"), ("Rehber", "/rehber/"), ("İletişim", "/#contact")]
     menu = "".join(f'<a href="{u}"{" aria-current=\"page\"" if n == current else ""}>{n}</a>' for n, u in links)
     return f"""<body>
     <div class="lp-progress" aria-hidden="true"></div>
@@ -411,10 +420,10 @@ def nav(msg, current=""):
             <a class="lp-logo" href="/" aria-label="BG Studio Architecture ana sayfa">BG STUDIO</a>
             <nav class="lp-menu" id="lpMenu" aria-label="Ana menü">{menu}</nav>
             <a class="lp-nav-cta" href="{esc(wa_link(msg))}" target="_blank" rel="noopener noreferrer">Teklif Al</a>
-            <button type="button" class="lp-menu-toggle" aria-label="Menüyü aç veya kapat" aria-controls="lpMenu" aria-expanded="false">☰</button>
+            <button type="button" class="lp-menu-toggle" aria-label="Menüyü aç veya kapat" aria-controls="lpMenu" aria-expanded="false"><span class="menu-bars" aria-hidden="true"></span></button>
         </div>
     </header>
-    <script>(function(){{var b=document.querySelector('.lp-menu-toggle'),m=document.getElementById('lpMenu');if(!b||!m)return;function set(o){{m.classList.toggle('is-open',o);b.setAttribute('aria-expanded',String(o))}}b.addEventListener('click',function(){{set(!m.classList.contains('is-open'))}});m.addEventListener('click',function(e){{if(e.target.closest('a'))set(false)}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')set(false)}});document.addEventListener('click',function(e){{if(!e.target.closest('.lp-nav'))set(false)}})}})();</script>
+{MENU_JS}
 
     <main>
 """

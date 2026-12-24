@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Content for the service and guide pages built by sayfa_uret.py."""
 
-UPDATED = "2026-12-23"
-UPDATED_TR = "23.12.2026"
+UPDATED = "2026-12-24"
+UPDATED_TR = "24.12.2026"
 
 VILLA = "/hizmetler/kusadasi-villa-projesi/"
 IC = "/hizmetler/kusadasi-ic-mimarlik/"

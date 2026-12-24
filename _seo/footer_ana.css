@@ -78,3 +78,5 @@ footer{display: flex; justify-content: space-between; align-items: center; paddi
 @media (max-width: 430px){.site-footer.footer-editorial .footer-editorial-bottom{margin-top: -22px !important;}}
 /* Sütunlar uzayınca son satırın çizgisi alt çizgiye binmesin */
 html body .site-footer.footer-editorial .footer-editorial-top{margin-bottom:44px}
+/* Yazı %200 büyütüldüğünde dar ekranda marka adı taşmasın */
+@media (max-width:768px){.footer-editorial-brand h2{font-size:min(3.15rem,17vw)}}
