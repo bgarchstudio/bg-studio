@@ -776,6 +776,19 @@ html body .site-footer.footer-editorial .footer-editorial-top{margin-bottom:44px
             window.addEventListener('pageshow', function (e) { if (e.persisted && saved() !== lang) set(saved()); });
         })();
     </script>
+<script id="kaydirma-durdur">
+/* Kendiliğinden kayma (bağlantı, başa dön, adresteki #bölüm) ziyaretçi araya girdiği an durur */
+(function(w,d){var L=location,ilk=L.hash,suruyor=!!ilk,z;
+function sure(ms){clearTimeout(z);z=setTimeout(function(){suruyor=false},ms)}
+w.bgKayma=function(){suruyor=true;sure(1500)};w.bgGirdi=0;
+function dur(){w.bgGirdi=performance.now();if(!suruyor)return;suruyor=false;clearTimeout(z);
+if(ilk&&d.readyState!=='complete'&&L.hash===ilk){var h=ilk;history.replaceState(history.state,'',L.pathname+L.search);w.addEventListener('load',function(){setTimeout(function(){if(!L.hash)history.replaceState(history.state,'',L.pathname+L.search+h)},300)},{once:true})}
+ilk='';w.scrollTo({top:w.scrollY,behavior:'instant'})}
+['wheel','touchstart','pointerdown','keydown'].forEach(function(t){w.addEventListener(t,dur,{capture:true,passive:true})});
+w.addEventListener('scroll',function(){if(suruyor&&!ilk)sure(250)},{passive:true});
+w.addEventListener('load',function(){if(ilk)setTimeout(function(){ilk='';if(suruyor)sure(250)},1500)});
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="#"]');if(a&&a.hash&&a.pathname===L.pathname)w.bgKayma()},true)})(window,document);
+</script>
 </head>
 <body>
     <div class="lp-progress" aria-hidden="true"></div>
@@ -1143,6 +1156,7 @@ html body .site-footer.footer-editorial .footer-editorial-top{margin-bottom:44px
             }
             top.addEventListener('click', function () {
                 var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                window.bgKayma();
                 window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
             });
             requestAnimationFrame(sync);
