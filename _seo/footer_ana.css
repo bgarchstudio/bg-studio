@@ -7,7 +7,7 @@
 .footer-editorial-nav a,.footer-editorial-social a{min-height: 43px; display: flex; align-items: center; justify-content: space-between; gap: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.106); color: rgba(255, 255, 255, 0.68); text-decoration: none; font-family: "Space Grotesk", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 1.05px; text-transform: uppercase; transition: color 0.28s, padding 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s;}
 .footer-editorial-nav a:first-of-type,.footer-editorial-social a:first-of-type{border-top: 1px solid rgba(255, 255, 255, 0.106);}
 .footer-editorial-nav a i,.footer-editorial-social a span{color: rgba(198, 168, 124, 0.63); font-size: 12px; font-style: normal;}
-.footer-editorial-nav a:hover,.footer-editorial-social a:hover{padding-left: 7px; color: rgb(255, 255, 255); border-color: rgba(198, 168, 124, 0.72);}
+@media (hover:hover) and (pointer:fine){.footer-editorial-nav a:hover,.footer-editorial-social a:hover{padding-left: 7px; color: rgb(255, 255, 255); border-color: rgba(198, 168, 124, 0.72);}}
 @media (hover: none), (pointer: coarse){.footer-editorial-nav a:hover,.footer-editorial-social a:hover{padding-left: 0px;}}
 .footer-editorial-social a[href*="wa.me"]{color: rgba(255, 255, 255, 0.72);}
 .footer-editorial-social a[href*="wa.me"] span{color: rgb(198, 168, 124);}

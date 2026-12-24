@@ -51,9 +51,7 @@ EXTRA_CSS = """    <style>
         /* ===== Same visual language as the main site: cinematic photo hero,
            caps + gold italic headings, numbered editorial rows, gold rules. ===== */
 
-        /* Header: clear over the hero, solid once the page moves; thin gold progress line. */
-        .lp-nav{background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background-color .45s ease,border-color .45s ease}
-        .lp-nav.is-scrolled{background:rgba(5,5,5,.9);border-bottom-color:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+        /* Thin gold progress line. */
         .lp-progress{position:fixed;top:0;left:0;right:0;z-index:60;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-soft));transform:scaleX(0);transform-origin:left;pointer-events:none}
 
         /* Hero: the project photo fills the screen, the title sits low on the left. */
@@ -312,8 +310,8 @@ SCRIPT = """    <script>
                     document.querySelectorAll('.lp-prose h2[id]').forEach(function (h) { spy.observe(h); });
                 }
 
-                // One rAF per scroll: header state, progress line, parallax.
-                var nav = document.querySelector('.lp-nav'), bar = document.querySelector('.lp-progress');
+                // One rAF per scroll: progress line, parallax.
+                var bar = document.querySelector('.lp-progress');
                 var photo = document.querySelector('.lp-photo'), film = document.querySelector('.lp-film-media');
                 var ticking = false;
                 function frame() {
@@ -321,7 +319,6 @@ SCRIPT = """    <script>
                     var y = window.scrollY, vh = window.innerHeight;
                     var max = Math.max(1, root.scrollHeight - vh);
                     if (bar) bar.style.transform = 'scaleX(' + Math.min(1, y / max).toFixed(4) + ')';
-                    if (nav) nav.classList.toggle('is-scrolled', y > 40);
                     if (reduce) return;
                     if (photo && y < vh * 1.3) photo.style.transform = 'translate3d(0,' + (y * 0.2).toFixed(1) + 'px,0)';
                     if (film) {
@@ -409,17 +406,16 @@ def crumbs_html(items):
     parts = [f'<a href="{u}"{" lang=\"en\"" if u == "/" else ""}>{esc(n)}</a>' for n, u in items[:-1]] + [f"<span>{esc(items[-1][0])}</span>"]
     return '                <nav class="lp-crumbs" aria-label="Sayfa konumu">\n                    ' + " / ".join(parts) + "\n                </nav>\n"
 
-def nav(msg, current=""):
+def nav(current, exact=False):
     # Same order as the home page menu; the logo leads home.
-    links = [("Projeler", "/#projects"), ("Hizmetler", "/kusadasi-mimar/#hizmetler-baslik"), ("Süreç", "/#process"), ("Stüdyo", "/#about"), ("Kuşadası Mimar", "/kusadasi-mimar/"), ("Rehber", "/rehber/"), ("İletişim", "/#contact")]
-    menu = "".join(f'<a href="{u}"{" aria-current=\"page\"" if n == current else ""}>{n}</a>' for n, u in links)
+    links = [("Projeler", "/#projects"), ("Hizmetler", "/#services"), ("Süreç", "/#process"), ("Stüdyo", "/#about"), ("Rehber", "/rehber/"), ("İletişim", "/#contact")]
+    menu = "".join(f'<a href="{u}"{" aria-current=\"" + ("page" if exact else "true") + "\"" if n == current else ""}>{n}</a>' for n, u in links)
     return f"""<body>
     <div class="lp-progress" aria-hidden="true"></div>
     <header class="lp-nav">
         <div class="rail">
             <a class="lp-logo" href="/" aria-label="BG Studio Architecture ana sayfa">BG STUDIO</a>
             <nav class="lp-menu" id="lpMenu" aria-label="Ana menü">{menu}</nav>
-            <a class="lp-nav-cta" href="{esc(wa_link(msg))}" target="_blank" rel="noopener noreferrer">Teklif Al</a>
             <button type="button" class="lp-menu-toggle" aria-label="Menüyü aç veya kapat" aria-controls="lpMenu" aria-expanded="false"><span class="menu-bars" aria-hidden="true"></span></button>
         </div>
     </header>
@@ -583,7 +579,7 @@ def build_service(p, idx):
     body += section("calismalar-baslik", "03", c, "Seçili", "çalışmalar", work(p["work"]))
     body += section("sss-baslik", "04", c, "Sorular", "sık sorulanlar", faq(p["faq"]))
     body += section("ilgili-baslik", "05", c, "Devamı", "ilgili sayfalar", related(p["related"]))
-    write(p["path"], head(p, ld) + nav(p["wa"], "") + body + contact(p) + tail())
+    write(p["path"], head(p, ld) + nav("Hizmetler") + body + contact(p) + tail())
 
 def build_guide(p):
     items = [("BG Studio Architecture", "/"), ("Rehber", "/rehber/"), (p["crumb"], p["path"])]
@@ -617,7 +613,7 @@ def build_guide(p):
         body += section("sss-baslik", "01", p["crumb"], "Sorular", "sık sorulanlar", faq(p["faq"]))
         n = "02"
     body += section("ilgili-baslik", n, p["crumb"], "Devamı", "ilgili sayfalar", related(p["related"]))
-    write(p["path"], head(p, ld) + nav(p["wa"], "Rehber") + body + contact(p) + tail())
+    write(p["path"], head(p, ld) + nav("Rehber", p["path"] == "/rehber/") + body + contact(p) + tail())
 
 def build_region(p):
     """Bölge sayfası: rehber düzeni, hizmet ve bölge şeması."""
@@ -649,7 +645,7 @@ def build_region(p):
     others = [(r["crumb"], r["path"], r["h1_em"][:1].upper() + r["h1_em"][1:]) for r in REGIONS if r is not p]
     body += section("ilgili-baslik", "02", p["crumb"], "Devamı", "ilgili sayfalar", related(p["related"]))
     body += section("bolge-baslik", "03", p["crumb"], "Bölgeler", "çevredeki diğer yerler", related(others))
-    write(p["path"], head(p, ld) + nav(p["wa"], "") + body + contact(p) + tail())
+    write(p["path"], head(p, ld) + nav("Hizmetler") + body + contact(p) + tail())
 
 def build_hub(p):
     items = [("BG Studio Architecture", "/"), ("Rehber", "/rehber/")]
@@ -664,7 +660,7 @@ def build_hub(p):
                     cards([(g["headline"], g["path"], g["description"], g["image"], g["image_alt"]) for g in GUIDES]), p["intro"])
     body += section("hizmet-baslik", "02", "Rehber", "Hizmetler", "Kuşadası'nda neler yapıyoruz",
                     related([(s["crumb"], s["path"], s["card"]) for s in SERVICES]))
-    write(p["path"], head(p, ld) + nav(p["wa"], "Rehber") + body + contact(p) + tail())
+    write(p["path"], head(p, ld) + nav("Rehber", p["path"] == "/rehber/") + body + contact(p) + tail())
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
