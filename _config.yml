@@ -2,3 +2,7 @@
 exclude:
   - tools
   - pages-redeploy.txt
+  # Eski proje arşivi ve kullanılmayan eski tanıtım filmi: depoda durur, sitede açılmaz
+  - "ESKİ PROJE VİTRİNİ"
+  - vizyon.mp4
+  - vizyon-poster.webp
