@@ -1,7 +1,7 @@
 """bgstudio.com.tr SEO senkron aracı.
 
-SITE_UPDATED sitenin son güncellendiği gündür: alt bilgideki "Son güncelleme" ile
-llms.txt'e yazılır. Her sayfanın kendi tarihi _seo/tarihler.json'dadır: sayfanın
+SITE_UPDATED sitenin son güncellendiği gündür: bütün sayfaların alt bilgisindeki
+"Son güncelleme" ve "© yıl" ile llms.txt'e yazılır. Her sayfanın kendi tarihi _seo/tarihler.json'dadır: sayfanın
 başlığı, açıklaması veya <main> metni değişince SITE_UPDATED'a ilerler, değişmezse
 olduğu gibi kalır. Sayfa tarihi sitemap.xml <lastmod>, şemadaki dateModified ve
 rehberlerdeki "Güncelleme" satırına yazılır. (Tasarım ya da kod değişikliği tarihi ilerletmez.)
@@ -104,6 +104,14 @@ LD_RE = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re
 TIME_RE = re.compile(r'(<span class="site-updated">.*?<time datetime=")[^"]*(">)[^<]*(</time>)', re.S)
 
 
+def footer_dates(src, path):
+    """Alt bilgi her sayfada aynı: "© yıl" ve "Son güncelleme" SITE_UPDATED'dan gelir."""
+    out, n = TIME_RE.subn(lambda m: m.group(1) + SITE_UPDATED + m.group(2) + tr_date(SITE_UPDATED) + m.group(3), src)
+    if n != 1:
+        raise SystemExit(f"{path}: 'site-updated' <time> bulunamadı ({n})")
+    return re.sub(r"© \d{4}", "© " + SITE_UPDATED[:4], out)
+
+
 def tr_date(iso):
     y, m, d = iso.split("-")
     return f"{d}.{m}.{y}"
@@ -193,10 +201,7 @@ def sync_page(path):
     out = LD_RE.sub(repl, src, count=1)
     if compact:
         out = sync_i18n_meta(out)
-    out, n = TIME_RE.subn(lambda m: m.group(1) + SITE_UPDATED + m.group(2) + tr_date(SITE_UPDATED) + m.group(3), out)
-    if n != 1:
-        raise SystemExit(f"{path}: 'site-updated' <time> bulunamadı ({n})")
-    return p, src, out
+    return p, src, footer_dates(out, path)
 
 
 def sync_generated(path):
@@ -206,7 +211,13 @@ def sync_generated(path):
     day = DATES[path]["tarih"]
     out = re.sub(r'("dateModified": ")[^"]*(")', r"\g<1>" + day + r"\g<2>", src)
     out = re.sub(r'(Güncelleme: <time datetime=")[^"]*(">)[^<]*(</time>)', r"\g<1>" + day + r"\g<2>" + tr_date(day) + r"\g<3>", out)
-    return p, src, out
+    return p, src, footer_dates(out, path)
+
+
+def sync_404():
+    p = ROOT / "404.html"
+    src = io.open(p, encoding="utf-8", newline="").read()
+    return p, src, footer_dates(src, "404.html")
 
 
 def page_images(path):
@@ -253,7 +264,7 @@ def sync_llms():
 def main():
     check = "--check" in sys.argv
     DATES.update(page_dates())
-    changes = [sync_page(p) for p in PAGES] + [sync_generated(p) for p in GENERATED + UNLISTED] + [sync_llms()]
+    changes = [sync_page(p) for p in PAGES] + [sync_generated(p) for p in GENERATED + UNLISTED] + [sync_404(), sync_llms()]
     old_dates = io.open(DATES_FILE, encoding="utf-8", newline="").read() if DATES_FILE.exists() else ""
     changes.append((DATES_FILE, old_dates, json.dumps(DATES, ensure_ascii=False, indent=1) + "\n"))
     sm = ROOT / "sitemap.xml"

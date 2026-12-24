@@ -3209,7 +3209,11 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
         });
 
         let resizeCleanupTimer = null;
+        let lastWidth = window.innerWidth;
         window.addEventListener('resize', function () {
+            // Telefonda adres çubuğu açılıp kapanınca yalnız yükseklik değişir; kart görselleri dönmeye devam eder
+            if (window.innerWidth === lastWidth) return;
+            lastWidth = window.innerWidth;
             clearTimeout(resizeCleanupTimer);
             resizeCleanupTimer = setTimeout(() => {
                 window.requestAnimationFrame(() => {
@@ -3269,7 +3273,7 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
 
             if (!isSuccess) {
                 const wa = document.createElement('a');
-                const mesaj = (document.getElementById('projeMesaji')?.value || '').trim().slice(0, 1200);
+                const mesaj = (document.getElementById('projeMesaji')?.value || '').trim().slice(0, 1200).replace(/[\uD800-\uDBFF]$/, ''); // ikiye bölünen emojinin yarısı atılır
                 wa.href = 'https://wa.me/905302466903?text=' + encodeURIComponent(cevir('Merhaba, sitenizdeki formu gönderemedim. Projem hakkında bilgi almak istiyorum.', 'Hello, I could not send the form on your website. I would like information about my project.') + (mesaj ? '\n\n' + mesaj : ''));
                 wa.target = '_blank';
                 wa.rel = 'noopener noreferrer';
@@ -3289,7 +3293,8 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
 
         /* Telefon nasıl yazılırsa yazılsın doğru WhatsApp numarasına çevrilir:
            05302466903, 5302466903, +90 (0530) 246 69 03, 0090 530..., wa.me bağlantısı -> 905302466903.
-           Yabancı numara + ya da 00 ile yazılır ve olduğu gibi kalır. Eksik/fazla haneliyse '' döner. */
+           Yabancı numara + ya da 00 ile yazılır ve olduğu gibi kalır. Eksik/fazla haneliyse '' döner:
+           90 ile başlayan her zaman Türkiye numarasıdır, 5 ile başlayan 10 haneden uzun yazı yabancı sayılmaz. */
         function numara(yazi) {
             let s = String(yazi || '').trim();
             const bag = /(?:wa\.me\/|whatsapp\.com\/send\/?\?(?:[^#]*&)?phone=)(?:\+|%2B)?([\d\s-]+)/i.exec(s);
@@ -3299,10 +3304,10 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
             const ulke = s.startsWith('+') || r.startsWith('00');
             r = r.replace(/^00/, '');
             const tr = (x) => { const y = x.replace(/^0+/, ''); return /^[2-5]\d{9}$/.test(y) || /^850\d{7}$/.test(y) ? '90' + y : ''; };
-            if (r.startsWith('90') && r.length >= 12) return tr(r.slice(2));
+            if (r.startsWith('90')) return tr(r.slice(2));
             if (/^5\d{9}$/.test(r)) return '90' + r;
             if (ulke && !/^0/.test(r)) return r.length >= 8 && r.length <= 15 ? r : '';
-            return tr(r) || (/^[1-9]\d{10,14}$/.test(r) ? r : '');
+            return tr(r) || (/^[1-46-9]\d{10,14}$/.test(r) ? r : '');
         }
 
         function numaraYaz(yazi) {
@@ -3352,6 +3357,13 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
             });
             contactForm.addEventListener('submit', async function (event) {
                 event.preventDefault();
+                // Yalnız boşluk yazılmış zorunlu alan boş sayılır; uyarıyı tarayıcı gösterir
+                const blank = [...contactForm.querySelectorAll('[required]')].find((field) => !field.value.trim());
+                if (blank) {
+                    blank.value = '';
+                    blank.reportValidity();
+                    return;
+                }
                 if (!checkPhone()) {
                     phoneField.reportValidity();
                     return;
@@ -3359,12 +3371,22 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
 
                 const submitButton = contactForm.querySelector('button[type="submit"]');
                 const submitLabel = submitButton && submitButton.querySelector('[data-contact-tr]');
+                const labelTexts = submitLabel && { ...submitLabel.dataset };
+                // Yazı data-* üzerinden değişir: gönderirken dil değişirse form çevirisi onu bozmaz
+                const setSubmitLabel = (texts) => {
+                    Object.assign(submitLabel.dataset, texts);
+                    submitLabel.textContent = cevir(texts.contactTr, texts.contactEn);
+                };
 
                 hideFormToast();
                 if (submitButton) {
                     submitButton.disabled = true;
-                    submitLabel.textContent = cevir('GÖNDERİLİYOR...', 'SENDING...');
+                    setSubmitLabel({ contactTr: 'GÖNDERİLİYOR...', contactEn: 'SENDING...' });
                 }
+
+                // Form hizmeti 20 saniyede yanıt vermezse beklenmez; uyarı ve WhatsApp bağlantısı çıkar
+                const abort = new AbortController();
+                const abortTimer = setTimeout(() => abort.abort(), 20000);
 
                 try {
                     const formData = new FormData(contactForm);
@@ -3373,12 +3395,13 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
                     const response = await fetch(contactForm.action, {
                         method: 'POST',
                         body: formData,
+                        signal: abort.signal,
                         headers: {
                             'Accept': 'application/json'
                         }
                     });
 
-                    const result = await response.json().catch(() => ({}));
+                    const result = await response.json().catch((error) => { if (abort.signal.aborted) throw error; return {}; });
 
                     if (response.ok && result.success === true) {
                         contactForm.reset();
@@ -3390,9 +3413,10 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
                 } catch (error) {
                     showFormToast('baglanti');
                 } finally {
+                    clearTimeout(abortTimer);
                     if (submitButton) {
                         submitButton.disabled = false;
-                        submitLabel.textContent = cevir(submitLabel.dataset.contactTr, submitLabel.dataset.contactEn);
+                        setSubmitLabel(labelTexts);
                     }
                 }
             });
@@ -3453,7 +3477,7 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
 
                 const mobileWhatsappButton = document.querySelector('.mobile-contact-bar button.mobile-contact-item');
                 if (mobileWhatsappButton) {
-                    mobileWhatsappButton.setAttribute('aria-label', 'WhatsApp chat penceresini kapat');
+                    mobileWhatsappButton.setAttribute('aria-label', cevir('WhatsApp chat penceresini kapat', 'Close WhatsApp chat'));
                     mobileWhatsappButton.setAttribute('aria-pressed', 'true');
                 }
 
@@ -3481,7 +3505,7 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
 
             const mobileWhatsappButton = document.querySelector('.mobile-contact-bar button.mobile-contact-item');
             if (mobileWhatsappButton) {
-                mobileWhatsappButton.setAttribute('aria-label', 'WhatsApp chat penceresini aç');
+                mobileWhatsappButton.setAttribute('aria-label', cevir('WhatsApp chat penceresini aç', 'Open WhatsApp chat'));
                 mobileWhatsappButton.setAttribute('aria-pressed', 'false');
             }
         }
@@ -9138,9 +9162,14 @@ window.addEventListener('pageshow',e=>{if(!e.persisted)return;let l=null;try{l=l
             // Mesajda eski bir özet varsa yenisiyle değişir, yoksa özet başa eklenir; ziyaretçinin kendi yazdığı kalır
             const current = contactMessage.value;
             const markerIndex = Math.max(current.indexOf(oldTrMarker), current.indexOf(oldEnMarker));
-            const separatorIndex = markerIndex >= 0 ? current.indexOf('\n\n', markerIndex) : -1;
             const before = markerIndex > 0 ? current.slice(0, markerIndex) : '';
-            const own = markerIndex < 0 ? current.trim() : separatorIndex >= 0 ? current.slice(separatorIndex + 2) : '';
+            // Eski özetten yalnız kendi satırları (başlık ve etiketler, her biri bir kez) çıkar
+            const labels = ['Yapı durumu:', 'İhtiyaç:', '3D görselleştirme:', 'Yaklaşık alan:', 'Önerilen kapsam:',
+                'Project status:', 'Need:', '3D visualization:', 'Approximate area:', 'Recommended scope:'];
+            const own = markerIndex < 0 ? current.trim() : current.slice(markerIndex).split('\n').slice(1).filter((line) => {
+                const i = labels.findIndex((label) => line.startsWith(label));
+                return i < 0 || !labels.splice(i, 1);
+            }).join('\n').replace(/^\n+/, '');
             contactMessage.value = before + summary + '\n\n' + own;
         }
 
@@ -9358,8 +9387,9 @@ window.addEventListener('pageshow',e=>{if(!e.persisted)return;let l=null;try{l=l
         cancelCorrection();
         const behavior = reduceMotion.matches ? 'auto' : 'smooth';
         window.bgKayma();
-        window.scrollTo({top, behavior});
+        // Önce adres: tarayıcı geri tuşu için kaydırmadan önceki yeri saklar
         if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+        window.scrollTo({top, behavior});
 
         correction = window.setTimeout(() => {
             correction = 0;

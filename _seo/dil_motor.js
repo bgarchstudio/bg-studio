@@ -5,7 +5,7 @@
     var M = /*SOZLUK*/{};
     var d = document, root = d.documentElement, log = null;
     var INLINE = /^(A|B|STRONG|EM|I|SPAN|SMALL|BR|SUP|SUB|ABBR|TIME|MARK)$/, SKIP = /^(SCRIPT|STYLE|SVG|NOSCRIPT|VIDEO)$/i;
-    var DATE = /\d\d\.\d\d\.\d{4}/g;
+    var DATE = /© \d{4}|\d\d\.\d\d\.\d{4}/g;
     function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
     function find(s) {
         var dates = [], h = 2166136261, i;

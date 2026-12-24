@@ -4,7 +4,7 @@
 Run from the site root:  python -I _seo/ceviri.py   (sayfa_uret.py also runs it)
 Translations live in _seo/ceviri_en.json: Turkish text -> English text. Inline
 tags are numbered in document order: <1>...</1>, a line break is <2/>. Dates are
-matched by shape, so a new update date needs no new translation.
+and the © year are matched by shape, so a new update date needs no new translation.
 """
 import io, json, os, re, sys
 from html.parser import HTMLParser
@@ -15,7 +15,7 @@ INLINE = set("a b strong em i span small br sup sub abbr time mark".split())
 SKIP = {"script", "style", "svg", "noscript", "video"}
 VOID = {"br", "img", "meta", "link", "input", "wbr", "hr", "source", "col"}
 norm = lambda s: re.sub(r"\s+", " ", s).strip()
-shape = lambda s: re.sub(r"\d\d\.\d\d\.\d{4}", "¤", norm(s))
+shape = lambda s: re.sub(r"© \d{4}|\d\d\.\d\d\.\d{4}", "¤", norm(s))
 
 def key(s):
     h = 2166136261
