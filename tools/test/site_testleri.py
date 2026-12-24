@@ -341,6 +341,20 @@ class Testler(unittest.TestCase):
         with self.subTest("metin aynı, tarih eski olabilir"):
             self.assertEqual(self.kopya("2027-01-31", "2027-06-01")[2]()[0], 0)
 
+    # ---- 12: mesaj en çok 5.000 karakter ----
+    def test_12_uzun_mesaj_kesilmez_uyari_verir(self):
+        for dil, uyari in (("tr", "en fazla 5.000 karakter olabilir. Şu an 5.012"), ("en", "up to 5,000 characters. It is now 5,012")):
+            with self.subTest(dil=dil):
+                p = self.ac(dil=dil)
+                self.assertIsNone(self.gonder(p, projeMesaji="a" * 5012), "5.012 karakter gönderildi")
+                self.assertIn(uyari, p.evaluate("document.getElementById('projeMesaji').validationMessage"))
+                self.assertEqual(len(p.input_value("#projeMesaji")), 5012, "yazılan kesildi")
+                p.fill("#projeMesaji", "b" * 5000)
+                p.click(GONDER)
+                p.wait_for_timeout(350)
+                self.assertEqual(len(self.giden), 1, "kısaltılan mesaj gönderilmedi")
+                self.assertIn("b" * 5000 + "\r\n", self.giden[0])
+
     # ---- Çalışan özellikler bozulmasın ----
     def test_a_cift_tiklama_tek_istek_ve_basari_mesaji(self):
         bekleyen = []

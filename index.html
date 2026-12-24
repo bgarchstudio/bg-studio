@@ -3351,9 +3351,12 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
 
         if (contactForm) {
             const emailField = document.getElementById('emailAdresi');
-            const clearEmailError = () => emailField.setCustomValidity('');
-            emailField.addEventListener('input', clearEmailError);
-            window.addEventListener('bg:languagechange', clearEmailError);
+            const messageField = document.getElementById('projeMesaji');
+            [emailField, messageField].forEach((field) => {
+                const clearError = () => field.setCustomValidity('');
+                field.addEventListener('input', clearError);
+                window.addEventListener('bg:languagechange', clearError);
+            });
             contactForm.addEventListener('reset', () => {
                 if (phoneField && phoneError) setPhoneError('');
                 // Gizli alanlar form sıfırlanınca kendiliğinden boşalmaz; bir sonraki talebe eski Hizmet Bulucu cevapları taşınmasın
@@ -3372,6 +3375,15 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
                 if (!/\.[^\s.@]{2,}$/.test(emailField.value)) {
                     emailField.setCustomValidity(cevir('E-posta adresi eksik görünüyor. Örnek: ornek@email.com', 'This email address looks incomplete. Example: name@example.com'));
                     emailField.reportValidity();
+                    return;
+                }
+                // Uzun mesaj kesilmez: yazılan durur, kaç karakter olduğu söylenir
+                const length = messageField.value.length;
+                if (length > 5000) {
+                    messageField.setCustomValidity(cevir(
+                        `Mesaj en fazla 5.000 karakter olabilir. Şu an ${length.toLocaleString('tr-TR')} karakter.`,
+                        `Your message can be up to 5,000 characters. It is now ${length.toLocaleString('en-US')}.`));
+                    messageField.reportValidity();
                     return;
                 }
                 if (!checkPhone()) {
@@ -9181,6 +9193,7 @@ window.addEventListener('pageshow',e=>{if(!e.persisted)return;let l=null;try{l=l
                 return i < 0 || !labels.splice(i, 1);
             }).join('\n').replace(/^\n+/, '');
             contactMessage.value = before + summary + '\n\n' + own;
+            contactMessage.setCustomValidity('');
         }
 
         if (contactForm) {
