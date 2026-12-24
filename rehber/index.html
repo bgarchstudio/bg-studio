@@ -286,7 +286,8 @@
 
         /* ===== Motion and polish ===== */
         /* Hero: the main site's city backdrop, dimmed, behind breadcrumb and title. */
-        .lp-hero{position:relative;isolation:isolate;overflow:hidden;padding-top:96px}
+        /* Every page starts on the same line, whatever the length of its title: fixed top, free bottom. */
+        .lp-hero{--hero-top:clamp(128px,17vh,190px);--hero-top:clamp(128px,17svh,190px);position:relative;isolation:isolate;overflow:hidden;padding-top:var(--hero-top)}
         .lp-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url("/hero-poster-desktop.webp") center 35%/cover no-repeat;opacity:.3;filter:grayscale(.3)}
         .lp-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 82% 8%,rgba(198,168,124,.16),transparent 52%),linear-gradient(180deg,rgba(5,5,5,.5) 0%,rgba(5,5,5,.84) 58%,#050505 100%)}
         .lp-hero .lp-crumbs{padding:0 0 34px;width:auto;margin:0}
@@ -352,7 +353,12 @@
 
         /* ===== Video and entrance (matches the main site) ===== */
         /* Hero: the main site's city film behind the title, full screen. */
-        .lp-hero{display:flex;align-items:flex-end;min-height:min(100svh,940px)}
+        .lp-hero{display:flex;align-items:flex-start;min-height:min(100svh,940px)}
+        @media (max-width:1024px){.lp-hero{min-height:0}}
+        /* One line of crumbs plus the kicker takes the room of the two-line crumbs elsewhere, so the titles line up too. */
+        .lp-hero:not(.cine) .lp-crumbs{padding-bottom:12px;line-height:19px}
+        .lp-hero:not(.cine) .lp-kicker{line-height:19px}
+        @media (max-width:350px){.lp-hero:not(.cine) .lp-crumbs{font-size:11.5px;letter-spacing:.5px}}
         .lp-hero::before{opacity:.42}
         .lp-hero-media{position:absolute;inset:-6% 0;z-index:-2;overflow:hidden;pointer-events:none;will-change:transform}
         .lp-hero-media video{width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.1) brightness(.7);opacity:0;transition:opacity 1.4s ease}
@@ -382,7 +388,7 @@
         .lp-film-cite{display:block;margin-top:22px;color:var(--muted);font-family:"Space Grotesk",sans-serif;font-size:12px;font-style:normal;font-weight:700;letter-spacing:2px;text-transform:uppercase}
 
         @media (max-width:768px){
-            .lp-hero{min-height:calc(100svh - 96px - env(safe-area-inset-bottom));padding-bottom:48px}
+            .lp-hero{padding-bottom:48px}
             .lp-hero-scroll{display:none}
             .lp-film{min-height:clamp(360px,62vh,520px)}
         }
@@ -453,10 +459,12 @@
         .lp-progress{position:fixed;top:0;left:0;right:0;z-index:60;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-soft));transform:scaleX(0);transform-origin:left;pointer-events:none}
 
         /* Hero: the project photo fills the screen, the title sits low on the left. */
-        .lp-hero.cine{min-height:min(100svh,1000px);padding-top:128px;padding-bottom:88px;border-bottom:0}
+        .lp-hero.cine{min-height:min(100svh,1000px);padding-bottom:88px;border-bottom:0}
         .lp-hero.cine.short{min-height:min(86svh,860px)}
+        @media (max-width:1024px){.lp-hero.cine,.lp-hero.cine.short{min-height:0}}
         .lp-hero.cine::before{display:none}
-        .lp-hero.cine::after{background:linear-gradient(90deg,rgba(5,5,5,.92) 0%,rgba(5,5,5,.66) 40%,rgba(5,5,5,.16) 100%),linear-gradient(180deg,rgba(5,5,5,.62) 0%,transparent 24%,transparent 58%,#050505 100%)}
+        .lp-hero.cine::after{background:linear-gradient(90deg,rgba(5,5,5,.92) 0%,rgba(5,5,5,.74) 62%,rgba(5,5,5,.2) 100%),linear-gradient(180deg,rgba(5,5,5,.62) 0%,transparent 24%,transparent 58%,#050505 100%)}
+        @media (max-width:1024px){.lp-hero.cine::after{background:linear-gradient(180deg,rgba(5,5,5,.3) 0%,rgba(5,5,5,.6) 19%,rgba(5,5,5,.64) 46%,rgba(5,5,5,.84) 70%,#050505 100%)}}
         .lp-photo{position:absolute;inset:-6% 0 0;z-index:-2;overflow:hidden;background:#050505}
         .lp-photo img{width:100%;height:100%;object-fit:cover;object-position:center 45%;transform-origin:64% 42%}
         .js .lp-photo img{animation:lpKen 2.6s cubic-bezier(.22,1,.36,1) both}
@@ -466,7 +474,7 @@
         /* Soft dark field behind the copy, so small type stays readable on bright photos. */
         .lp-copy::before{content:"";position:absolute;inset:-90px -40px -40px;z-index:-1;background:linear-gradient(180deg,transparent,rgba(5,5,5,.66) 84px,rgba(5,5,5,.66));-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent);pointer-events:none}
         @media (max-width:900px){.lp-copy::before{inset:-90px -20px -60px;-webkit-mask-image:none;mask-image:none}}
-        .lp-hero.cine .lp-crumbs{padding-bottom:30px}
+        .lp-hero.cine .lp-crumbs{box-sizing:border-box;min-height:68px;padding-bottom:30px;line-height:19px}
         .lp-hero.cine h1{font-size:clamp(2.7rem,7.4vw,6.6rem);line-height:.92;letter-spacing:-.04em;text-wrap:balance}
         .lp-hero.cine h1 em{margin-top:12px;font-size:.74em;line-height:1.02}
         .lp-hero.cine .lp-lead{color:rgba(243,241,237,.78);text-shadow:0 2px 20px rgba(0,0,0,.5)}
@@ -622,12 +630,11 @@
         }
         @media (max-width:640px){
             .lp-section{padding:76px 0}
-            .lp-hero.cine{padding-top:108px;padding-bottom:56px}
+            .lp-hero.cine{padding-bottom:56px}
             /* Long words (görselleştirme) must fit at 320px and with text enlarged to 200%. */
             .lp-hero.cine h1{font-size:min(2.7rem,11.2vw)}
             .lp-contact h2{font-size:min(2.6rem,11.2vw)}
             .lp-section .lp-head h2{font-size:min(2.5rem,11.2vw)}
-            .lp-hero.cine::after{background:linear-gradient(180deg,rgba(5,5,5,.55) 0%,rgba(5,5,5,.35) 30%,rgba(5,5,5,.82) 64%,#050505 100%)}
             .lp-rows li{grid-template-columns:40px minmax(0,1fr);gap:6px 12px}
             .lp-gallery-foot{display:block}
             .lp-meta span:last-child{display:none}
@@ -727,12 +734,55 @@ html body .site-footer.footer-editorial .footer-editorial-top{margin-bottom:44px
     <style id="copy-guard">html{-webkit-tap-highlight-color:transparent}html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img,svg,video,canvas{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}</style>
     <script>(function(){var d=document;function ed(t){return !!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))}d.addEventListener('contextmenu',function(e){if(!ed(e.target))e.preventDefault()},true);['copy','cut','selectstart'].forEach(function(n){d.addEventListener(n,function(e){if(!ed(e.target))e.preventDefault()},true)});d.addEventListener('dragstart',function(e){if(!ed(e.target))e.preventDefault()},true);d.addEventListener('keydown',function(e){var k=String(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;if(k==='f12'||(c&&(k==='u'||k==='s'))||(c&&(e.shiftKey||e.altKey)&&(k==='i'||k==='j'||k==='c'||k==='u'))){e.preventDefault();e.stopPropagation()}},true)})();</script>
     <script>document.addEventListener('visibilitychange',function(){document.documentElement.classList.toggle('page-hidden',document.hidden)});</script>
+    <!-- TR / EN: same switch, memory and address as the home page. English (assets/dil/en.js) is only downloaded when chosen. -->
+    <style id="dil">.lp-lang{display:none}.js .lp-lang{display:flex;align-items:center;justify-content:center;gap:2px;flex:0 0 auto;height:34px;margin-left:auto;margin-right:22px;padding:3px;box-sizing:border-box;border:1px solid rgba(198,168,124,.28);border-radius:999px;background:rgba(5,5,5,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.lp-lang-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:26px;margin:0;padding:0 8px 0 9.2px;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,.62);font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:700;line-height:1;letter-spacing:1.2px;cursor:pointer;transition:color .25s ease,background .25s ease}.lp-lang-btn::after{content:"";position:absolute;inset:-4px -1px}.lp-lang-btn[aria-pressed="true"]{color:#050505;background:#c6a87c}.lp-lang-btn:focus-visible{outline:2px solid #c6a87c;outline-offset:3px}@media (hover:hover) and (pointer:fine){.lp-lang-btn[aria-pressed="false"]:hover{color:#fff;background:rgba(198,168,124,.1)}}@media (pointer:coarse){.lp-lang-btn::after{inset:-10px -1px}}@media (max-width:768px){.js .lp-lang{height:32px;margin-right:8px}.lp-lang-btn{min-width:36px;height:24px;font-size:11.5px}}html.dil-bekle{background:#050505}html.dil-bekle body{opacity:0}</style>
+    <script>
+        (function () {
+            var d = document, root = d.documentElement, KEY = 'bgstudio-language', lang = 'tr', file = null;
+            function saved() { try { return localStorage.getItem(KEY) === 'en' ? 'en' : 'tr'; } catch (e) { return 'tr'; } }
+            function show() {
+                if (d.readyState === 'loading') return;
+                // Until the English text has arrived the page stays, and says, Turkish.
+                var now = lang === 'en' && window.bgEn ? 'en' : 'tr';
+                if (window.bgEn) window.bgEn(now === 'en');
+                root.lang = now;
+                d.querySelectorAll('.lp-lang-btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === now)); });
+                if (now === lang) root.classList.remove('dil-bekle');
+            }
+            function set(next) {
+                lang = next;
+                if (lang === 'en' && !window.bgEn && !file) {
+                    file = d.createElement('script');
+                    file.src = '/assets/dil/en.js';
+                    file.onload = show;
+                    file.onerror = function () { file.remove(); file = null; lang = 'tr'; show(); };
+                    d.head.appendChild(file);
+                }
+                show();
+            }
+            if (saved() === 'en') {
+                root.classList.add('dil-bekle');
+                setTimeout(function () { root.classList.remove('dil-bekle'); }, 2500);
+                set('en');
+            }
+            d.addEventListener('DOMContentLoaded', show);
+            d.addEventListener('click', function (e) {
+                var b = e.target.closest && e.target.closest('.lp-lang-btn');
+                if (!b) return;
+                try { localStorage.setItem(KEY, b.dataset.lang); } catch (err) {}
+                set(b.dataset.lang);
+            });
+            // Back button: the page returns from memory, the choice may have changed meanwhile.
+            window.addEventListener('pageshow', function (e) { if (e.persisted && saved() !== lang) set(saved()); });
+        })();
+    </script>
 </head>
 <body>
     <div class="lp-progress" aria-hidden="true"></div>
     <header class="lp-nav">
         <div class="rail">
             <a class="lp-logo" href="/" aria-label="BG Studio Architecture ana sayfa">BG STUDIO</a>
+            <div class="lp-lang" role="group" aria-label="Dil seçimi"><button type="button" class="lp-lang-btn" data-lang="tr" aria-pressed="true">TR</button><button type="button" class="lp-lang-btn" data-lang="en" aria-pressed="false">EN</button></div>
             <nav class="lp-menu" id="lpMenu" aria-label="Ana menü"><a href="/#projects">Projeler</a><a href="/#services">Hizmetler</a><a href="/#process">Süreç</a><a href="/#about">Stüdyo</a><a href="/rehber/" aria-current="page">Rehber</a><a href="/#contact">İletişim</a></nav>
             <button type="button" class="lp-menu-toggle" aria-label="Menüyü aç veya kapat" aria-controls="lpMenu" aria-expanded="false"><span class="menu-bars" aria-hidden="true"></span></button>
         </div>

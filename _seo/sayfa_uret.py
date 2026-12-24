@@ -26,6 +26,7 @@ COPY_GUARD = between('    <style id="copy-guard">', "</head>")
 WIDGETS = between('    <div class="whatsapp-widget', "    <script>\n        // Scroll reveal")
 BACK_TOP = between("    <script>\n        // Back-to-top", "    <script>\n        // Google Analytics")
 MENU_JS = between("    <script>\n        // Mobile menu", "\n\n    <main>")
+LANG_SWITCH = between('            <div class="lp-lang"', '            <nav class="lp-menu"')
 CSP = between('    <meta http-equiv="Content-Security-Policy"', "\n    <title>")
 ANALYTICS = between("    <script>\n        // Google Analytics", "</body>")
 
@@ -55,10 +56,12 @@ EXTRA_CSS = """    <style>
         .lp-progress{position:fixed;top:0;left:0;right:0;z-index:60;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-soft));transform:scaleX(0);transform-origin:left;pointer-events:none}
 
         /* Hero: the project photo fills the screen, the title sits low on the left. */
-        .lp-hero.cine{min-height:min(100svh,1000px);padding-top:128px;padding-bottom:88px;border-bottom:0}
+        .lp-hero.cine{min-height:min(100svh,1000px);padding-bottom:88px;border-bottom:0}
         .lp-hero.cine.short{min-height:min(86svh,860px)}
+        @media (max-width:1024px){.lp-hero.cine,.lp-hero.cine.short{min-height:0}}
         .lp-hero.cine::before{display:none}
-        .lp-hero.cine::after{background:linear-gradient(90deg,rgba(5,5,5,.92) 0%,rgba(5,5,5,.66) 40%,rgba(5,5,5,.16) 100%),linear-gradient(180deg,rgba(5,5,5,.62) 0%,transparent 24%,transparent 58%,#050505 100%)}
+        .lp-hero.cine::after{background:linear-gradient(90deg,rgba(5,5,5,.92) 0%,rgba(5,5,5,.74) 62%,rgba(5,5,5,.2) 100%),linear-gradient(180deg,rgba(5,5,5,.62) 0%,transparent 24%,transparent 58%,#050505 100%)}
+        @media (max-width:1024px){.lp-hero.cine::after{background:linear-gradient(180deg,rgba(5,5,5,.3) 0%,rgba(5,5,5,.6) 19%,rgba(5,5,5,.64) 46%,rgba(5,5,5,.84) 70%,#050505 100%)}}
         .lp-photo{position:absolute;inset:-6% 0 0;z-index:-2;overflow:hidden;background:#050505}
         .lp-photo img{width:100%;height:100%;object-fit:cover;object-position:center 45%;transform-origin:64% 42%}
         .js .lp-photo img{animation:lpKen 2.6s cubic-bezier(.22,1,.36,1) both}
@@ -68,7 +71,7 @@ EXTRA_CSS = """    <style>
         /* Soft dark field behind the copy, so small type stays readable on bright photos. */
         .lp-copy::before{content:"";position:absolute;inset:-90px -40px -40px;z-index:-1;background:linear-gradient(180deg,transparent,rgba(5,5,5,.66) 84px,rgba(5,5,5,.66));-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent);pointer-events:none}
         @media (max-width:900px){.lp-copy::before{inset:-90px -20px -60px;-webkit-mask-image:none;mask-image:none}}
-        .lp-hero.cine .lp-crumbs{padding-bottom:30px}
+        .lp-hero.cine .lp-crumbs{box-sizing:border-box;min-height:68px;padding-bottom:30px;line-height:19px}
         .lp-hero.cine h1{font-size:clamp(2.7rem,7.4vw,6.6rem);line-height:.92;letter-spacing:-.04em;text-wrap:balance}
         .lp-hero.cine h1 em{margin-top:12px;font-size:.74em;line-height:1.02}
         .lp-hero.cine .lp-lead{color:rgba(243,241,237,.78);text-shadow:0 2px 20px rgba(0,0,0,.5)}
@@ -224,12 +227,11 @@ EXTRA_CSS = """    <style>
         }
         @media (max-width:640px){
             .lp-section{padding:76px 0}
-            .lp-hero.cine{padding-top:108px;padding-bottom:56px}
+            .lp-hero.cine{padding-bottom:56px}
             /* Long words (görselleştirme) must fit at 320px and with text enlarged to 200%. */
             .lp-hero.cine h1{font-size:min(2.7rem,11.2vw)}
             .lp-contact h2{font-size:min(2.6rem,11.2vw)}
             .lp-section .lp-head h2{font-size:min(2.5rem,11.2vw)}
-            .lp-hero.cine::after{background:linear-gradient(180deg,rgba(5,5,5,.55) 0%,rgba(5,5,5,.35) 30%,rgba(5,5,5,.82) 64%,#050505 100%)}
             .lp-rows li{grid-template-columns:40px minmax(0,1fr);gap:6px 12px}
             .lp-gallery-foot{display:block}
             .lp-meta span:last-child{display:none}
@@ -415,7 +417,7 @@ def nav(current, exact=False):
     <header class="lp-nav">
         <div class="rail">
             <a class="lp-logo" href="/" aria-label="BG Studio Architecture ana sayfa">BG STUDIO</a>
-            <nav class="lp-menu" id="lpMenu" aria-label="Ana menü">{menu}</nav>
+{LANG_SWITCH}            <nav class="lp-menu" id="lpMenu" aria-label="Ana menü">{menu}</nav>
             <button type="button" class="lp-menu-toggle" aria-label="Menüyü aç veya kapat" aria-controls="lpMenu" aria-expanded="false"><span class="menu-bars" aria-hidden="true"></span></button>
         </div>
     </header>
@@ -668,3 +670,6 @@ if __name__ == "__main__":
     for g in GUIDES: build_guide(g)
     for r in REGIONS: build_region(r)
     build_hub(GUIDE_HUB)
+    # English for these pages; stops the build when a new sentence has no translation yet.
+    import ceviri
+    if ceviri.build(): sys.exit("Çevirisi eksik metin var: _seo/ceviri_en.json dosyasına ekleyin.")

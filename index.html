@@ -8687,6 +8687,8 @@ observer.observe(document.body,{subtree:true,childList:true,characterData:true})
 let initial='tr';
 try{const saved=localStorage.getItem('bgstudio-language');if(saved==='tr'||saved==='en')initial=saved;}catch(e){}
 applyLanguage(initial,false);
+// Back button: the language may have been changed on a subpage meanwhile
+window.addEventListener('pageshow',e=>{if(!e.persisted)return;let l=null;try{l=localStorage.getItem('bgstudio-language')}catch(err){}if((l==='tr'||l==='en')&&l!==window.bgStudioLanguage)applyLanguage(l,false);});
 })();
 </script>
 
