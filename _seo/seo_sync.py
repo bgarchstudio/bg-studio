@@ -19,6 +19,7 @@ import io
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 SITE_UPDATED = "2026-12-24"
@@ -88,14 +89,32 @@ def content_hash(src):
     return hashlib.sha1(re.sub(r"\s+", " ", text).strip().encode("utf-8")).hexdigest()[:12]
 
 
+def check_date():
+    """SITE_UPDATED elle yazılır: olmayan ya da gelecekteki bir gün hiçbir dosyaya yazılmaz."""
+    try:
+        ok = date.fromisoformat(SITE_UPDATED).isoformat() == SITE_UPDATED
+    except ValueError:
+        ok = False
+    if not ok:
+        raise SystemExit(f"SITE_UPDATED geçerli bir gün değil: {SITE_UPDATED} (örnek: 2027-01-31)")
+    if SITE_UPDATED > date.today().isoformat():
+        raise SystemExit(f"SITE_UPDATED gelecekte: {SITE_UPDATED}")
+
+
 def page_dates():
     """tarihler.json'un güncel hali: metni değişen sayfanın tarihi SITE_UPDATED olur."""
     old = json.loads(DATES_FILE.read_text(encoding="utf-8")) if DATES_FILE.exists() else {}
-    out = {}
+    out, changed = {}, []
     for path in [*PAGES, *GENERATED, *UNLISTED]:
         h = content_hash(io.open(ROOT / path, encoding="utf-8").read())
         same = old.get(path, {}).get("ozet") == h
         out[path] = {"ozet": h, "tarih": old[path]["tarih"] if same else SITE_UPDATED}
+        if not same:
+            changed.append(path)
+    today = date.today().isoformat()
+    if changed and SITE_UPDATED != today:
+        raise SystemExit(f"Metni değişen sayfa var ama SITE_UPDATED eski ({SITE_UPDATED}). "
+                         f"_seo/seo_sync.py içinde {today} yapın. Sayfalar: " + ", ".join(changed))
     return out
 
 
@@ -263,6 +282,7 @@ def sync_llms():
 
 def main():
     check = "--check" in sys.argv
+    check_date()
     DATES.update(page_dates())
     changes = [sync_page(p) for p in PAGES] + [sync_generated(p) for p in GENERATED + UNLISTED] + [sync_404(), sync_llms()]
     old_dates = io.open(DATES_FILE, encoding="utf-8", newline="").read() if DATES_FILE.exists() else ""

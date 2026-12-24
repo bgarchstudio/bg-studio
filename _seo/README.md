@@ -27,7 +27,7 @@ Son çalışma: 23 Aralık 2026. Bu klasör (`_seo/`) GitHub Pages'te yayınlanm
 
 | Değişen | Güncellenecek yer |
 | --- | --- |
-| Herhangi bir içerik | `_seo/seo_sync.py` içindeki `SITE_UPDATED` tarihini değiştirip `python _seo/seo_sync.py` çalıştırın. Alt bilgi ve `llms.txt` bu tarihi alır. Şema, site haritası ve rehberlerdeki "Güncelleme" yalnız metni gerçekten değişen sayfada ilerler (`_seo/tarihler.json`, elle düzenlenmez). |
+| Herhangi bir içerik | `_seo/seo_sync.py` içindeki `SITE_UPDATED` tarihini değiştirip `python _seo/seo_sync.py` çalıştırın. Bütün sayfaların alt bilgisi (© yılı dahil) ve `llms.txt` bu tarihi alır. Metin değişmiş ama tarih bugün değilse ya da tarih geçersizse araç durur ve hiçbir dosyaya yazmaz. Şema, site haritası ve rehberlerdeki "Güncelleme" yalnız metni gerçekten değişen sayfada ilerler (`_seo/tarihler.json`, elle düzenlenmez). |
 | Proje formu, Analytics, form hizmeti veya barındırma | `_seo/sayfa_diger.py` içindeki KVKK ve çerez metinleri. Metin gerçekte olanı anlatmalı. |
 | SSS (`/kusadasi-mimar/`) | Yalnızca sayfadaki `<details>` listesini düzenleyin, sonra `seo_sync.py`'yi çalıştırın. Şemaya elle dokunmayın. |
 | Telefon, e-posta, saat, hizmet bölgesi | İki sayfanın JSON-LD'si, iki sayfanın görünen metni, `llms.txt`, Google İşletme Profili. Hepsi aynı olmalı. |
@@ -41,6 +41,7 @@ Fiyat listesi yok; ücret projeye göre teklifle belirleniyor. Sitede, şemada v
 ## Yayından sonra
 
 ```
+python tools/test/site_testleri.py
 python _seo/seo_sync.py --check
 git push
 python _seo/live_check.py --indexnow

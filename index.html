@@ -3350,6 +3350,10 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
         }
 
         if (contactForm) {
+            const emailField = document.getElementById('emailAdresi');
+            const clearEmailError = () => emailField.setCustomValidity('');
+            emailField.addEventListener('input', clearEmailError);
+            window.addEventListener('bg:languagechange', clearEmailError);
             contactForm.addEventListener('reset', () => {
                 if (phoneField && phoneError) setPhoneError('');
                 // Gizli alanlar form sıfırlanınca kendiliğinden boşalmaz; bir sonraki talebe eski Hizmet Bulucu cevapları taşınmasın
@@ -3362,6 +3366,12 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
                 if (blank) {
                     blank.value = '';
                     blank.reportValidity();
+                    return;
+                }
+                // Tarayıcı "ali@gmail" yazımını geçerli sayar; uzantısız adrese yanıt verilemez
+                if (!/\.[^\s.@]{2,}$/.test(emailField.value)) {
+                    emailField.setCustomValidity(cevir('E-posta adresi eksik görünüyor. Örnek: ornek@email.com', 'This email address looks incomplete. Example: name@example.com'));
+                    emailField.reportValidity();
                     return;
                 }
                 if (!checkPhone()) {

@@ -246,26 +246,37 @@ class Testler(unittest.TestCase):
         self.assertEqual(self.hatalar, [])
 
     # ---- 9: yıl site tarihinden gelir ----
+    def kopya(self, site_tarihi, bugun):
+        """Sayfaların ve _seo aracının geçici kopyası; aracın tarihi ve "bugün"ü verilen günlerdir."""
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        kok = Path(t.name)
+        shutil.copytree(KOK / "_seo", kok / "_seo", ignore=shutil.ignore_patterns("__pycache__"))
+        sayfalar = [f for f in subprocess.run(["git", "-c", "core.quotepath=off", "ls-files", "*.html"], cwd=KOK, encoding="utf-8",
+                                              capture_output=True, check=True).stdout.split("\n") if f and not f.startswith("ESK")]
+        for f in sayfalar + ["llms.txt", "sitemap.xml"]:
+            (kok / f).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(KOK / f, kok / f)
+        arac = kok / "_seo" / "seo_sync.py"
+        metin = re.sub(r'SITE_UPDATED = "[^"]*"', f'SITE_UPDATED = "{site_tarihi}"', arac.read_text("utf-8"))
+        arac.write_text(metin.replace("date.today().isoformat()", repr(bugun)), "utf-8")
+
+        def calistir(*ek):
+            s = subprocess.run([sys.executable, "-X", "utf8", str(arac), *ek], capture_output=True, encoding="utf-8")
+            return s.returncode, s.stdout + s.stderr
+        return kok, sayfalar, calistir
+
     def test_9a_yil_ve_tarih_butun_sayfalarda_ilerler(self):
-        with tempfile.TemporaryDirectory() as t:
-            t = Path(t)
-            shutil.copytree(KOK / "_seo", t / "_seo", ignore=shutil.ignore_patterns("__pycache__"))
-            sayfalar = [f for f in subprocess.run(["git", "-c", "core.quotepath=off", "ls-files", "*.html"], cwd=KOK, encoding="utf-8",
-                                                  capture_output=True, check=True).stdout.split("\n") if f and not f.startswith("ESK")]
-            for f in sayfalar + ["llms.txt", "sitemap.xml"]:
-                (t / f).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy(KOK / f, t / f)
-            arac = t / "_seo" / "seo_sync.py"
-            arac.write_text(re.sub(r'SITE_UPDATED = "[^"]*"', 'SITE_UPDATED = "2031-01-31"', arac.read_text("utf-8")), "utf-8")
-            for ek in ([], ["--check"]):
-                s = subprocess.run([sys.executable, "-X", "utf8", str(arac), *ek], capture_output=True, encoding="utf-8")
-                self.assertEqual(s.returncode, 0, s.stdout + s.stderr)
-            for f in sayfalar:
-                metin = (t / f).read_text("utf-8")
-                with self.subTest(sayfa=f):
-                    self.assertEqual(set(re.findall(r"© (\d{4})", metin)), {"2031"})
-                    self.assertEqual(set(re.findall(r'class="site-updated">.*?<time datetime="([^"]*)">([^<]*)<', metin, re.S)),
-                                     {("2031-01-31", "31.01.2031")})
+        kok, sayfalar, calistir = self.kopya("2031-01-31", "2031-01-31")
+        for ek in ([], ["--check"]):
+            kod, cikti = calistir(*ek)
+            self.assertEqual(kod, 0, cikti)
+        for f in sayfalar:
+            metin = (kok / f).read_text("utf-8")
+            with self.subTest(sayfa=f):
+                self.assertEqual(set(re.findall(r"© (\d{4})", metin)), {"2031"})
+                self.assertEqual(set(re.findall(r'class="site-updated">.*?<time datetime="([^"]*)">([^<]*)<', metin, re.S)),
+                                 {("2031-01-31", "31.01.2031")})
 
     def test_9b_yil_degisince_ingilizce_alt_bilgi_kalir(self):
         p = self.ac("kusadasi-mimar/")
@@ -275,6 +286,60 @@ class Testler(unittest.TestCase):
         self.bekle(p, "document.documentElement.lang === 'en'")
         p.wait_for_timeout(500)
         self.assertRegex(p.inner_text("footer"), r"(?i)© 2031 BG Studio Architecture · Architect Berkant Gökbel · Last updated: \d\d\.\d\d\.\d{4}")
+
+    # ---- 10: eksik e-posta adresi ----
+    def test_10a_eksik_eposta_gonderilmez(self):
+        for dil, ornek in (("tr", "Örnek: ornek@email.com"), ("en", "Example: name@example.com")):
+            p = self.ac(dil=dil)
+            for adres in ("ali@gmail", "ali@gmailcom", "ali.veli@gmail", "ali@gmail.c"):
+                with self.subTest(dil=dil, adres=adres):
+                    p.fill("#emailAdresi", "")
+                    self.assertIsNone(self.gonder(p, emailAdresi=adres), "eksik adres gönderildi")
+                    self.assertIn(ornek, p.evaluate("document.getElementById('emailAdresi').validationMessage"))
+            with self.subTest(dil=dil, adres="düzeltilince"):
+                p.fill("#emailAdresi", "ali@gmail.com")
+                p.click(GONDER)
+                p.wait_for_timeout(350)
+                self.assertEqual(len(self.giden), 1, "düzeltilen adres gönderilmedi")
+
+    def test_10b_dogru_epostalar_gider(self):
+        p = self.ac()
+        for adres in ("ali@gmail.com", "ali.veli+ev@firma.com.tr", "a@b.co", "info@studio.architecture"):
+            with self.subTest(adres=adres):
+                self.assertIsNotNone(self.gonder(p, emailAdresi=adres), "doğru adres gönderilmedi")
+
+    # ---- 11: elle yazılan site tarihi unutulursa araç durur ----
+    def test_11_site_tarihi_denetlenir(self):
+        def degistir(kok):
+            f = kok / "rehber" / "index.html"
+            f.write_bytes(re.sub(rb"(<main\b.*?<p[^>]*>)", rb"\1Yeni metin. ", f.read_bytes(), count=1, flags=re.S))
+
+        def dosyalar(kok):
+            return {f: f.read_bytes() for f in kok.rglob("*") if f.is_file() and "__pycache__" not in f.parts}
+
+        for ad, tarih, bugun, metin_degisti, beklenen in (
+                ("olmayan gün", "2027-02-31", "2027-03-01", False, "geçerli bir gün değil"),
+                ("ters yazım", "31.01.2027", "2027-01-31", False, "geçerli bir gün değil"),
+                ("gelecek", "2027-02-02", "2027-02-01", False, "gelecekte"),
+                ("metin değişti, tarih eski", "2027-01-31", "2027-02-01", True, "rehber")):
+            with self.subTest(ad):
+                kok, _, calistir = self.kopya(tarih, bugun)
+                if metin_degisti:
+                    degistir(kok)
+                once = dosyalar(kok)
+                for ek in (["--check"], []):
+                    kod, cikti = calistir(*ek)
+                    self.assertNotEqual(kod, 0, "araç uyarmadı")
+                    self.assertIn(beklenen, cikti)
+                    self.assertNotIn("Traceback", cikti)
+                self.assertEqual(dosyalar(kok), once, "hata varken dosya yazıldı")
+        with self.subTest("metin değişti, tarih bugün"):
+            kok, _, calistir = self.kopya("2027-02-01", "2027-02-01")
+            degistir(kok)
+            self.assertEqual(calistir()[0], 0)
+            self.assertIn("<lastmod>2027-02-01</lastmod>", (kok / "sitemap.xml").read_text("utf-8"))
+        with self.subTest("metin aynı, tarih eski olabilir"):
+            self.assertEqual(self.kopya("2027-01-31", "2027-06-01")[2]()[0], 0)
 
     # ---- Çalışan özellikler bozulmasın ----
     def test_a_cift_tiklama_tek_istek_ve_basari_mesaji(self):
