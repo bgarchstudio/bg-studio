@@ -190,15 +190,19 @@
   /* Ekranın gerçek piksel genişliğine göre tek boy: 1920 ya da 2560. İkisi de o ekran için tam nettir. */
   async function boy() {
     const px = Math.max(innerWidth, innerHeight * 16 / 9) * devicePixelRatio;
-    if (px <= 2100 || (navigator.connection || {}).saveData) return 1920;
+    if (px <= 2100) return 1920;
     try {
       const m = await navigator.mediaCapabilities.decodingInfo({ type: 'file', video: { contentType: 'video/mp4; codecs="avc1.640032"', width: 2560, height: 1440, bitrate: 16e6, framerate: 40 } });
       if (!m.supported || !m.smooth) return 1920;
     } catch (e) {}
     return 2560;
   }
+  // Tamamlanmış evin fotoğrafı: klip inmeyecekse ya da inemediyse bölüm tek ekran olarak böyle kalır, sayfa normal kayar
+  function fotografta() { root.classList.remove('tur-acik'); video.poster = video.dataset.foto; video.style.backgroundImage = 'none'; uyan(); }
   async function yukle() {
-    if (basladi || !masaustu.matches) return; basladi = true; yaziYukle();
+    if (basladi || !masaustu.matches) return; basladi = true;
+    if (sakin.matches || (navigator.connection || {}).saveData) return fotografta();   // az hareket ya da veri tasarrufu isteyene klip hiç inmez
+    yaziYukle();
     const D = video.dataset;
     try {
       const yol = D.klip + await boy() + '-', al = a => indir(yol + a + '.mp4', 'video/mp4').then(x => { url[a] = x; });
@@ -207,8 +211,7 @@
       veriVar = true; ac();
       for (const a of ['g4', 'g3', 'g2']) await al(a).then(komsular, () => {});   // inmezse geri gidişte sahneye yumuşakça geçilir
     } catch (e) {
-      // Klipler inemedi: bölüm tamamlanmış evin fotoğrafı olarak kalır, sayfa normal kayar
-      if (!veriVar) { root.classList.remove('tur-acik'); video.poster = D.foto; video.style.backgroundImage = 'none'; uyan(); }
+      if (!veriVar) fotografta();
     }
   }
   /* Tur alanını aç. Bölüm aşağı doğru uzadığı için ziyaretçi üstündeyse hiçbir şey oynamaz; tamamen altındaysa
@@ -295,10 +298,14 @@
   addEventListener('scroll', uyan, { passive: true });
   addEventListener('resize', uyan, { passive: true });
   addEventListener('bg:languagechange', dilYaz);
-  masaustu.addEventListener && masaustu.addEventListener('change', () => { yukle(); uyan(); });
-  // Açılışın yazı tipleri iner inmez başlar: ilk ekranı yavaşlatmaz, ziyaretçi bölüme geldiğinde tur hazır olur
+  masaustu.addEventListener && masaustu.addEventListener('change', () => { if (niyet) yukle(); uyan(); });
+  // İndirme ziyaretçinin ilk kaydırmasıyla başlar: açıp çıkan kimse 36-53 MB indirmez, bölüme inen ise turu hazır bulur.
+  // "Bir iki ekran kala" beklenmez, çünkü o kadar kısa sürede klipler çoğu bağlantıda yetişmiyor.
   // Önce yazılar, sonra giriş filmi iner; tur hattı onlarla paylaşmaz (en çok 10 sn bekler)
+  let niyet = false;
   const sehir = new Promise((r) => window.bgSehirIndi ? r() : addEventListener('bg-sehir-indi', r, { once: true }));
-  Promise.race([Promise.all([window.bgYaziHazir, sehir]), bekle(10000)]).then(yukle, yukle);
+  const acilis = Promise.race([Promise.all([window.bgYaziHazir, sehir]), bekle(10000)]);
+  const indiyse = () => { if (scrollY < 40) return; removeEventListener('scroll', indiyse); niyet = true; acilis.then(yukle, yukle); };
+  addEventListener('scroll', indiyse, { passive: true }); indiyse();
   dilYaz(); uyan();
 })();
