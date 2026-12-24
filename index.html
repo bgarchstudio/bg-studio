@@ -1409,6 +1409,9 @@ html body .whatsapp-architecture .whatsapp-quick-option{grid-template-columns:mi
 /* Telefon alanı uyarısı */
 .contact-field-error{margin:10px 0 0;color:#f2b8a0;font-family:"Inter",sans-serif;font-size:14px;line-height:1.45}
 .contact-field-error:empty{display:none}
+/* Mesaj sayacı: alan ölçeğindeki "20 m² / 1500+ m²" yazılarıyla aynı görünüm */
+.contact-char-count{min-height:1.6em;margin:4px 0 0;color:rgba(255,255,255,.56);font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:650;line-height:1.6;letter-spacing:1px;font-variant-numeric:tabular-nums;text-align:right}
+.contact-char-count.is-over{color:#f2b8a0}
 /* Villa turunun sayacı WhatsApp düğmesinin altında kalmasın */
 @media (min-width:769px){html body #exploded-architecture .exploded-bottom{padding-right:max(3.2%,68px)}}
 @media (min-width:1361px){html body #exploded-architecture .exploded-bottom{padding-right:max(3.2%,112px)}}
@@ -2565,7 +2568,8 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
                                       placeholder="Projenin yeri, mevcut durumu, beklentiniz ve varsa hedef teslim tarihini paylaşabilirsiniz."
                                       data-contact-placeholder-tr="Projenin yeri, mevcut durumu, beklentiniz ve varsa hedef teslim tarihini paylaşabilirsiniz."
                                       data-contact-placeholder-en="Share the project location, current condition, expectations and target delivery date if applicable."
-                                      required></textarea>
+                                      aria-describedby="mesajSayac" required></textarea>
+                            <p class="contact-char-count" id="mesajSayac"></p>
                         </div>
                     </div>
 
@@ -3357,6 +3361,18 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
                 field.addEventListener('input', clearError);
                 window.addEventListener('bg:languagechange', clearError);
             });
+            const MESSAGE_LIMIT = 5000;
+            const formatCount = (n) => n.toLocaleString(cevir('tr-TR', 'en-US'));
+            const messageCount = document.getElementById('mesajSayac');
+            const updateMessageCount = () => {
+                const length = messageField.value.length;
+                messageCount.textContent = `${formatCount(length)} / ${formatCount(MESSAGE_LIMIT)} ${cevir('karakter', 'characters')}`;
+                messageCount.classList.toggle('is-over', length > MESSAGE_LIMIT);
+            };
+            messageField.addEventListener('input', updateMessageCount);
+            window.addEventListener('bg:languagechange', updateMessageCount);
+            contactForm.addEventListener('reset', () => setTimeout(updateMessageCount, 0));
+            updateMessageCount();
             contactForm.addEventListener('reset', () => {
                 if (phoneField && phoneError) setPhoneError('');
                 // Gizli alanlar form sıfırlanınca kendiliğinden boşalmaz; bir sonraki talebe eski Hizmet Bulucu cevapları taşınmasın
@@ -3379,10 +3395,10 @@ window.bgSwapText=function(els){if(window.matchMedia&&matchMedia("(prefers-reduc
                 }
                 // Uzun mesaj kesilmez: yazılan durur, kaç karakter olduğu söylenir
                 const length = messageField.value.length;
-                if (length > 5000) {
+                if (length > MESSAGE_LIMIT) {
                     messageField.setCustomValidity(cevir(
-                        `Mesaj en fazla 5.000 karakter olabilir. Şu an ${length.toLocaleString('tr-TR')} karakter.`,
-                        `Your message can be up to 5,000 characters. It is now ${length.toLocaleString('en-US')}.`));
+                        `Mesaj en fazla ${formatCount(MESSAGE_LIMIT)} karakter olabilir. Şu an ${formatCount(length)} karakter.`,
+                        `Your message can be up to ${formatCount(MESSAGE_LIMIT)} characters. It is now ${formatCount(length)}.`));
                     messageField.reportValidity();
                     return;
                 }
@@ -9193,7 +9209,7 @@ window.addEventListener('pageshow',e=>{if(!e.persisted)return;let l=null;try{l=l
                 return i < 0 || !labels.splice(i, 1);
             }).join('\n').replace(/^\n+/, '');
             contactMessage.value = before + summary + '\n\n' + own;
-            contactMessage.setCustomValidity('');
+            contactMessage.dispatchEvent(new Event('input', { bubbles: true })); // sayaç ve uyarı yenilensin
         }
 
         if (contactForm) {

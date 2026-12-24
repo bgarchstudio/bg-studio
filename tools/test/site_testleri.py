@@ -355,6 +355,28 @@ class Testler(unittest.TestCase):
                 self.assertEqual(len(self.giden), 1, "kısaltılan mesaj gönderilmedi")
                 self.assertIn("b" * 5000 + "\r\n", self.giden[0])
 
+    # ---- 13: mesaj sayacı ----
+    def test_13_mesaj_sayaci(self):
+        sayac = "document.getElementById('mesajSayac').textContent"
+        asti = "document.getElementById('mesajSayac').classList.contains('is-over')"
+        p = self.ac()
+        self.assertEqual(p.evaluate(sayac), "0 / 5.000 karakter")
+        p.fill("#projeMesaji", "a" * 5000)
+        self.assertEqual((p.evaluate(sayac), p.evaluate(asti)), ("5.000 / 5.000 karakter", False))
+        p.fill("#projeMesaji", "a" * 5012)
+        self.assertEqual((p.evaluate(sayac), p.evaluate(asti)), ("5.012 / 5.000 karakter", True))
+        p.evaluate("document.querySelector('.language-btn[data-lang=\"en\"]').click()")
+        p.wait_for_timeout(300)
+        self.assertEqual(p.evaluate(sayac), "5,012 / 5,000 characters")
+        p.fill("#projeMesaji", "")
+        self.bulucu(p)
+        uzunluk = len(p.input_value("#projeMesaji"))
+        self.assertGreater(uzunluk, 0)
+        self.assertEqual(p.evaluate(sayac), f"{uzunluk} / 5,000 characters", "Hizmet Bulucu aktarınca sayaç güncellenmedi")
+        self.assertIsNotNone(self.gonder(p))
+        self.assertEqual((p.evaluate(sayac), p.evaluate(asti)), ("0 / 5,000 characters", False), "gönderince sıfırlanmadı")
+        self.assertEqual(self.hatalar, [])
+
     # ---- Çalışan özellikler bozulmasın ----
     def test_a_cift_tiklama_tek_istek_ve_basari_mesaji(self):
         bekleyen = []
