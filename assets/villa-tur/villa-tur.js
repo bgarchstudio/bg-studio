@@ -160,7 +160,8 @@
         onceT = now;
         const f = clamp(kareOku(a, v), SINIR[no(a) - 1], SINIR[no(a)]);
         if (Math.abs(f - onceF) > .01) { onceF = f; sonIlerleme = now; }
-        if (v.ended || (asagi ? f >= h - .5 : f <= h + .5)) { cur = h; return bit(); }
+        // Klip durağın karesinde biter. Zamanı gelince kesilirse ekranda bir iki kare öncesi kalır, o yüzden bitişi beklenir
+        if (v.ended || (Math.abs(f - h) < .6 && now - sonIlerleme > 150)) { cur = h; return bit(); }
         cur = f;
         const onde = asagi ? istenen - son : son - istenen;  // ziyaretçi bu klibin varacağı sahnenin kaç sahne ötesinde
         if (onde < 0 || onde > 1 || !gorunur) { cur = Math.round(f); return bit(); }
@@ -260,9 +261,9 @@
     // 4. adım: video 254. kareden 286. kareye oynarken çizilir; o karelerde yazı tamamen gökte, evin üstünde
     const p = !son ? 0 : sakin.matches ? 1 : clamp((cur - 254) / 32, 0, 1);
     if (Math.abs(p - yzP) > .0005) {
-      yzP = p;
+      const atladi = p === 0 && yzP > .1; yzP = p;
       const n = yzHarf.length, gec = .07, pay = 1 - gec * (n - 1);      // harfler sırayla, üst üste binerek
-      yzHarf.forEach((yollar, i) => {
+      if (!atladi) yzHarf.forEach((yollar, i) => {      // başka sahneye atlanınca yazı çizili halde görüntüyle birlikte solar
         const e = ss(0, 1, (p - i * gec) / pay), o = (1 - e).toFixed(4);
         yollar.forEach(y => { y.style.strokeDashoffset = o; });
       });
