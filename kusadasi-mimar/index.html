@@ -62,7 +62,7 @@
       "@type": "WebPage",
       "@id": "https://bgstudio.com.tr/kusadasi-mimar/#webpage",
       "url": "https://bgstudio.com.tr/kusadasi-mimar/",
-      "name": "Kuşadası Mimar | Mimarlık Ofisi | BG Studio Architecture",
+      "name": "Kuşadası Mimar: Villa, Konut ve İç Mekân | BG Studio",
       "description": "Kuşadası merkezli mimarlık stüdyosu BG Studio Architecture'ın villa, konut, iç mekân ve ticari projeler için mimari tasarım, uygulama projesi ve 3D görselleştirme hizmetleri.",
       "inLanguage": "tr-TR",
       "isPartOf": {
@@ -424,6 +424,9 @@
         .lp-footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
         .lp-footer .rail{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         .lp-footer a{display:inline-block;padding:8px 0;text-decoration:none}
+        .lp-yasal{display:flex;flex-wrap:wrap;gap:0 22px;flex-basis:100%}
+        .lp-yasal a,.lp-yasal button{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+        @media (hover:hover) and (pointer:fine){.lp-yasal button:hover{color:var(--gold)}}
         @media (hover:hover) and (pointer:fine){.lp-footer a:hover{color:var(--gold)}}
 
         /* ===== Motion and polish ===== */
@@ -936,6 +939,7 @@ d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest(
         <div class="rail">
             <span>© 2026 BG Studio Architecture · Mimar Berkant Gökbel · <span class="site-updated">Son güncelleme: <time datetime="2026-12-24">24.12.2026</time></span></span>
             <span><a href="/">Ana sayfa</a> · <a href="/rehber/">Rehber</a> · <a href="https://www.instagram.com/bgstudio.arch/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.facebook.com/bgstudio.archtr" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://maps.google.com/?cid=10141995129482116089" target="_blank" rel="noopener noreferrer">Google Haritalar</a> · <a href="https://3d.bgstudio.com.tr" target="_blank" rel="noopener">BG Studio 3D</a></span>
+            <span class="lp-yasal"><a href="/kvkk/">KVKK Aydınlatma Metni</a><a href="/cerez-politikasi/">Çerez Politikası</a><button type="button" data-izin-ac>Çerez tercihleri</button></span>
         </div>
     </footer>
 
@@ -1081,28 +1085,7 @@ d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest(
         })();
     </script>
 
-    <script>
-        // Google Analytics after load, same property as the main page.
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        (function () {
-            // Loads on the first interaction or 4 s after load, so it never competes with the first paint.
-            var done = false;
-            function start() {
-                if (done) return;
-                done = true;
-                var s = document.createElement('script');
-                s.async = true;
-                s.src = 'https://www.googletagmanager.com/gtag/js?id=G-QMPP71M8CN';
-                document.head.appendChild(s);
-                gtag('js', new Date());
-                gtag('config', 'G-QMPP71M8CN');
-            }
-            ['pointerdown', 'touchstart', 'keydown'].forEach(function (e) {
-                window.addEventListener(e, start, { once: true, passive: true });
-            });
-            window.addEventListener('load', function () { setTimeout(start, 4000); });
-        })();
-    </script>
+    <!-- Google Analytics yalnız ziyaretçi "Kabul et" derse açılır; ayrıntı dosyanın başında. -->
+    <script src="/assets/izin/izin.js" defer></script>
 </body>
 </html>

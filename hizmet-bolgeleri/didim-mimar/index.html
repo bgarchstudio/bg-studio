@@ -300,6 +300,9 @@
         .lp-footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
         .lp-footer .rail{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         .lp-footer a{display:inline-block;padding:8px 0;text-decoration:none}
+        .lp-yasal{display:flex;flex-wrap:wrap;gap:0 22px;flex-basis:100%}
+        .lp-yasal a,.lp-yasal button{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+        @media (hover:hover) and (pointer:fine){.lp-yasal button:hover{color:var(--gold)}}
         @media (hover:hover) and (pointer:fine){.lp-footer a:hover{color:var(--gold)}}
 
         /* ===== Motion and polish ===== */
@@ -747,6 +750,7 @@ footer{display: flex; justify-content: space-between; align-items: center; paddi
 html body .site-footer.footer-editorial .footer-editorial-top{margin-bottom:44px}
 /* Yazı %200 büyütüldüğünde dar ekranda marka adı taşmasın */
 @media (max-width:768px){.footer-editorial-brand h2{font-size:min(3.15rem,17vw)}}
+.footer-editorial-legal{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:0 26px;margin-top:14px}.footer-editorial-legal a,.footer-editorial-legal button{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0;border:0;background:none;color:rgba(255,255,255,.68);font:500 13px/1.3 Inter,sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;cursor:pointer;transition:color .18s ease}@media(hover:hover) and (pointer:fine){.footer-editorial-legal a:hover,.footer-editorial-legal button:hover{color:#d7ba91}}.footer-editorial-legal a:focus-visible,.footer-editorial-legal button:focus-visible{outline:2px solid #c6a87c;outline-offset:3px}@media(max-width:768px){.footer-editorial-legal{order:3;margin-top:4px;gap:0 20px}}
     </style>
 
     <style id="copy-guard">html{-webkit-tap-highlight-color:transparent}html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img,svg,video,canvas{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}</style>
@@ -869,7 +873,7 @@ d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest(
                         <a class="lp-btn" href="#ilk">Okumaya başlayın</a>
                     </div>
                 </div>
-                <p class="lp-hero-meta"><b>Hizmet bölgesi</b><span>Didim</span><span>Deniz Manzaralı Lüks Villa · iç-dış geçiş</span></p>
+                <p class="lp-hero-meta"><b>Hizmet bölgesi</b><span>Didim</span><span>Deniz Manzaralı Lüks Villa · konsept görselleştirme</span></p>
             </div>
         </section>
 
@@ -950,6 +954,7 @@ d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest(
                     <a href="/hizmet-bolgeleri/soke-mimar/"><span>Söke Mimar<small>Ovada ve yamaçta ev yapmak</small></span></a>
                     <a href="/hizmet-bolgeleri/aydin-mimar/"><span>Aydın Mimar<small>Efeler&#x27;de konut ve iş yeri</small></span></a>
                     <a href="/hizmet-bolgeleri/izmir-mimar/"><span>İzmir Mimar<small>Stüdyo Kuşadası&#x27;nda, proje İzmir&#x27;de</small></span></a>
+                    <a href="/hizmet-bolgeleri/"><span>Tüm hizmet bölgeleri<small>Kuşadası çevresinde nasıl çalışıyoruz?</small></span></a>
                 </div>
             </div>
         </section>
@@ -1029,6 +1034,12 @@ d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest(
                     <span>TÜM HAKLARI SAKLIDIR</span>
                     <span class="site-updated"><span>SON GÜNCELLEME</span> <time datetime="2026-12-24">24.12.2026</time></span>
                 </div>
+            </div>
+
+            <div class="footer-editorial-legal">
+                <a href="/kvkk/">KVKK Aydınlatma Metni</a>
+                <a href="/cerez-politikasi/">Çerez Politikası</a>
+                <button type="button" data-izin-ac>Çerez tercihleri</button>
             </div>
 
             <div class="fbrand">
@@ -1189,28 +1200,7 @@ d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest(
         })();
     </script>
 
-    <script>
-        // Google Analytics after load, same property as the main page.
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        (function () {
-            // Loads on the first interaction or 4 s after load, so it never competes with the first paint.
-            var done = false;
-            function start() {
-                if (done) return;
-                done = true;
-                var s = document.createElement('script');
-                s.async = true;
-                s.src = 'https://www.googletagmanager.com/gtag/js?id=G-QMPP71M8CN';
-                document.head.appendChild(s);
-                gtag('js', new Date());
-                gtag('config', 'G-QMPP71M8CN');
-            }
-            ['pointerdown', 'touchstart', 'keydown'].forEach(function (e) {
-                window.addEventListener(e, start, { once: true, passive: true });
-            });
-            window.addEventListener('load', function () { setTimeout(start, 4000); });
-        })();
-    </script>
+    <!-- Google Analytics yalnız ziyaretçi "Kabul et" derse açılır; ayrıntı dosyanın başında. -->
+    <script src="/assets/izin/izin.js" defer></script>
 </body>
 </html>

@@ -11,6 +11,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sayfa_icerik_2 import SERVICES, GUIDES, GUIDE_HUB, REGIONS, UPDATED, UPDATED_TR  # noqa: E402
+from sayfa_diger import LEGAL, SERVICE_INDEX, REGION_INDEX, NOT_FOUND  # noqa: E402
 
 SITE = "https://bgstudio.com.tr"
 ORG = SITE + "/#bg-studio-architecture"
@@ -24,11 +25,11 @@ def between(a, b):
 BASE_CSS = between("    <style>\n", "    </style>\n") + "    </style>\n"
 COPY_GUARD = between('    <style id="copy-guard">', "</head>")
 WIDGETS = between('    <div class="whatsapp-widget', "    <script>\n        // Scroll reveal")
-BACK_TOP = between("    <script>\n        // Back-to-top", "    <script>\n        // Google Analytics")
+BACK_TOP = between("    <script>\n        // Back-to-top", "    <!-- Google Analytics")
 MENU_JS = between("    <script>\n        // Mobile menu", "\n\n    <main>")
 LANG_SWITCH = between('            <div class="lp-lang"', '            <nav class="lp-menu"')
 CSP = between('    <meta http-equiv="Content-Security-Policy"', "\n    <title>")
-ANALYTICS = between("    <script>\n        // Google Analytics", "</body>")
+ANALYTICS = between("    <!-- Google Analytics", "</body>")
 
 # Footer: the home page's own markup, taken from index.html at build time, and
 # its CSS as extracted from the running home page (see _seo/footer_ana.css).
@@ -346,8 +347,13 @@ def esc(t):
 def wa_link(msg):
     return "https://wa.me/905302466903?text=" + quote(msg)
 
+ROBOTS_YES = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+ROBOTS_NO = "noindex, follow"
+
 def head(p, ld):
     url = SITE + p["path"]
+    # The 404 page answers for every missing address, so it names none.
+    canonical = "" if p.get("no_canonical") else f'    <link rel="canonical" href="{url}">\n    <link rel="alternate" hreflang="tr-TR" href="{url}">\n'
     return f"""<!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -357,10 +363,8 @@ def head(p, ld):
     <title>{esc(p['title'])}</title>
     <meta name="description" content="{esc(p['description'])}">
     <meta name="author" content="Mimar Berkant Gökbel">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <link rel="canonical" href="{url}">
-    <link rel="alternate" hreflang="tr-TR" href="{url}">
-
+    <meta name="robots" content="{ROBOTS_NO if p.get('noindex') else ROBOTS_YES}">
+{canonical}
     <meta property="og:title" content="{esc(p['title'])}">
     <meta property="og:description" content="{esc(p['description'])}">
     <meta property="og:url" content="{url}">
@@ -432,6 +436,17 @@ def img_tag(name, alt, sizes, cls="", lazy=True, extra=""):
     return (f'<img{c} src="/{name}-900.webp" srcset="/{name}-560.webp 560w, /{name}-736.webp 736w, /{name}-900.webp 900w, /{name}.webp 1122w" '
             f'sizes="{sizes}" width="900" height="1125" alt="{esc(alt)}"{load} decoding="async"{extra}>')
 
+def hero_actions(p):
+    if p.get("actions") is False: return ""
+    if p.get("actions"):
+        links = "".join(f'\n                        <a class="lp-btn{" lp-btn-primary" if k == 0 else ""}" href="{u}">{esc(t)}</a>' for k, (t, u) in enumerate(p["actions"]))
+        return f'\n                    <div class="lp-actions">{links}\n                    </div>'
+    return f"""
+                    <div class="lp-actions">
+                        <a class="lp-btn lp-btn-primary" href="{esc(wa_link(p['wa']))}" target="_blank" rel="noopener noreferrer">WhatsApp'tan yazın</a>
+                        <a class="lp-btn" href="{p.get('second_href', '/#contact')}">{p.get('second_label', 'Proje formunu doldurun')}</a>
+                    </div>"""
+
 def hero(p, items, meta_top, meta_lines, byline="", short=False):
     meta = "".join(f"<span>{esc(m)}</span>" for m in meta_lines)
     return f"""        <section class="lp-hero cine{' short' if short else ''}">
@@ -439,11 +454,7 @@ def hero(p, items, meta_top, meta_lines, byline="", short=False):
             <div class="rail">
                 <div class="lp-copy">
 {crumbs_html(items)}                    <h1>{p['h1']} <em>{p['h1_em']}</em></h1>
-                    <p class="lp-lead">{p['lead']}</p>
-                    <div class="lp-actions">
-                        <a class="lp-btn lp-btn-primary" href="{esc(wa_link(p['wa']))}" target="_blank" rel="noopener noreferrer">WhatsApp'tan yazın</a>
-                        <a class="lp-btn" href="{p.get('second_href', '/#contact')}">{p.get('second_label', 'Proje formunu doldurun')}</a>
-                    </div>{byline}
+                    <p class="lp-lead">{p['lead']}</p>{hero_actions(p)}{byline}
                 </div>
                 <p class="lp-hero-meta"><b>{esc(meta_top)}</b>{meta}</p>
             </div>
@@ -555,7 +566,8 @@ def faq_ld(items):
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in items]}
 
 def write(path, text):
-    out = os.path.join(ROOT, path.strip("/").replace("/", os.sep), "index.html")
+    name = path.strip("/").replace("/", os.sep)
+    out = os.path.join(ROOT, name) if name.endswith(".html") else os.path.join(ROOT, name, "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     io.open(out, "w", encoding="utf-8", newline="\n").write(text)
     print("yazıldı:", path)
@@ -580,7 +592,7 @@ def build_service(p, idx):
     body += section("surec-baslik", "02", c, "Süreç", esc(p["steps_h2"]), steps(p["steps"]))
     body += section("calismalar-baslik", "03", c, "Seçili", "çalışmalar", work(p["work"]))
     body += section("sss-baslik", "04", c, "Sorular", "sık sorulanlar", faq(p["faq"]))
-    body += section("ilgili-baslik", "05", c, "Devamı", "ilgili sayfalar", related(p["related"]))
+    body += section("ilgili-baslik", "05", c, "Devamı", "ilgili sayfalar", related(p["related"] + [("Tüm hizmetler", "/hizmetler/", "Beş hizmet, kapsamları ve teslimleri.")]))
     write(p["path"], head(p, ld) + nav("Hizmetler") + body + contact(p) + tail())
 
 def build_guide(p):
@@ -645,6 +657,7 @@ def build_region(p):
 """
     body += section("sss-baslik", "01", p["crumb"], "Sorular", "sık sorulanlar", faq(p["faq"]))
     others = [(r["crumb"], r["path"], r["h1_em"][:1].upper() + r["h1_em"][1:]) for r in REGIONS if r is not p]
+    others.append(("Tüm hizmet bölgeleri", "/hizmet-bolgeleri/", "Kuşadası çevresinde nasıl çalışıyoruz?"))
     body += section("ilgili-baslik", "02", p["crumb"], "Devamı", "ilgili sayfalar", related(p["related"]))
     body += section("bolge-baslik", "03", p["crumb"], "Bölgeler", "çevredeki diğer yerler", related(others))
     write(p["path"], head(p, ld) + nav("Hizmetler") + body + contact(p) + tail())
@@ -664,12 +677,63 @@ def build_hub(p):
                     related([(s["crumb"], s["path"], s["card"]) for s in SERVICES]))
     write(p["path"], head(p, ld) + nav("Rehber", p["path"] == "/rehber/") + body + contact(p) + tail())
 
+def build_index(p, name, entries, section_id, section_em):
+    """/hizmetler/ and /hizmet-bolgeleri/: the list pages above their folders."""
+    items = [("BG Studio Architecture", "/"), (p["crumb"], p["path"])]
+    url = SITE + p["path"]
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": url + "#webpage", "url": url, "name": p["title"], "description": p["description"],
+         "inLanguage": "tr-TR", "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": ORG}, "dateModified": UPDATED,
+         "mainEntity": {"@type": "ItemList", "itemListElement": [
+             {"@type": "ListItem", "position": k, "name": e[0], "url": SITE + e[1]} for k, e in enumerate(entries, 1)]}},
+        crumbs_ld(items)]}
+    body = hero(p, items, p["crumb"], ["Kuşadası · Aydın", p["meta"]], short=True)
+    body += section(section_id, "01", p["crumb"], name, section_em, cards(entries), p["intro"])
+    body += section("ilgili-baslik", "02", p["crumb"], "Devamı", "ilgili sayfalar", related(p["related"]))
+    write(p["path"], head(p, ld) + nav("Hizmetler") + body + contact(p) + tail())
+
+def build_legal(p):
+    items = [("BG Studio Architecture", "/"), (p["crumb"], p["path"])]
+    url = SITE + p["path"]
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": p["title"], "description": p["description"],
+         "inLanguage": "tr-TR", "isPartOf": {"@id": SITE + "/#website"}, "dateModified": UPDATED, "publisher": {"@id": ORG}},
+        crumbs_ld(items)]}
+    toc = "".join(f'                    <li><a href="#{i}">{esc(t)}</a></li>\n' for i, t in re.findall(r'<h2 id="([^"]+)">([^<]+)</h2>', p["body"]))
+    byline = f'\n                    <p class="lp-byline">Güncelleme: <time datetime="{UPDATED}">{UPDATED_TR}</time></p>'
+    body = hero(p, items, "Gizlilik", ["BG Studio Architecture"], byline, short=True)
+    body += f"""        <div class="rail lp-article">
+            <nav class="lp-toc" aria-label="İçindekiler">
+                <strong>Bu sayfada</strong>
+                <ol>
+{toc}                </ol>
+            </nav>
+            <article class="lp-prose">
+{p['body']}
+            </article>
+        </div>
+    </main>
+
+"""
+    write(p["path"], head(p, ld) + nav("") + body + footer_html() + tail())
+
+def build_404(p):
+    items = [("BG Studio Architecture", "/"), (p["crumb"], p["path"])]
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": p["title"], "inLanguage": "tr-TR", "isPartOf": {"@id": SITE + "/#website"}}
+    body = hero(p, items, "404", ["Kuşadası · Aydın"], short=True)
+    body += section("ilgili-baslik", "01", p["crumb"], "Belki", "bunlardan birini arıyordunuz", related(p["related"]))
+    write(p["path"], head(p, ld) + nav("") + body + "    </main>\n\n" + footer_html() + tail())
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     for k, s in enumerate(SERVICES, 1): build_service(s, k)
     for g in GUIDES: build_guide(g)
     for r in REGIONS: build_region(r)
     build_hub(GUIDE_HUB)
+    build_index(SERVICE_INDEX, "Beş hizmet", [(s["crumb"], s["path"], s["card"], s["image"], s["image_alt"]) for s in SERVICES], "liste-baslik", "tek stüdyo")
+    build_index(REGION_INDEX, "Bölgeler", [(r["crumb"], r["path"], r["lead"], r["image"], r["image_alt"]) for r in REGIONS], "liste-baslik", "her yerin sorusu ayrı")
+    for l in LEGAL: build_legal(l)
+    build_404(NOT_FOUND)
     # English for these pages; stops the build when a new sentence has no translation yet.
     import ceviri
     if ceviri.build(): sys.exit("Çevirisi eksik metin var: _seo/ceviri_en.json dosyasına ekleyin.")

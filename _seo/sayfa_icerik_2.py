@@ -336,7 +336,7 @@ REGIONS = [
     bolge(SELCUK, "Selçuk", "Selçuk Mimar | Şirince ve Sit Alanı Projeleri | BG Studio",
         "Selçuk'ta mimar arayanlar için: sit alanı ve Şirince'de koruma kurulu izni, taş ev onarımı, İzmir imar yönetmeliği ve yüz yüze proje süreci.",
         "Selçuk'ta mimar", "sit alanı, taş ev ve yeni yapı", "Efes'in ilçesinde bir yapıya dokunmadan önce ilk soru imar değil, koruma durumudur. Selçuk'taki projelere yerinde keşifle başlıyoruz.",
-        "stone-courtyard-house-02", "Avlulu taş evin cephe tasarımı", "Avlulu Taş Villa · mimari tasarım",
+        "stone-courtyard-house-02", "Avlulu taş evin cephe tasarımı", "Avlulu Taş Villa · konsept görselleştirme",
         f"""                <h2 id="ilk">Önce koruma durumu</h2>
                 <p>Efes 2015'ten beri UNESCO Dünya Mirası Listesi'nde ve ilçede geniş koruma alanları var. Parseliniz arkeolojik, doğal veya kentsel sit içindeyse ya da bina tescilliyse, belediyeden önce koruma mevzuatı devreye girer. 2863 sayılı Kanun'a göre bu alanlarda koruma bölge kurulunun kararına aykırı inşai müdahale yapılamaz. Basit bir çatı onarımı bile izinsiz yapıldığında soruşturma konusu olabilir.</p>
                 <p>Bu nedenle Selçuk'ta çizime başlamadan önce tapudaki şerhlere, sit derecesine ve bina tesciline bakıyoruz. Bu üç bilgi, neyin mümkün olduğunu metrekareden daha çok belirler.</p>
@@ -367,10 +367,10 @@ REGIONS = [
     bolge(SOKE, "Söke", "Söke Mimar | Konut, Tarla ve Ova Zemini | BG Studio",
         "Söke'de mimar arayanlar için: ova zemininde bina yapmak, tarla ile imarlı arsa farkı, aile evi ve apartman projeleri, yüz yüze çalışma.",
         "Söke'de mimar", "ovada ve yamaçta ev yapmak", "Söke'de bir evin temeli, cephesinden önce konuşulur. Ova ile yamaç arasındaki zemin farkı tasarımı baştan belirler.",
-        "alpine-stone-house-02", "Araziye oturan taş ev tasarımı", "Taş Dağ Evi · mimari tasarım",
+        "alpine-stone-house-02", "Araziye oturan taş ev tasarımı", "Taş Dağ Evi · konsept görselleştirme",
         f"""                <h2 id="ilk">Zemin: ova mı, yamaç mı?</h2>
                 <p>Söke, Büyük Menderes'in taşıdığı malzemeyle oluşmuş geniş bir ovanın kenarında kurulu. Ova tabanındaki alüvyon zeminle yamaçtaki zemin aynı davranmaz. Suya doygun, gevşek zeminde oturma ve sıvılaşma riski araştırılır; yamaçta ise kazı, istinat ve su yönü öne çıkar.</p>
-                <p>16 Temmuz 1955'te bölgede 6,6 büyüklüğünde bir deprem kaydedildi. Bu nedenle Söke'de zemin etüdünü ruhsat için istenen bir kâğıt gibi değil, tasarımın ilk verisi olarak ele alıyoruz. Bodrum yapılıp yapılmayacağı ve temel türü bu rapora bakılarak kararlaştırılır. Ayrıntılar: <a href="{DEPREM}">deprem yönetmeliği ve zemin etüdü</a>.</p>
+                <p>16 Temmuz 1955'teki Söke-Balat depreminin büyüklüğü Kandilli Rasathanesi kayıtlarında 6,8'dir. Bu nedenle Söke'de zemin etüdünü ruhsat için istenen bir kâğıt gibi değil, tasarımın ilk verisi olarak ele alıyoruz. Bodrum yapılıp yapılmayacağı ve temel türü bu rapora bakılarak kararlaştırılır. Ayrıntılar: <a href="{DEPREM}">deprem yönetmeliği ve zemin etüdü</a>.</p>
 
                 <h2 id="tarla">"Tarlama ev yapabilir miyim?"</h2>
                 <p>Söke'de en sık duyulan soru bu. Tarım arazisinde konut yapmak imarlı arsada ev yapmaktan tamamen farklıdır: tarım dışı kullanım izne bağlıdır, tarımsal amaçlı yapıların da kendi sınırları vardır ve kurallar değişebilir. Sulu tarım arazisinde ihtimal daha da daralır.</p>
@@ -400,7 +400,7 @@ REGIONS = [
     bolge(DIDIM, "Didim", "Didim Mimar | Yazlık, Villa ve Tadilat Projesi | BG Studio",
         "Didim, Altınkum ve Akbük'te mimar arayanlar için: yazlık yenileme, site içi tadilat, Didyma çevresinde sit kuralları ve uzaktan proje takibi.",
         "Didim'de mimar", "yazlığı yenilemek, villayı doğru kurmak", "Altınkum'daki yazlık daireyle Akbük yamacındaki villanın ihtiyacı aynı değil. Didim'de önce yapının türünü, sonra takvimi konuşuyoruz.",
-        "coastal-residence-03", "Villada iç ve dış mekân geçişi", "Deniz Manzaralı Lüks Villa · iç-dış geçiş",
+        "coastal-residence-03", "Villada iç ve dış mekân geçişi", "Deniz Manzaralı Lüks Villa · konsept görselleştirme",
         f"""                <h2 id="ilk">Yazlık daire ve ikiz villa yenileme</h2>
                 <p>Didim'de yazlıkların çoğu site içindeki daire ve ikiz villalardır. Eski yazlıklarda sorunlar birbirine benzer: küçük kapalı mutfak, rutubetli banyo, gölgesiz teras, yetersiz elektrik hattı. Metrekare artmadan da çok şey değişir. Mutfağı oturma alanına bağlamak, terasta kalıcı gölge kurmak ve klima yerine önce gölge ile çapraz havalandırmayı çözmek yazlığı gerçekten rahatlatır.</p>
                 <p>Site içinde cephe, pergola, balkon camı ve klima yeri çoğu zaman ortak karara bağlıdır. Tasarıma yönetim planını okuyarak başlamak, bitmiş bir terasın sökülmesini önler.</p>
@@ -425,7 +425,7 @@ REGIONS = [
     bolge(AYDIN, "Aydın", "Aydın Mimar | Efeler'de Konut ve İş Yeri | BG Studio",
         "Aydın merkezde (Efeler) mimar arayanlar için: kent zemini ve fay, eski binayı yenileme ya da yeniden yapma, muayenehane ve dükkân tasarımı.",
         "Aydın'da mimar", "Efeler'de konut ve iş yeri", "Aydın merkezde proje, kıyıdaki villadan farklı sorularla başlar: binanın yaşı, zemini, yaz sıcağı ve iş yerinin ruhsatı.",
-        "modern-clinic-03", "Modern klinik iç mekân tasarımı", "Modern Klinik · iç mekân",
+        "modern-clinic-03", "Modern klinik iç mekân tasarımı", "Modern Klinik · konsept görselleştirme",
         f"""                <h2 id="ilk">Yenilemek mi, yeniden yapmak mı?</h2>
                 <p>Jeoloji Mühendisleri Odası'nın raporuna göre Aydın kent merkezinin neredeyse tamamı alüvyon zemin üzerinde ve bazı mahalleler aktif fay hatlarına çok yakın. 1899 depremi Büyük Menderes vadisinde büyük yıkıma yol açtı. Bu yüzden eski bir apartmanda tadilat konuşurken ilk soru parke rengi değil, binanın kendisidir.</p>
                 <p>Karar için sırayla şunlara bakmayı öneriyoruz:</p>
@@ -458,7 +458,7 @@ REGIONS = [
     bolge(IZMIR, "İzmir", "İzmir Mimar | Villa ve İç Mekân, Uzaktan Proje | BG Studio",
         "İzmir'de villa, daire yenileme ve iç mekân için mimar arayanlara: Kuşadası'ndan İzmir projeleri nasıl yürür, ne zaman yerel ofis gerekir?",
         "İzmir'de mimar", "stüdyo Kuşadası'nda, proje İzmir'de", "İzmir'de yüzlerce mimarlık ofisi var. Bu sayfa, Kuşadası'ndaki bir stüdyoyla çalışmanın ne zaman mantıklı olduğunu, ne zaman olmadığını açıkça anlatır.",
-        "marina-bistro-02", "Bistro ticari mekân tasarımı", "Marina Bistro · ticari mekân",
+        "marina-bistro-02", "Bistro ticari mekân tasarımı", "Marina Bistro · konsept görselleştirme",
         f"""                <h2 id="ilk">Bizimle çalışmak ne zaman mantıklı?</h2>
                 <ul>
                     <li><strong>İzmir'de yaşıyor, Kuşadası çevresinde yapıyorsanız:</strong> En uygun durum bu. Arsa veya yazlık bizim bölgemizde, sizinle İzmir'den görüntülü görüşerek ilerliyoruz.</li>

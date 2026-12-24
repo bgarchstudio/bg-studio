@@ -27,7 +27,8 @@ Son çalışma: 23 Aralık 2026. Bu klasör (`_seo/`) GitHub Pages'te yayınlanm
 
 | Değişen | Güncellenecek yer |
 | --- | --- |
-| Herhangi bir içerik | `_seo/seo_sync.py` içindeki `SITE_UPDATED` tarihini değiştirip `python _seo/seo_sync.py` çalıştırın. Tarih şemaya, alt bilgiye, site haritasına ve `llms.txt`'e yazılır. |
+| Herhangi bir içerik | `_seo/seo_sync.py` içindeki `SITE_UPDATED` tarihini değiştirip `python _seo/seo_sync.py` çalıştırın. Alt bilgi ve `llms.txt` bu tarihi alır. Şema, site haritası ve rehberlerdeki "Güncelleme" yalnız metni gerçekten değişen sayfada ilerler (`_seo/tarihler.json`, elle düzenlenmez). |
+| Proje formu, Analytics, form hizmeti veya barındırma | `_seo/sayfa_diger.py` içindeki KVKK ve çerez metinleri. Metin gerçekte olanı anlatmalı. |
 | SSS (`/kusadasi-mimar/`) | Yalnızca sayfadaki `<details>` listesini düzenleyin, sonra `seo_sync.py`'yi çalıştırın. Şemaya elle dokunmayın. |
 | Telefon, e-posta, saat, hizmet bölgesi | İki sayfanın JSON-LD'si, iki sayfanın görünen metni, `llms.txt`, Google İşletme Profili. Hepsi aynı olmalı. |
 | Hizmetler veya deneyim sayıları | Ana sayfa metni ve sayaçlar, `/kusadasi-mimar/` SSS, `llms.txt`. |
@@ -55,9 +56,9 @@ Ardından Google Search Console'da (`https://bgstudio.com.tr/`) site haritasın�
 - Bölge sayfası kuralı: ilçe adını değiştirince anlamını koruyan metin yazılmaz. Yalnız ad değiştirerek yeni ilçe sayfası eklemeyin; Google bunu kapı sayfası sayar.
 - `rehber/kusadasi-insaat-tadilat-yasagi` her nisanda o yılın duyurusuyla güncellenmeli.
 - `Content-Security-Policy` meta etiketi `kusadasi-mimar/index.html` ve `index.html` içinde; diğer sayfalar ilkinden alır. Siteye yeni bir dış hizmet (harita gömme, video, sohbet) eklenirse adresi bu etikete de yazılmalı, yoksa tarayıcı engeller.
-- Analytics alt sayfalarda ilk etkileşimde ya da yüklemeden 4 sn sonra başlar.
+- Analytics bütün sayfalarda `assets/izin/izin.js` ile, yalnız ziyaretçi "Kabul et" derse yüklenir (24.12.2026). Ölçülen olaylar: `generate_lead`, `whatsapp_click`, `phone_click`, `email_click`, `finder_result`, `finder_to_form`; kişisel bilgi gönderilmez.
 - `robots.txt`: `Google-Extended` kullanıcı kararıyla açıldı (Gemini'de kaynak gösterilmek için; Google eğitimde de kullanabilir).
-- `_config.yml`: `tools/` ve `pages-redeploy.txt` yayınlanmaz. `.gitignore`: `STOK MEDYA/` ve geçici dosyalar depoya giremez.
+- `_config.yml`: `tools/`, `pages-redeploy.txt`, `ESKİ PROJE VİTRİNİ/` ve `vizyon.*` yayınlanmaz. `.gitignore`: `STOK MEDYA/` ve geçici dosyalar depoya giremez.
 
 ## WEB-ORTAK-REHBER'den alınanlar (22.12.2026)
 

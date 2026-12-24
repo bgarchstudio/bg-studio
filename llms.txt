@@ -51,6 +51,7 @@ Son güncelleme: 2026-12-24
 
 - [Ana sayfa](https://bgstudio.com.tr/): seçili projeler, hizmetler, çalışma süreci, stüdyo ve iletişim formu
 - [Kuşadası Mimar](https://bgstudio.com.tr/kusadasi-mimar/): Kuşadası'nda proje türleri, hizmetler, süreç, hizmet bölgesi ve sık sorulan sorular
+- [Hizmetler](https://bgstudio.com.tr/hizmetler/): beş hizmetin listesi ve kapsamları
 - [Kuşadası villa projesi](https://bgstudio.com.tr/hizmetler/kusadasi-villa-projesi/): villa ve yazlık projesinin kapsamı, aşamaları ve sık sorulan sorular
 - [Kuşadası iç mimarlık](https://bgstudio.com.tr/hizmetler/kusadasi-ic-mimarlik/): konut ve ticari mekânlarda iç mekân tasarımı
 - [Kuşadası ev tadilatı](https://bgstudio.com.tr/hizmetler/kusadasi-ev-tadilati/): ev, villa ve yazlık yenileme projesi, anahtar teslim teklifin nasıl okunacağı
@@ -66,6 +67,7 @@ Son güncelleme: 2026-12-24
 - [Kuşadası inşaat ve tadilat yasağı](https://bgstudio.com.tr/rehber/kusadasi-insaat-tadilat-yasagi/): 15 Mayıs - 15 Ekim yasağı, izin başvurusu, cezalar ve takvim
 - [Ruhsat projesi nedir?](https://bgstudio.com.tr/rehber/ruhsat-projesi-nedir/): içerik, kim hazırlar, aşamalar ve süreler
 - [Kuşadası'nda mimar nasıl seçilir?](https://bgstudio.com.tr/rehber/kusadasinda-mimar-nasil-secilir/): nereden bulunur, sorulacak sorular, teklif karşılaştırma
+- [Hizmet bölgeleri](https://bgstudio.com.tr/hizmet-bolgeleri/): Kuşadası dışında çalışılan yerler
 - [Selçuk mimar](https://bgstudio.com.tr/hizmet-bolgeleri/selcuk-mimar/): sit alanı, Şirince ve İzmir imar yönetmeliği
 - [Söke mimar](https://bgstudio.com.tr/hizmet-bolgeleri/soke-mimar/): ova zemini, tarla ve arsa farkı, aile evleri
 - [Didim mimar](https://bgstudio.com.tr/hizmet-bolgeleri/didim-mimar/): yazlık yenileme, Didyma çevresi, Akbük yamaçları

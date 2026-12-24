@@ -19,7 +19,7 @@ GUIDES = ["arsa-almadan-once-imar-kontrolu", "mimari-proje-ucreti-nasil-belirlen
           "kusadasi-villa-yapim-sureci", "iskan-ve-yapi-denetimi", "deprem-yonetmeligi-ve-zemin-etudu",
           "tadilat-ruhsati-gerekir-mi", "kusadasi-insaat-tadilat-yasagi", "ruhsat-projesi-nedir", "kusadasinda-mimar-nasil-secilir"]
 REGIONS = ["selcuk", "soke", "didim", "aydin", "izmir"]
-PAGES = ([BASE + "/", BASE + "/kusadasi-mimar/", BASE + "/rehber/"]
+PAGES = ([BASE + "/", BASE + "/kusadasi-mimar/", BASE + "/rehber/", BASE + "/hizmetler/", BASE + "/hizmet-bolgeleri/"]
          + [f"{BASE}/hizmetler/{s}/" for s in SERVICES] + [f"{BASE}/rehber/{g}/" for g in GUIDES]
          + [f"{BASE}/hizmet-bolgeleri/{r}-mimar/" for r in REGIONS])
 UA = {"User-Agent": "bgstudio-seo-check/1.0"}
@@ -32,13 +32,16 @@ REDIRECTS = [
     ("https://bgarchstudio.github.io/bg-studio/", 301, BASE + "/"),
     (BASE + "/kusadasi-mimar", 301, BASE + "/kusadasi-mimar/"),
 ]
-OPEN = PAGES + [BASE + "/robots.txt", BASE + "/sitemap.xml", BASE + "/llms.txt",
+LEGAL = [BASE + "/kvkk/", BASE + "/cerez-politikasi/"]
+OPEN = PAGES + LEGAL + [BASE + "/assets/izin/izin.js", BASE + "/robots.txt", BASE + "/sitemap.xml", BASE + "/llms.txt",
                 BASE + "/favicon-48x48.png", BASE + "/site.webmanifest"]
-HIDDEN_404 = [BASE + "/_seo/seo_sync.py", BASE + "/_seo/live_check.py", BASE + "/tools/villa-tur/kontur.py", BASE + "/pages-redeploy.txt"]
+HIDDEN_404 = [BASE + "/_seo/seo_sync.py", BASE + "/_seo/live_check.py", BASE + "/tools/villa-tur/kontur.py", BASE + "/pages-redeploy.txt",
+              BASE + "/ESK%C4%B0%20PROJE%20V%C4%B0TR%C4%B0N%C4%B0/eski-proje-metinleri.txt", BASE + "/ESK%C4%B0%20PROJE%20V%C4%B0TR%C4%B0N%C4%B0/proje1.mp4",
+              BASE + "/vizyon.mp4", BASE + "/vizyon-poster.webp", BASE + "/boyle-bir-sayfa-yok/"]
 EXPECTED_TYPES = {
     BASE + "/": {"WebSite", "WebPage", "Organization", "LocalBusiness", "ProfessionalService", "Person"},
     BASE + "/kusadasi-mimar/": {"WebPage", "BreadcrumbList", "LocalBusiness", "FAQPage"},
-    BASE + "/rehber/": {"CollectionPage", "BreadcrumbList"},
+    **{f"{BASE}/{x}/": {"CollectionPage", "BreadcrumbList"} for x in ("rehber", "hizmetler", "hizmet-bolgeleri")},
     **{f"{BASE}/hizmetler/{s}/": {"WebPage", "Service", "BreadcrumbList", "FAQPage"} for s in SERVICES},
     **{f"{BASE}/rehber/{g}/": {"Article", "BreadcrumbList"} for g in GUIDES},
     **{f"{BASE}/hizmet-bolgeleri/{r}-mimar/": {"WebPage", "Service", "BreadcrumbList", "FAQPage"} for r in REGIONS},
@@ -93,6 +96,7 @@ for url in PAGES:
         for node in data.get("@graph", [data]):
             t = node.get("@type")
             types.update(t if isinstance(t, list) else [t])
+    check("googletagmanager.com/gtag/js" not in body, f"{url} Analytics izinsiz yüklenmiyor")
     missing = EXPECTED_TYPES[url] - types
     check(not missing, f"{url} JSON-LD türleri {sorted(types)}" + (f" eksik: {sorted(missing)}" if missing else ""))
     check('class="site-updated"' in body, f"{url} 'Son güncelleme' alt bilgide")

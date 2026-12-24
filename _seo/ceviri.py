@@ -77,7 +77,8 @@ def attrs_only(n):
 
 def pages():
     for base, dirs, files in os.walk(ROOT):
-        dirs[:] = [x for x in dirs if x in ("kusadasi-mimar", "hizmetler", "hizmet-bolgeleri", "rehber") or base != ROOT]
+        dirs[:] = [x for x in dirs if x in ("kusadasi-mimar", "hizmetler", "hizmet-bolgeleri", "rehber", "kvkk", "cerez-politikasi") or base != ROOT]
+        if base == ROOT: yield os.path.join(base, "404.html")
         if base != ROOT and "index.html" in files: yield os.path.join(base, "index.html")
 
 def find(n, tag):
