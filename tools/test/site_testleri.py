@@ -385,6 +385,21 @@ class Testler(unittest.TestCase):
             secici = re.findall(r"(?:^|[{},>])\s*button:hover\s*[,{]", metin)
             self.assertEqual(secici, [], dosya)
 
+    def test_15_hareket_dongusu_uyur_ve_uyanir(self):
+        """Tepede boşta ölçüm yapmaz; kaydırınca kurucu cümlesi yine aydınlanır."""
+        s = self.tarayici.new_page(viewport={"width": 1440, "height": 900})
+        s.goto(self.adres, wait_until="domcontentloaded")
+        s.wait_for_selector("#about .kelime", state="attached")
+        s.wait_for_timeout(1500)
+        s.evaluate("""() => { const o = document.querySelector('#about .studio-story-main'); window.sayac = 0;
+            const asil = o.getBoundingClientRect; o.getBoundingClientRect = function () { window.sayac++; return asil.call(this); }; }""")
+        s.wait_for_timeout(500)
+        self.assertLess(s.evaluate("window.sayac"), 5)
+        s.evaluate("""() => { const r = document.querySelector('#about .studio-story-main').getBoundingClientRect();
+            scrollTo({ top: scrollY + r.bottom - innerHeight * .3, behavior: 'instant' }); }""")
+        s.wait_for_function("[...document.querySelectorAll('#about .kelime')].every(k => k.style.opacity === '1')", timeout=5000)
+        s.close()
+
     def test_a_cift_tiklama_tek_istek_ve_basari_mesaji(self):
         bekleyen = []
         p = self.ac(cevap=bekleyen.append)

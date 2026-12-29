@@ -108,8 +108,9 @@
       h.classList.add('harf-ac');
       setTimeout(() => birlestir(h), (+h.dataset.harf || 0) * 22 + 1150);
     }), { rootMargin: '0px 0px -12% 0px' });
-    document.querySelectorAll('main h2, body > section h2, section h2').forEach(h => {
-      if (h.closest('#exploded-architecture, footer') || h.querySelector('[data-contact-tr]') || h.getBoundingClientRect().top < innerHeight) return;
+    const basliklar = [...document.querySelectorAll('main h2, body > section h2, section h2')].map(h => [h, h.getBoundingClientRect().top]);   // önce hepsini oku, sonra böl
+    basliklar.forEach(([h, ust]) => {
+      if (h.closest('#exploded-architecture, footer') || h.querySelector('[data-contact-tr]') || ust < innerHeight) return;
       if (bekleyen.has(h)) return;
       ayir(h); h.classList.add('harf'); bekleyen.add(h); io.observe(h);
     });

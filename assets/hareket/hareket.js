@@ -4,7 +4,7 @@ window.Hareket = (() => {
   const lerp = (a, b, t) => a + (b - a) * t;
   const step = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };   // a ile b arasında 0'dan 1'e yumuşak geçiş
   const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isler = []; let once = 0, sn = .016;
+  const isler = []; let once = 0, sn = .016, uyku = false;
   const ease = k => 1 - Math.exp(-sn * k);                // 30, 60, 144 Hz ekranda aynı süzülme
 
   // Hedefi yumuşakça izleyen sayı. k: 10 çevik, 4 ağır. atla: fark bundan büyükse süzülmez, doğrudan oraya gider
@@ -19,16 +19,22 @@ window.Hareket = (() => {
   const gorunur = r => r.bottom > -50 && r.top < innerHeight + 50;
   const sabitOran = r => clamp(-r.top / (r.height - innerHeight));     // içi ekrana yapışan uzun bölüm: 0..1
 
-  // Bütün sayfanın tek döngüsü. Ekranda olmayan bölüm hesaplanmaz
-  const ekle = (el, f) => isler.push([el, f]);
+  // Bütün sayfanın tek döngüsü. Ekranda olmayan bölüm hesaplanmaz; hiçbiri ekranda değilse döngü uyur, kaydırınca uyanır
+  const ekle = (el, f) => { isler.push([el, f]); uyan(); };
   const tik = t => {
     if (document.visibilityState === 'visible') {
-      sn = clamp((t - once) / 1000, .001, .4); once = t;
+      sn = once ? clamp((t - once) / 1000, .001, .4) : .016; once = t;
       const r = isler.map(([el]) => el.getBoundingClientRect());       // önce hepsini oku, sonra yaz: sayfa takılmaz
-      isler.forEach(([, f], i) => { if (gorunur(r[i])) f(r[i], t, sn); });
+      let ekranda = false;
+      isler.forEach(([, f], i) => { if (gorunur(r[i])) { ekranda = true; f(r[i], t, sn); } });
+      if (!ekranda) { uyku = true; return; }
     }
     requestAnimationFrame(tik);
   };
+  const uyan = () => { if (uyku) { uyku = false; once = 0; requestAnimationFrame(tik); } };
+  addEventListener('scroll', uyan, { passive: true });
+  addEventListener('resize', uyan, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(uyan).observe(document.body);   // içerik açılıp kapanınca bölüm kaydırmadan da ekrana girebilir
   requestAnimationFrame(tik);
   return { clamp, lerp, step, sakin, izle, yay, sabitOran, ekle };
 })();
