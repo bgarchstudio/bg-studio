@@ -397,7 +397,7 @@ class Testler(unittest.TestCase):
         self.assertLess(s.evaluate("window.sayac"), 5)
         s.evaluate("""() => { const r = document.querySelector('#about .studio-story-main').getBoundingClientRect();
             scrollTo({ top: scrollY + r.bottom - innerHeight * .3, behavior: 'instant' }); }""")
-        s.wait_for_function("[...document.querySelectorAll('#about .kelime')].every(k => k.style.opacity === '1')", timeout=5000)
+        self.bekle(s, "[...document.querySelectorAll('#about .kelime')].every(k => k.style.opacity === '1')")
         s.close()
 
     def test_a_cift_tiklama_tek_istek_ve_basari_mesaji(self):
