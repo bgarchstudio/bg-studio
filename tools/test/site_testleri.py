@@ -378,6 +378,13 @@ class Testler(unittest.TestCase):
         self.assertEqual(self.hatalar, [])
 
     # ---- Çalışan özellikler bozulmasın ----
+    def test_14_genel_dugme_parlamasi_yok(self):
+        """Yalın `button:hover` kuralı bütün düğmelere sızar (altbilgideki "Çerez tercihleri" gibi)."""
+        for dosya in ("index.html", "kusadasi-mimar/index.html", "kvkk/index.html", "404.html"):
+            metin = (KOK / dosya).read_text(encoding="utf-8")
+            secici = re.findall(r"(?:^|[{},>])\s*button:hover\s*[,{]", metin)
+            self.assertEqual(secici, [], dosya)
+
     def test_a_cift_tiklama_tek_istek_ve_basari_mesaji(self):
         bekleyen = []
         p = self.ac(cevap=bekleyen.append)

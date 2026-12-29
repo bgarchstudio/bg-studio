@@ -198,6 +198,7 @@ EXTRA_CSS = """    <style>
         .lp-prose li::marker{color:var(--gold)}
         .lp-prose strong{color:var(--text);font-weight:500}
         .lp-prose a{color:var(--gold-soft);text-underline-offset:3px;text-decoration-thickness:1px}
+        @media (hover:hover) and (pointer:fine){.lp-prose a:hover{color:var(--text)}}
         .lp-prose a.lp-btn{text-decoration:none}
         .lp-prose a.lp-btn-primary{color:#050505}
         .lp-prose dl{margin:0 0 24px;border-top:1px solid var(--line)}

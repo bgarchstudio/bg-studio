@@ -290,6 +290,7 @@
         html{scroll-behavior:smooth;scroll-padding-top:76px}
         body{background:var(--bg);color:var(--text);font-family:"Inter",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
         a{color:inherit}
+        @media (hover:hover) and (pointer:fine){:where(p,li,dd,strong)>a:where(:not([class])):hover{color:var(--gold-soft)}}
         img{display:block;max-width:100%;height:auto}
         a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 
