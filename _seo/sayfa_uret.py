@@ -687,10 +687,13 @@ def build_index(p, name, entries, section_id, section_em):
          "inLanguage": "tr-TR", "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": ORG}, "dateModified": UPDATED,
          "mainEntity": {"@type": "ItemList", "itemListElement": [
              {"@type": "ListItem", "position": k, "name": e[0], "url": SITE + e[1]} for k, e in enumerate(entries, 1)]}},
-        crumbs_ld(items)]}
+        crumbs_ld(items), faq_ld(p["faq"])]}
     body = hero(p, items, p["crumb"], ["Kuşadası · Aydın", p["meta"]], short=True)
     body += section(section_id, "01", p["crumb"], name, section_em, cards(entries), p["intro"])
-    body += section("ilgili-baslik", "02", p["crumb"], "Devamı", "ilgili sayfalar", related(p["related"]))
+    extra = scope_block(p["extra_rows"], [(e[3], e[4]) for e in (entries[0], entries[2], entries[1], entries[3], entries[4])]) if "extra_rows" in p else steps(p["extra_steps"])
+    body += section("secim-baslik", "02", p["crumb"], p["extra_h2"], esc(p["extra_em"]), extra, p["extra_intro"])
+    body += section("sss-baslik", "03", p["crumb"], "Sorular", "sık sorulanlar", faq(p["faq"]))
+    body += section("ilgili-baslik", "04", p["crumb"], "Devamı", "ilgili sayfalar", related(p["related"]))
     write(p["path"], head(p, ld) + nav("Hizmetler") + body + contact(p) + tail())
 
 def build_legal(p):

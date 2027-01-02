@@ -42,10 +42,14 @@ def basarili(route):
                   headers={"access-control-allow-origin": "*"}, body='{"success":true}')
 
 
+class Sunucu(http.server.ThreadingHTTPServer):
+    request_queue_size = 128   # varsayılan 5: sayfa aynı anda çok dosya isteyince bağlantı reddediliyordu
+
+
 class Testler(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.sunucu = http.server.ThreadingHTTPServer(
+        cls.sunucu = Sunucu(
             ("127.0.0.1", 0), functools.partial(Sessiz, directory=str(KOK)))
         threading.Thread(target=cls.sunucu.serve_forever, daemon=True).start()
         cls.adres = f"http://127.0.0.1:{cls.sunucu.server_port}/"

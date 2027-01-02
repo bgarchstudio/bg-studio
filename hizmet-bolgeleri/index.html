@@ -68,7 +68,7 @@
       "about": {
         "@id": "https://bgstudio.com.tr/#bg-studio-architecture"
       },
-      "dateModified": "2026-12-24",
+      "dateModified": "2027-01-02",
       "mainEntity": {
         "@type": "ItemList",
         "itemListElement": [
@@ -119,6 +119,35 @@
           "position": 2,
           "name": "Hizmet Bölgeleri",
           "item": "https://bgstudio.com.tr/hizmet-bolgeleri/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hangi ilçede önce neye bakılır?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Selçuk'ta sit derecesine ve tescil kaydına, Söke'de zemin raporuna ve tapu cinsine, Didim'de site yönetim planına bakılır. Aydın merkezde binanın yaşı ve taşıyıcısı, İzmir'de büyükşehir yönetmeliği öne geçer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Davutlar ve Güzelçamlı için ayrı sayfa var mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır, ikisi de Kuşadası'na bağlı ve orada yüz yüze çalışıyoruz. Ayrıntılar Kuşadası mimar sayfasında."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Arsam ya da evim listedeki yerlerin dışında. Yine de yazabilir miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yazabilirsiniz. 3D görselleştirme tamamen uzaktan yürüyor. Yerinde ölçü gereken işleri ön görüşmede değerlendiriyoruz."
+          }
         }
       ]
     }
@@ -890,9 +919,48 @@ d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest(
             </div>
         </section>
 
-        <section class="lp-section" aria-labelledby="ilgili-baslik">
+        <section class="lp-section" aria-labelledby="secim-baslik">
             <div class="rail">
                 <p class="lp-meta"><span>02 / Hizmet Bölgeleri</span><span lang="en">BG Studio Architecture</span></p>
+                <div class="lp-head">
+                    <h2 id="secim-baslik">Kuşadası dışındaki proje <em>nasıl yürür?</em></h2>
+                    <p class="lp-head-intro">Sıra her yerde aynı. Değişen, üçüncü adımda sorulan sorular.</p>
+                </div>
+                <ol class="lp-flow">
+                    <li><span class="lp-flow-n" aria-hidden="true">01</span><h3>İlk görüşme</h3><p>Tapu bilgisini, fotoğrafları ve varsa mevcut planı gönderirsiniz. Görüntülü de görüşebiliriz.</p></li>
+                    <li><span class="lp-flow-n" aria-hidden="true">02</span><h3>Yerinde keşif</h3><p>Selçuk, Söke, Didim ve Aydın merkeze arsayı ya da evi görmeye geliyoruz. İzmir'deki ziyareti ön görüşmede planlıyoruz.</p></li>
+                    <li><span class="lp-flow-n" aria-hidden="true">03</span><h3>Yerin kuralı</h3><p>Çizimden önce sit durumuna, zemine ve geçerli imar yönetmeliğine bakıyoruz. Selçuk ve İzmir'de büyükşehrin kendi yönetmeliği de okunur.</p></li>
+                    <li><span class="lp-flow-n" aria-hidden="true">04</span><h3>Çizim ve teslim</h3><p>Plan, malzeme ve görsel kararlarını çevrim içi alabiliriz. Sonunda belediyeye ve ustaya gidecek mimari çizimleri teslim ediyoruz.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="lp-section" aria-labelledby="sss-baslik">
+            <div class="rail">
+                <p class="lp-meta"><span>03 / Hizmet Bölgeleri</span><span lang="en">BG Studio Architecture</span></p>
+                <div class="lp-head solo">
+                    <h2 id="sss-baslik">Sorular <em>sık sorulanlar</em></h2>
+                </div>
+                <div class="lp-faq">
+                    <details>
+                        <summary>Hangi ilçede önce neye bakılır?</summary>
+                        <p>Selçuk'ta sit derecesine ve tescil kaydına, Söke'de zemin raporuna ve tapu cinsine, Didim'de site yönetim planına bakılır. Aydın merkezde binanın yaşı ve taşıyıcısı, İzmir'de büyükşehir yönetmeliği öne geçer.</p>
+                    </details>
+                    <details>
+                        <summary>Davutlar ve Güzelçamlı için ayrı sayfa var mı?</summary>
+                        <p>Hayır, ikisi de Kuşadası'na bağlı ve orada yüz yüze çalışıyoruz. Ayrıntılar <a href="/kusadasi-mimar/">Kuşadası mimar</a> sayfasında.</p>
+                    </details>
+                    <details>
+                        <summary>Arsam ya da evim listedeki yerlerin dışında. Yine de yazabilir miyim?</summary>
+                        <p>Yazabilirsiniz. <a href="/hizmetler/3d-mimari-gorsellestirme/">3D görselleştirme</a> tamamen uzaktan yürüyor. Yerinde ölçü gereken işleri ön görüşmede değerlendiriyoruz.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="lp-section" aria-labelledby="ilgili-baslik">
+            <div class="rail">
+                <p class="lp-meta"><span>04 / Hizmet Bölgeleri</span><span lang="en">BG Studio Architecture</span></p>
                 <div class="lp-head solo">
                     <h2 id="ilgili-baslik">Devamı <em>ilgili sayfalar</em></h2>
                 </div>
@@ -934,13 +1002,15 @@ d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest(
                 <div class="footer-editorial-nav" role="navigation" aria-label="Alt menü">
                     <span class="footer-editorial-label">SAYFALAR</span>
                     <a href="/#projects">Projeler</a>
-                    <a href="/#services">Hizmetler</a>
+                    <a href="/hizmetler/">Hizmetler</a>
                     <a href="/#process">Süreç</a>
                     <a href="/#about">Stüdyo</a>
                     <a href="/#contact">İletişim</a>
                     <a href="/kusadasi-mimar/">Kuşadası Mimar</a>
                     <a href="/rehber/">Rehber</a>
+                    <a href="/hizmetler/kusadasi-ic-mimarlik/">İç Mimarlık</a>
                     <a href="/hizmetler/kusadasi-ev-tadilati/">Ev Tadilatı</a>
+                    <a href="/hizmet-bolgeleri/">Hizmet Bölgeleri</a>
                 </div>
 
                 <div class="footer-editorial-social">
@@ -975,9 +1045,9 @@ d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest(
                 </div>
 
                 <div>
-                    <span>© 2026 BG STUDIO</span>
+                    <span>© 2027 BG STUDIO</span>
                     <span>TÜM HAKLARI SAKLIDIR</span>
-                    <span class="site-updated"><span>SON GÜNCELLEME</span> <time datetime="2026-12-24">24.12.2026</time></span>
+                    <span class="site-updated"><span>SON GÜNCELLEME</span> <time datetime="2027-01-02">02.01.2027</time></span>
                 </div>
             </div>
 
